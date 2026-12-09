@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 512 768" role="img" aria-label="SAO 怪物立绘剪影">
+<defs>
+  <linearGradient id="e-body" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#382534"/>
+    <stop offset=".55" stop-color="#221722"/>
+    <stop offset="1" stop-color="#120c14"/>
+  </linearGradient>
+  <linearGradient id="e-mane" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7d2c3a"/>
+    <stop offset="1" stop-color="#2a121b"/>
+  </linearGradient>
+  <radialGradient id="e-shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#05080e" stop-opacity=".6"/>
+    <stop offset="1" stop-color="#05080e" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<ellipse cx="256" cy="734" rx="142" ry="24" fill="url(#e-shadow)"/>
+<!-- Spiked dorsal mane / shoulders -->
+<path d="M120 340 L152 246 L192 270 L220 198 L256 238 L292 198 L320 270 L360 246 L392 340 L358 468 L154 468 Z" fill="url(#e-mane)" stroke="#e67872" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- Crouching beast torso & clawed limbs -->
+<path d="M132 372 Q100 475 112 612 L152 720 L186 716 L176 584 L216 532 L296 532 L336 584 L326 716 L360 720 L400 612 Q412 475 380 372 Q256 320 132 372 Z" fill="url(#e-body)" stroke="#d9756c" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- Claws -->
+<path d="M142 716 L124 736 M158 718 L150 740 M174 716 L174 736 M338 716 L338 736 M354 718 L362 740 M370 716 L388 736" stroke="#f0d5c0" stroke-width="4" stroke-linecap="round"/>
+<!-- Armored beast head & horns (aligned to avatar & eye crops) -->
+<path d="M188 158 L150 96 L210 124 L256 96 L302 124 L362 96 L324 158 L334 220 L256 268 L178 220 Z" fill="url(#e-body)" stroke="#f08f82" stroke-opacity=".72" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- Fangs -->
+<path d="M218 228 L228 256 L240 232 M272 232 L284 256 L294 228" fill="#f2e6dc" stroke="#d88276" stroke-width="1.5"/>
+<!-- Glowing predatory amber-crimson eyes -->
+<polygon points="210,148 242,158 216,166" fill="#ffbe6b"/>
+<polygon points="302,148 270,158 296,166" fill="#ffbe6b"/>
+<circle cx="225" cy="157" r="3.5" fill="#fff7dc"/>
+<circle cx="287" cy="157" r="3.5" fill="#fff7dc"/>
+<!-- Subtle SAO monster polygon diamond sigil on chest -->
+<polygon points="256,374 274,398 256,422 238,398" fill="none" stroke="#ff8e7a" stroke-width="2.5" opacity=".75"/>
+</svg>

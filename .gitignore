@@ -1,0 +1,80 @@
+# ---- OS / editor cruft ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- Node ----
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+
+# ---- Local preview server leftovers ----
+*.log
+serve.log
+
+# ---- TEMP scratch ----
+tmp/
+temp/
+.cache/
+
+# ============================================================
+# CDN 仓库只放 aincrad-rpg/ 运行时与资源（供外链加载）
+# 下面这些不进仓库，减少体积、避免污染 CDN
+# ============================================================
+
+# 历史基线与构建产物（本地保留即可，CDN 用不到）
+source-baseline/
+history/
+authoring/
+reference/
+rp-hub-2.0.5/
+tests/
+build_w7*.py
+verify_w7*.py
+test_w6_casualty_regex.js
+*-native-test-report.json
+*-build-info.json
+*-preservation-manifest.json
+*-event-manifest.json
+*-resident-manifest.json
+verification-report*.json
+requirements-verification.txt
+test-run.log
+*.sha256
+
+# 仅用于本地验收的角色卡本体（CDN 从不需要整卡）
+AINCRAD-*.json
+
+# 根目录的开发文档
+README-W*.md
+W*-验收报告.md
+W*Θ*.md
+
+# 本地预览服务脚本（别人 clone 不需要）
+aincrad-rpg/start-local.bat
+aincrad-rpg/dev/serve.mjs
+aincrad-rpg/dev/index.html
+
+# NOTE: aincrad-rpg/ 内的 runtime/ 与 assets/ 必须完整保留 —— 它们正是 CDN 外链内容。
+
+# 根目录历史文档与乱码残留（CDN 不需要）
+/*.md
+/W7.4-*.json
+native-test-report.json
+
+# 只保留 aincrad-rpg/ 一棵目录树
+/*.json
+/*.txt
+/*.py
+/*.js
+!/.gitignore

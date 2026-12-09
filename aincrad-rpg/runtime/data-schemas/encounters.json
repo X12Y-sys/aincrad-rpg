@@ -1,0 +1,5698 @@
+{
+  "schemaVersion": 1,
+  "encounters": {
+    "f01-illfang-gate": {
+      "id": "f01-illfang-gate",
+      "title": "F01 · 起始之原守层Boss遭遇",
+      "location": "第一层·起始之原·黎明草海",
+      "floor": "F01",
+      "description": "演示遭遇：玩家与同伴遭遇F01杂兵及2×2狗头人领主·伊尔方。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f01-m1-tusker-boar",
+          "name": "獠牙野猪",
+          "identity": "普通怪物",
+          "portraitId": "f01-m1-tusker-boar"
+        },
+        {
+          "id": "f01-m2-gray-mane-wolf",
+          "name": "灰鬃狼",
+          "identity": "精英怪物",
+          "portraitId": "f01-m2-gray-mane-wolf"
+        },
+        {
+          "id": "f01-boss-illfang",
+          "name": "狗头人领主·伊尔方",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f01-boss-illfang"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "开战前检查装备与补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "authoritative": true
+      }
+    },
+    "f02-urubas-quarry-boss": {
+      "id": "f02-urubas-quarry-boss",
+      "title": "F02 · 乌尔巴斯采石场守层遭遇",
+      "location": "第二层·乌尔巴斯·采石祭坛",
+      "floor": "F02",
+      "description": "碎岩蝎、赤角牛头兵与乌尔巴斯牛头王构成的采石场遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f02-m1-shard-rock-scorpion",
+          "name": "碎岩蝎",
+          "identity": "普通怪物",
+          "portraitId": "f02-m1-shard-rock-scorpion"
+        },
+        {
+          "id": "f02-m2-red-horn-minotaur",
+          "name": "赤角牛头兵",
+          "identity": "精英怪物",
+          "portraitId": "f02-m2-red-horn-minotaur"
+        },
+        {
+          "id": "f02-boss-urubas-minotaur-king",
+          "name": "乌尔巴斯牛头王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f02-boss-urubas-minotaur-king"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1002
+      }
+    },
+    "f03-zumfit-root-garden": {
+      "id": "f03-zumfit-root-garden",
+      "title": "F03 · 祖姆菲特古树庭守层遭遇",
+      "location": "第三层·祖姆菲特·古树庭",
+      "floor": "F03",
+      "description": "缠根树卫与月翅蛾守护着祖姆菲特邪恶树精。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f03-m2-root-guardian",
+          "name": "缠根树卫",
+          "identity": "精英怪物",
+          "portraitId": "f03-m2-root-guardian"
+        },
+        {
+          "id": "f03-m3-moonwing-moth",
+          "name": "月翅蛾",
+          "identity": "稀有怪物",
+          "portraitId": "f03-m3-moonwing-moth"
+        },
+        {
+          "id": "f03-boss-zumphit-evil-treant",
+          "name": "祖姆菲特邪恶树精",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f03-boss-zumphit-evil-treant"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1003
+      }
+    },
+    "f04-robbia-deep-channel": {
+      "id": "f04-robbia-deep-channel",
+      "title": "F04 · 罗比亚深渠守层遭遇",
+      "location": "第四层·罗比亚·深渠潮汐殿",
+      "floor": "F04",
+      "description": "镜鳞鳗与铠鳍枪鱼在水道中活动，深渠海马守卫守住潮汐殿。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f04-m2-armored-fin-spear-fish",
+          "name": "铠鳍枪鱼",
+          "identity": "精英怪物",
+          "portraitId": "f04-m2-armored-fin-spear-fish"
+        },
+        {
+          "id": "f04-m3-mirror-scale-eel",
+          "name": "镜鳞鳗",
+          "identity": "稀有怪物",
+          "portraitId": "f04-m3-mirror-scale-eel"
+        },
+        {
+          "id": "f04-boss-deep-channel-seahorse-guard",
+          "name": "深渠海马守卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f04-boss-deep-channel-seahorse-guard"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1004
+      }
+    },
+    "f05-hollow-tomb-core": {
+      "id": "f05-hollow-tomb-core",
+      "title": "F05 · 空墓回廊守层遭遇",
+      "location": "第五层·空墓回廊·墓心祭台",
+      "floor": "F05",
+      "description": "墓甲卫士与玄翼穴蝠守护着空洞巨像。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f05-m2-tomb-armored-guard",
+          "name": "墓甲卫士",
+          "identity": "精英怪物",
+          "portraitId": "f05-m2-tomb-armored-guard"
+        },
+        {
+          "id": "f05-m3-darkwing-cave-bat",
+          "name": "玄翼穴蝠",
+          "identity": "稀有怪物",
+          "portraitId": "f05-m3-darkwing-cave-bat"
+        },
+        {
+          "id": "f05-boss-hollow-colossus",
+          "name": "空洞巨像",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f05-boss-hollow-colossus"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1005
+      }
+    },
+    "f06-frontier-boss": {
+      "id": "f06-frontier-boss",
+      "title": "F06 · 翠瘴密林·错序方庭守层遭遇",
+      "location": "第6层·翠瘴密林·错序方庭·旋转立方石庭",
+      "floor": "F06",
+      "description": "斑腹藤猴、七彩毒蝶与不合理立方体构成的拓荒圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f06-m1-f06-m1",
+          "name": "斑腹藤猴",
+          "identity": "普通怪物",
+          "portraitId": "f06-m1-f06-m1"
+        },
+        {
+          "id": "f06-m3-f06-m3",
+          "name": "七彩毒蝶",
+          "identity": "稀有怪物",
+          "portraitId": "f06-m3-f06-m3"
+        },
+        {
+          "id": "f06-boss-f06-b",
+          "name": "不合理立方体",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f06-boss-f06-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1006
+      },
+      "sourceUID": 1006
+    },
+    "f07-frontier-boss": {
+      "id": "f07-frontier-boss",
+      "title": "F07 · 风铃丘林·悬根之谷守层遭遇",
+      "location": "第7层·风铃丘林·悬根之谷·空鸣共振根谷",
+      "floor": "F07",
+      "description": "裂耳山貂、旋羽风隼与裂谷风角兽构成的拓荒圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f07-m2-f07-m2",
+          "name": "裂耳山貂",
+          "identity": "精英怪物",
+          "portraitId": "f07-m2-f07-m2"
+        },
+        {
+          "id": "f07-m3-f07-m3",
+          "name": "旋羽风隼",
+          "identity": "稀有怪物",
+          "portraitId": "f07-m3-f07-m3"
+        },
+        {
+          "id": "f07-boss-f07-b",
+          "name": "裂谷风角兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f07-boss-f07-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1007
+      },
+      "sourceUID": 1007
+    },
+    "f08-frontier-boss": {
+      "id": "f08-frontier-boss",
+      "title": "F08 · 苍苔梯谷·千瀑林阶守层遭遇",
+      "location": "第8层·苍苔梯谷·千瀑林阶·瀑冠回水台",
+      "floor": "F08",
+      "description": "石须水蜈蚣、瀑冠翠鹭与千瀑岩甲龙构成的拓荒圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f08-m2-f08-m2",
+          "name": "石须水蜈蚣",
+          "identity": "精英怪物",
+          "portraitId": "f08-m2-f08-m2"
+        },
+        {
+          "id": "f08-m4-f08-m4",
+          "name": "瀑冠翠鹭",
+          "identity": "特殊怪物",
+          "portraitId": "f08-m4-f08-m4"
+        },
+        {
+          "id": "f08-boss-f08-b",
+          "name": "千瀑岩甲龙",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f08-boss-f08-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1008
+      },
+      "sourceUID": 1008
+    },
+    "f09-frontier-boss": {
+      "id": "f09-frontier-boss",
+      "title": "F09 · 镜冠古林·倒悬枝城守层遭遇",
+      "location": "第9层·镜冠古林·倒悬枝城·倒悬枝城·镜冠树心",
+      "floor": "F09",
+      "description": "琥珀网蛛、银面滑翼狐与倒冠枝王构成的拓荒圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f09-m2-f09-m2",
+          "name": "琥珀网蛛",
+          "identity": "精英怪物",
+          "portraitId": "f09-m2-f09-m2"
+        },
+        {
+          "id": "f09-m3-f09-m3",
+          "name": "银面滑翼狐",
+          "identity": "稀有怪物",
+          "portraitId": "f09-m3-f09-m3"
+        },
+        {
+          "id": "f09-boss-f09-b",
+          "name": "倒冠枝王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f09-boss-f09-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1009
+      },
+      "sourceUID": 1009
+    },
+    "f10-frontier-boss": {
+      "id": "f10-frontier-boss",
+      "title": "F10 · 万枝门庭·林海前哨守层遭遇",
+      "location": "第10层·万枝门庭·林海前哨·辉脉门庭",
+      "floor": "F10",
+      "description": "钩颚枝蝎、苍冠翼豹与万枝门卫构成的拓荒圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f10-m2-f10-m2",
+          "name": "钩颚枝蝎",
+          "identity": "精英怪物",
+          "portraitId": "f10-m2-f10-m2"
+        },
+        {
+          "id": "f10-m3-f10-m3",
+          "name": "苍冠翼豹",
+          "identity": "稀有怪物",
+          "portraitId": "f10-m3-f10-m3"
+        },
+        {
+          "id": "f10-boss-f10-b",
+          "name": "万枝门卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f10-boss-f10-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1010
+      },
+      "sourceUID": 1010
+    },
+    "f100-frontier-boss": {
+      "id": "f100-frontier-boss",
+      "title": "F100 · 红玉宫·百层终庭 · 王城圈守层Boss遭遇",
+      "location": "第100层·红玉宫·百层终庭·守层Boss区域",
+      "floor": "F100",
+      "description": "楼层｜红玉宫·百层终庭的M2精英、M3稀有守卫与希兹克利夫构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f100-m2-f100-m2",
+          "name": "绯颚红玉蜥",
+          "identity": "精英怪物",
+          "portraitId": "f100-m2-f100-m2"
+        },
+        {
+          "id": "f100-m3-f100-m3",
+          "name": "苍冠终庭隼",
+          "identity": "稀有怪物",
+          "portraitId": "f100-m3-f100-m3"
+        },
+        {
+          "id": "f100-boss-heathcliff-kayaba",
+          "name": "希兹克利夫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f100-boss-heathcliff-kayaba"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1100
+      },
+      "sourceUID": 1100
+    },
+    "f11-frontier-boss": {
+      "id": "f11-frontier-boss",
+      "title": "F11 · 苍穹木境·林海外缘守层遭遇",
+      "location": "第11层·苍穹木境·林海外缘·外缘树门",
+      "floor": "F11",
+      "description": "竹节叶虫、黑翎冠雕与苍木守望者构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f11-m1-f11-m1",
+          "name": "竹节叶虫",
+          "identity": "普通怪物",
+          "portraitId": "f11-m1-f11-m1"
+        },
+        {
+          "id": "f11-m3-f11-m3",
+          "name": "黑翎冠雕",
+          "identity": "稀有怪物",
+          "portraitId": "f11-m3-f11-m3"
+        },
+        {
+          "id": "f11-boss-f11-b",
+          "name": "苍木守望者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f11-boss-f11-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1011
+      },
+      "sourceUID": 1011
+    },
+    "f12-frontier-boss": {
+      "id": "f12-frontier-boss",
+      "title": "F12 · 千根幽谷·悬脉深林守层遭遇",
+      "location": "第12层·千根幽谷·悬脉深林·谷底根枢",
+      "floor": "F12",
+      "description": "螺足捕虫蜥、裂鳃穴鲵与千根缚王构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f12-m2-f12-m2",
+          "name": "螺足捕虫蜥",
+          "identity": "精英怪物",
+          "portraitId": "f12-m2-f12-m2"
+        },
+        {
+          "id": "f12-m4-f12-m4",
+          "name": "裂鳃穴鲵",
+          "identity": "特殊怪物",
+          "portraitId": "f12-m4-f12-m4"
+        },
+        {
+          "id": "f12-boss-f12-b",
+          "name": "千根缚王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f12-boss-f12-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1012
+      },
+      "sourceUID": 1012
+    },
+    "f13-frontier-boss": {
+      "id": "f13-frontier-boss",
+      "title": "F13 · 绞翠天廊·万藤织域守层遭遇",
+      "location": "第13层·绞翠天廊·万藤织域·中央藤核",
+      "floor": "F13",
+      "description": "镰臂猎螳、斑冠蛇蜥与万藤织母构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f13-m2-f13-m2",
+          "name": "镰臂猎螳",
+          "identity": "精英怪物",
+          "portraitId": "f13-m2-f13-m2"
+        },
+        {
+          "id": "f13-m3-f13-m3",
+          "name": "斑冠蛇蜥",
+          "identity": "稀有怪物",
+          "portraitId": "f13-m3-f13-m3"
+        },
+        {
+          "id": "f13-boss-f13-b",
+          "name": "万藤织母",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f13-boss-f13-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1013
+      },
+      "sourceUID": 1013
+    },
+    "f14-frontier-boss": {
+      "id": "f14-frontier-boss",
+      "title": "F14 · 幽辉菌冠·夜光林穹守层遭遇",
+      "location": "第14层·幽辉菌冠·夜光林穹·主菌柱",
+      "floor": "F14",
+      "description": "蓝角菌甲、沉眠孢傀与幽辉孢冠王构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f14-m2-f14-m2",
+          "name": "蓝角菌甲",
+          "identity": "精英怪物",
+          "portraitId": "f14-m2-f14-m2"
+        },
+        {
+          "id": "f14-m4-f14-m4",
+          "name": "沉眠孢傀",
+          "identity": "特殊怪物",
+          "portraitId": "f14-m4-f14-m4"
+        },
+        {
+          "id": "f14-boss-f14-b",
+          "name": "幽辉孢冠王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f14-boss-f14-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1014
+      },
+      "sourceUID": 1014
+    },
+    "f15-frontier-boss": {
+      "id": "f15-frontier-boss",
+      "title": "F15 · 苍绿圣环·林海内庭守层遭遇",
+      "location": "第15层·苍绿圣环·林海内庭·根脉中枢",
+      "floor": "F15",
+      "description": "六镰藤螳、紫瞳冠鸮与圣环古木裁卫构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f15-m2-f15-m2",
+          "name": "六镰藤螳",
+          "identity": "精英怪物",
+          "portraitId": "f15-m2-f15-m2"
+        },
+        {
+          "id": "f15-m3-f15-m3",
+          "name": "紫瞳冠鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f15-m3-f15-m3"
+        },
+        {
+          "id": "f15-boss-f15-b",
+          "name": "圣环古木裁卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f15-boss-f15-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1015
+      },
+      "sourceUID": 1015
+    },
+    "f16-frontier-boss": {
+      "id": "f16-frontier-boss",
+      "title": "F16 · 翠环深庭·林海内环守层遭遇",
+      "location": "第16层·翠环深庭·林海内环·环心寄根暗井",
+      "floor": "F16",
+      "description": "赤爪环木蜥、金瞳环冠鸮与翠环双层守林兽构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f16-m2-f16-m2",
+          "name": "赤爪环木蜥",
+          "identity": "精英怪物",
+          "portraitId": "f16-m2-f16-m2"
+        },
+        {
+          "id": "f16-m3-f16-m3",
+          "name": "金瞳环冠鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f16-m3-f16-m3"
+        },
+        {
+          "id": "f16-boss-f16-b",
+          "name": "翠环双层守林兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f16-boss-f16-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1016
+      },
+      "sourceUID": 1016
+    },
+    "f17-frontier-boss": {
+      "id": "f17-frontier-boss",
+      "title": "F17 · 千垂碧幕·垂落藤海守层遭遇",
+      "location": "第17层·千垂碧幕·垂落藤海·缚幕拟藤巢",
+      "floor": "F17",
+      "description": "钩吻悬藤蜥、翠翎藤幕鹞与千垂藤幕织王构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f17-m2-f17-m2",
+          "name": "钩吻悬藤蜥",
+          "identity": "精英怪物",
+          "portraitId": "f17-m2-f17-m2"
+        },
+        {
+          "id": "f17-m3-f17-m3",
+          "name": "翠翎藤幕鹞",
+          "identity": "稀有怪物",
+          "portraitId": "f17-m3-f17-m3"
+        },
+        {
+          "id": "f17-boss-f17-b",
+          "name": "千垂藤幕织王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f17-boss-f17-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1017
+      },
+      "sourceUID": 1017
+    },
+    "f18-frontier-boss": {
+      "id": "f18-frontier-boss",
+      "title": "F18 · 漂根碧泽·浮根群岛守层遭遇",
+      "location": "第18层·漂根碧泽·浮根群岛·沉根浮囊母巢",
+      "floor": "F18",
+      "description": "赤背泽爪蛙、金喙浮泽鹭与漂根岛链母兽构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f18-m2-f18-m2",
+          "name": "赤背泽爪蛙",
+          "identity": "精英怪物",
+          "portraitId": "f18-m2-f18-m2"
+        },
+        {
+          "id": "f18-m3-f18-m3",
+          "name": "金喙浮泽鹭",
+          "identity": "稀有怪物",
+          "portraitId": "f18-m3-f18-m3"
+        },
+        {
+          "id": "f18-boss-f18-b",
+          "name": "漂根岛链母兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f18-boss-f18-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1018
+      },
+      "sourceUID": 1018
+    },
+    "f19-frontier-boss": {
+      "id": "f19-frontier-boss",
+      "title": "F19 · 琥心巨木·古木髓宫守层遭遇",
+      "location": "第19层·琥心巨木·古木髓宫·焦髓输液核心",
+      "floor": "F19",
+      "description": "赤镰心材螳、苍瞳树心枭与琥心年轮古卫构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f19-m2-f19-m2",
+          "name": "赤镰心材螳",
+          "identity": "精英怪物",
+          "portraitId": "f19-m2-f19-m2"
+        },
+        {
+          "id": "f19-m3-f19-m3",
+          "name": "苍瞳树心枭",
+          "identity": "稀有怪物",
+          "portraitId": "f19-m3-f19-m3"
+        },
+        {
+          "id": "f19-boss-f19-b",
+          "name": "琥心年轮古卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f19-boss-f19-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1019
+      },
+      "sourceUID": 1019
+    },
+    "f20-frontier-boss": {
+      "id": "f20-frontier-boss",
+      "title": "F20 · 青澜根门·林海分水岭守层遭遇",
+      "location": "第20层·青澜根门·林海分水岭·分水脉守偶闸庭",
+      "floor": "F20",
+      "description": "赤喙分水蜥、银羽根门鹭与青澜根门镇卫构成的林海圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f20-m2-f20-m2",
+          "name": "赤喙分水蜥",
+          "identity": "精英怪物",
+          "portraitId": "f20-m2-f20-m2"
+        },
+        {
+          "id": "f20-m3-f20-m3",
+          "name": "银羽根门鹭",
+          "identity": "稀有怪物",
+          "portraitId": "f20-m3-f20-m3"
+        },
+        {
+          "id": "f20-boss-f20-b",
+          "name": "青澜根门镇卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f20-boss-f20-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1020
+      },
+      "sourceUID": 1020
+    },
+    "f21-frontier-boss": {
+      "id": "f21-frontier-boss",
+      "title": "F21 · 澄镜湖岸·白沙浅湾守层遭遇",
+      "location": "第21层·澄镜湖岸·白沙浅湾·镜背沉堤旧门",
+      "floor": "F21",
+      "description": "铁吻湖鲶、金瞳涉水鹳与白湾潮甲王构成的湖泽圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f21-m2-f21-m2",
+          "name": "铁吻湖鲶",
+          "identity": "精英怪物",
+          "portraitId": "f21-m2-f21-m2"
+        },
+        {
+          "id": "f21-m3-f21-m3",
+          "name": "金瞳涉水鹳",
+          "identity": "稀有怪物",
+          "portraitId": "f21-m3-f21-m3"
+        },
+        {
+          "id": "f21-boss-f21-b",
+          "name": "白湾潮甲王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f21-boss-f21-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1021
+      },
+      "sourceUID": 1021
+    },
+    "f22-frontier-boss": {
+      "id": "f22-frontier-boss",
+      "title": "F22 · 青穗水林·芦苇湿原守层遭遇",
+      "location": "第22层·青穗水林·芦苇湿原·浮根拟草心岛",
+      "floor": "F22",
+      "description": "长趾泥蛙、红颈沼鹮与湿原苇冠母体构成的湖泽圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f22-m2-f22-m2",
+          "name": "长趾泥蛙",
+          "identity": "精英怪物",
+          "portraitId": "f22-m2-f22-m2"
+        },
+        {
+          "id": "f22-m3-f22-m3",
+          "name": "红颈沼鹮",
+          "identity": "稀有怪物",
+          "portraitId": "f22-m3-f22-m3"
+        },
+        {
+          "id": "f22-boss-f22-b",
+          "name": "湿原苇冠母体",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f22-boss-f22-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1022
+      },
+      "sourceUID": 1022
+    },
+    "f23-frontier-boss": {
+      "id": "f23-frontier-boss",
+      "title": "F23 · 百汊流洲·交错河网守层遭遇",
+      "location": "第23层·百汊流洲·交错河网·百汊分流枢纽",
+      "floor": "F23",
+      "description": "裂鳍急流鱼、黑背河獭与百汊分流巨鲟构成的湖泽圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f23-m2-f23-m2",
+          "name": "裂鳍急流鱼",
+          "identity": "精英怪物",
+          "portraitId": "f23-m2-f23-m2"
+        },
+        {
+          "id": "f23-m3-f23-m3",
+          "name": "黑背河獭",
+          "identity": "稀有怪物",
+          "portraitId": "f23-m3-f23-m3"
+        },
+        {
+          "id": "f23-boss-f23-b",
+          "name": "百汊分流巨鲟",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f23-boss-f23-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1023
+      },
+      "sourceUID": 1023
+    },
+    "f24-frontier-boss": {
+      "id": "f24-frontier-boss",
+      "title": "F24 · 潜脉幽宫·地底泉河守层遭遇",
+      "location": "第24层·潜脉幽宫·地底泉河·地下蓄水心室",
+      "floor": "F24",
+      "description": "洞颚潜鱼、苍须泉鲵与地脉泉甲兽构成的湖泽圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f24-m2-f24-m2",
+          "name": "洞颚潜鱼",
+          "identity": "精英怪物",
+          "portraitId": "f24-m2-f24-m2"
+        },
+        {
+          "id": "f24-m3-f24-m3",
+          "name": "苍须泉鲵",
+          "identity": "稀有怪物",
+          "portraitId": "f24-m3-f24-m3"
+        },
+        {
+          "id": "f24-boss-f24-b",
+          "name": "地脉泉甲兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f24-boss-f24-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1024
+      },
+      "sourceUID": 1024
+    },
+    "f25-frontier-boss": {
+      "id": "f25-frontier-boss",
+      "title": "F25 · 苍渊静湖·沉光水庭守层遭遇",
+      "location": "第25层·苍渊静湖·沉光水庭·沉光水庭沉钟台",
+      "floor": "F25",
+      "description": "银鳍灯鱼、幽冠深湖鲛与沉光湖王构成的湖泽圈守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f25-m2-f25-m2",
+          "name": "银鳍灯鱼",
+          "identity": "精英怪物",
+          "portraitId": "f25-m2-f25-m2"
+        },
+        {
+          "id": "f25-m3-f25-m3",
+          "name": "幽冠深湖鲛",
+          "identity": "稀有怪物",
+          "portraitId": "f25-m3-f25-m3"
+        },
+        {
+          "id": "f25-boss-f25-b",
+          "name": "沉光湖王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f25-boss-f25-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1025
+      },
+      "sourceUID": 1025
+    },
+    "f26-frontier-boss": {
+      "id": "f26-frontier-boss",
+      "title": "F26 · 沉枝幽泽·没顶水林守层遭遇",
+      "location": "第26层·沉枝幽泽·没顶水林·树心深潭",
+      "floor": "F26",
+      "description": "纹鳍树鲈、苍吻潜林鳄与沉林古鳄王构成的湖泽圈后半段守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f26-m2-f26-m2",
+          "name": "纹鳍树鲈",
+          "identity": "精英怪物",
+          "portraitId": "f26-m2-f26-m2"
+        },
+        {
+          "id": "f26-m3-f26-m3",
+          "name": "苍吻潜林鳄",
+          "identity": "稀有怪物",
+          "portraitId": "f26-m3-f26-m3"
+        },
+        {
+          "id": "f26-boss-f26-b",
+          "name": "沉林古鳄王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f26-boss-f26-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1026
+      },
+      "sourceUID": 1026
+    },
+    "f27-frontier-boss": {
+      "id": "f27-frontier-boss",
+      "title": "F27 · 灰纱迷沼·无声雾原守层遭遇",
+      "location": "第27层·灰纱迷沼·无声雾原·泥炭心岛",
+      "floor": "F27",
+      "description": "赤囊泥蛙、灰冠雾鹫与灰纱雾沼母兽构成的湖泽圈后半段守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f27-m2-f27-m2",
+          "name": "赤囊泥蛙",
+          "identity": "精英怪物",
+          "portraitId": "f27-m2-f27-m2"
+        },
+        {
+          "id": "f27-m3-f27-m3",
+          "name": "灰冠雾鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f27-m3-f27-m3"
+        },
+        {
+          "id": "f27-boss-f27-b",
+          "name": "灰纱雾沼母兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f27-boss-f27-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1027
+      },
+      "sourceUID": 1027
+    },
+    "f28-frontier-boss": {
+      "id": "f28-frontier-boss",
+      "title": "F28 · 潮息岩窟·双向海门守层遭遇",
+      "location": "第28层·潮息岩窟·双向海门·兽镇守主潮阀",
+      "floor": "F28",
+      "description": "锯嘴洞鲈、黑鳍潮穴鳗与双潮洞门守兽构成的湖泽圈后半段守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f28-m2-f28-m2",
+          "name": "锯嘴洞鲈",
+          "identity": "精英怪物",
+          "portraitId": "f28-m2-f28-m2"
+        },
+        {
+          "id": "f28-m3-f28-m3",
+          "name": "黑鳍潮穴鳗",
+          "identity": "稀有怪物",
+          "portraitId": "f28-m3-f28-m3"
+        },
+        {
+          "id": "f28-boss-f28-b",
+          "name": "双潮洞门守兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f28-boss-f28-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1028
+      },
+      "sourceUID": 1028
+    },
+    "f29-frontier-boss": {
+      "id": "f29-frontier-boss",
+      "title": "F29 · 白盐镜湾·晶潮浅海守层遭遇",
+      "location": "第29层·白盐镜湾·晶潮浅海·盐岛中央",
+      "floor": "F29",
+      "description": "银嘴盐滩鱼、赤冠盐鹭与镜湾盐晶巨螯构成的湖泽圈后半段守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f29-m2-f29-m2",
+          "name": "银嘴盐滩鱼",
+          "identity": "精英怪物",
+          "portraitId": "f29-m2-f29-m2"
+        },
+        {
+          "id": "f29-m3-f29-m3",
+          "name": "赤冠盐鹭",
+          "identity": "稀有怪物",
+          "portraitId": "f29-m3-f29-m3"
+        },
+        {
+          "id": "f29-boss-f29-b",
+          "name": "镜湾盐晶巨螯",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f29-boss-f29-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1029
+      },
+      "sourceUID": 1029
+    },
+    "f30-frontier-boss": {
+      "id": "f30-frontier-boss",
+      "title": "F30 · 枯潮分水岭·岩漠前门守层遭遇",
+      "location": "第30层·枯潮分水岭·岩漠前门·将守护岩漠门",
+      "floor": "F30",
+      "description": "黄背砾蜥、铁喙旱鹰与分水岭岩潮守将构成的湖泽圈后半段守层战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f30-m2-f30-m2",
+          "name": "黄背砾蜥",
+          "identity": "精英怪物",
+          "portraitId": "f30-m2-f30-m2"
+        },
+        {
+          "id": "f30-m3-f30-m3",
+          "name": "铁喙旱鹰",
+          "identity": "稀有怪物",
+          "portraitId": "f30-m3-f30-m3"
+        },
+        {
+          "id": "f30-boss-f30-b",
+          "name": "分水岭岩潮守将",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f30-boss-f30-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1030
+      },
+      "sourceUID": 1030
+    },
+    "f31-frontier-boss": {
+      "id": "f31-frontier-boss",
+      "title": "F31 · 断风峡道·鸣砂石门·岩漠圈守层遭遇",
+      "location": "第31层·断风峡道·鸣砂石门·守层Boss区域",
+      "floor": "F31",
+      "description": "断风峡道·鸣砂石门的精英与稀有守卫和断风石门兽构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f31-m2-f31-m2",
+          "name": "赤颚峡蜥",
+          "identity": "精英怪物",
+          "portraitId": "f31-m2-f31-m2"
+        },
+        {
+          "id": "f31-m3-f31-m3",
+          "name": "灰翼岩雕",
+          "identity": "稀有怪物",
+          "portraitId": "f31-m3-f31-m3"
+        },
+        {
+          "id": "f31-boss-f31-b",
+          "name": "断风石门兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f31-boss-f31-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1031
+      },
+      "sourceUID": 1031
+    },
+    "f32-frontier-boss": {
+      "id": "f32-frontier-boss",
+      "title": "F32 · 霜盐高原·碎镜台地·岩漠圈守层遭遇",
+      "location": "第32层·霜盐高原·碎镜台地·守层Boss区域",
+      "floor": "F32",
+      "description": "霜盐高原·碎镜台地的精英与稀有守卫和霜盐晶脊王构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f32-m2-f32-m2",
+          "name": "短吻晶砂蜥",
+          "identity": "精英怪物",
+          "portraitId": "f32-m2-f32-m2"
+        },
+        {
+          "id": "f32-m3-f32-m3",
+          "name": "白额盐隼",
+          "identity": "稀有怪物",
+          "portraitId": "f32-m3-f32-m3"
+        },
+        {
+          "id": "f32-boss-f32-b",
+          "name": "霜盐晶脊王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f32-boss-f32-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1032
+      },
+      "sourceUID": 1032
+    },
+    "f33-frontier-boss": {
+      "id": "f33-frontier-boss",
+      "title": "F33 · 流金砂海·古驿长路·岩漠圈守层遭遇",
+      "location": "第33层·流金砂海·古驿长路·守层Boss区域",
+      "floor": "F33",
+      "description": "流金砂海·古驿长路的精英与稀有守卫和砂海驿道领主构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f33-m2-f33-m2",
+          "name": "沙纹长腿蜥",
+          "identity": "精英怪物",
+          "portraitId": "f33-m2-f33-m2"
+        },
+        {
+          "id": "f33-m3-f33-m3",
+          "name": "黑鬃砂狐",
+          "identity": "稀有怪物",
+          "portraitId": "f33-m3-f33-m3"
+        },
+        {
+          "id": "f33-boss-f33-b",
+          "name": "砂海驿道领主",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f33-boss-f33-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1033
+      },
+      "sourceUID": 1033
+    },
+    "f34-frontier-boss": {
+      "id": "f34-frontier-boss",
+      "title": "F34 · 万柱荒庭·石影迷阵·岩漠圈守层遭遇",
+      "location": "第34层·万柱荒庭·石影迷阵·守层Boss区域",
+      "floor": "F34",
+      "description": "万柱荒庭·石影迷阵的精英与稀有守卫和万柱共振巨灵构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f34-m2-f34-m2",
+          "name": "双尾柱蝎",
+          "identity": "精英怪物",
+          "portraitId": "f34-m2-f34-m2"
+        },
+        {
+          "id": "f34-m3-f34-m3",
+          "name": "金眼石鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f34-m3-f34-m3"
+        },
+        {
+          "id": "f34-boss-f34-b",
+          "name": "万柱共振巨灵",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f34-boss-f34-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1034
+      },
+      "sourceUID": 1034
+    },
+    "f35-frontier-boss": {
+      "id": "f35-frontier-boss",
+      "title": "F35 · 赤痕裂谷·枯河断脉·岩漠圈守层遭遇",
+      "location": "第35层·赤痕裂谷·枯河断脉·守层Boss区域",
+      "floor": "F35",
+      "description": "赤痕裂谷·枯河断脉的精英与稀有守卫和赤痕断层兽构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f35-m2-f35-m2",
+          "name": "铁鳞旱蛇",
+          "identity": "精英怪物",
+          "portraitId": "f35-m2-f35-m2"
+        },
+        {
+          "id": "f35-m3-f35-m3",
+          "name": "赤羽崖鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f35-m3-f35-m3"
+        },
+        {
+          "id": "f35-boss-f35-b",
+          "name": "赤痕断层兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f35-boss-f35-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1035
+      },
+      "sourceUID": 1035
+    },
+    "f36-frontier-boss": {
+      "id": "f36-frontier-boss",
+      "title": "F36 · 琉烬砂海·万镜荒原·岩漠圈守层遭遇",
+      "location": "第36层·琉烬砂海·万镜荒原·守层Boss区域",
+      "floor": "F36",
+      "description": "琉烬砂海·万镜荒原的精英与稀有守卫和万镜琉砂王构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f36-m2-f36-m2",
+          "name": "蓝颚晶蜥",
+          "identity": "精英怪物",
+          "portraitId": "f36-m2-f36-m2"
+        },
+        {
+          "id": "f36-m3-f36-m3",
+          "name": "银眸砂隼",
+          "identity": "稀有怪物",
+          "portraitId": "f36-m3-f36-m3"
+        },
+        {
+          "id": "f36-boss-f36-b",
+          "name": "万镜琉砂王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f36-boss-f36-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1036
+      },
+      "sourceUID": 1036
+    },
+    "f37-frontier-boss": {
+      "id": "f37-frontier-boss",
+      "title": "F37 · 白骨盐盆·空湖裂原·岩漠圈守层遭遇",
+      "location": "第37层·白骨盐盆·空湖裂原·守层Boss区域",
+      "floor": "F37",
+      "description": "白骨盐盆·空湖裂原的精英与稀有守卫和空湖裂甲母兽构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f37-m2-f37-m2",
+          "name": "赤背卤穴蜥",
+          "identity": "精英怪物",
+          "portraitId": "f37-m2-f37-m2"
+        },
+        {
+          "id": "f37-m3-f37-m3",
+          "name": "黑冠盐雕",
+          "identity": "稀有怪物",
+          "portraitId": "f37-m3-f37-m3"
+        },
+        {
+          "id": "f37-boss-f37-b",
+          "name": "空湖裂甲母兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f37-boss-f37-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1037
+      },
+      "sourceUID": 1037
+    },
+    "f38-frontier-boss": {
+      "id": "f38-frontier-boss",
+      "title": "F38 · 埋日王陵·流砂祭道·岩漠圈守层遭遇",
+      "location": "第38层·埋日王陵·流砂祭道·守层Boss区域",
+      "floor": "F38",
+      "description": "埋日王陵·流砂祭道的精英与稀有守卫和埋日王陵镇守者构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f38-m2-f38-m2",
+          "name": "赤牙墓蜥",
+          "identity": "精英怪物",
+          "portraitId": "f38-m2-f38-m2"
+        },
+        {
+          "id": "f38-m3-f38-m3",
+          "name": "暗羽墓枭",
+          "identity": "稀有怪物",
+          "portraitId": "f38-m3-f38-m3"
+        },
+        {
+          "id": "f38-boss-f38-b",
+          "name": "埋日王陵镇守者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f38-boss-f38-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1038
+      },
+      "sourceUID": 1038
+    },
+    "f39-frontier-boss": {
+      "id": "f39-frontier-boss",
+      "title": "F39 · 蚀骨狭谷·千刃风廊·岩漠圈守层遭遇",
+      "location": "第39层·蚀骨狭谷·千刃风廊·守层Boss区域",
+      "floor": "F39",
+      "description": "蚀骨狭谷·千刃风廊的精英与稀有守卫和千刃峡谷风兽构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f39-m2-f39-m2",
+          "name": "钩肢裂岩螳",
+          "identity": "精英怪物",
+          "portraitId": "f39-m2-f39-m2"
+        },
+        {
+          "id": "f39-m3-f39-m3",
+          "name": "银喙风鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f39-m3-f39-m3"
+        },
+        {
+          "id": "f39-boss-f39-b",
+          "name": "千刃峡谷风兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f39-boss-f39-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1039
+      },
+      "sourceUID": 1039
+    },
+    "f40-frontier-boss": {
+      "id": "f40-frontier-boss",
+      "title": "F40 · 赤铁门关·熔界断垒·岩漠圈守层遭遇",
+      "location": "第40层·赤铁门关·熔界断垒·守层Boss区域",
+      "floor": "F40",
+      "description": "赤铁门关·熔界断垒的精英与稀有守卫和熔界赤铁门将构成的岩漠圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f40-m2-f40-m2",
+          "name": "熔颚岩蜥",
+          "identity": "精英怪物",
+          "portraitId": "f40-m2-f40-m2"
+        },
+        {
+          "id": "f40-m3-f40-m3",
+          "name": "黑翼铁雕",
+          "identity": "稀有怪物",
+          "portraitId": "f40-m3-f40-m3"
+        },
+        {
+          "id": "f40-boss-f40-b",
+          "name": "熔界赤铁门将",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f40-boss-f40-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1040
+      },
+      "sourceUID": 1040
+    },
+    "f41-frontier-boss": {
+      "id": "f41-frontier-boss",
+      "title": "F41 · 赤冠火环·焰山外缘 · 熔火圈守层遭遇",
+      "location": "第41层·赤冠火环·焰山外缘·守层Boss区域",
+      "floor": "F41",
+      "description": "赤冠火环·焰山外缘的精英与稀有守卫和火环赤脊兽构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f41-m2-f41-m2",
+          "name": "赤吻熔坡蜥",
+          "identity": "精英怪物",
+          "portraitId": "f41-m2-f41-m2"
+        },
+        {
+          "id": "f41-m3-f41-m3",
+          "name": "炎冠山隼",
+          "identity": "稀有怪物",
+          "portraitId": "f41-m3-f41-m3"
+        },
+        {
+          "id": "f41-boss-f41-b",
+          "name": "火环赤脊兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f41-boss-f41-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1041
+      },
+      "sourceUID": 1041
+    },
+    "f42-frontier-boss": {
+      "id": "f42-frontier-boss",
+      "title": "F42 · 熔脉长川·赤流断台 · 熔火圈守层遭遇",
+      "location": "第42层·熔脉长川·赤流断台·守层Boss区域",
+      "floor": "F42",
+      "description": "熔脉长川·赤流断台的精英与稀有守卫和熔脉分流巨蟒构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f42-m2-f42-m2",
+          "name": "铁吻炽岩鱼",
+          "identity": "精英怪物",
+          "portraitId": "f42-m2-f42-m2"
+        },
+        {
+          "id": "f42-m3-f42-m3",
+          "name": "赤翼熔河鹭",
+          "identity": "稀有怪物",
+          "portraitId": "f42-m3-f42-m3"
+        },
+        {
+          "id": "f42-boss-f42-b",
+          "name": "熔脉分流巨蟒",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f42-boss-f42-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1042
+      },
+      "sourceUID": 1042
+    },
+    "f43-frontier-boss": {
+      "id": "f43-frontier-boss",
+      "title": "F43 · 寂灰荒原·埋火之野 · 熔火圈守层遭遇",
+      "location": "第43层·寂灰荒原·埋火之野·守层Boss区域",
+      "floor": "F43",
+      "description": "寂灰荒原·埋火之野的精英与稀有守卫和寂灰烬冠王构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f43-m2-f43-m2",
+          "name": "赤爪烬地蜥",
+          "identity": "精英怪物",
+          "portraitId": "f43-m2-f43-m2"
+        },
+        {
+          "id": "f43-m3-f43-m3",
+          "name": "苍翼灰原鸢",
+          "identity": "稀有怪物",
+          "portraitId": "f43-m3-f43-m3"
+        },
+        {
+          "id": "f43-boss-f43-b",
+          "name": "寂灰烬冠王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f43-boss-f43-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1043
+      },
+      "sourceUID": 1043
+    },
+    "f44-frontier-boss": {
+      "id": "f44-frontier-boss",
+      "title": "F44 · 沸息岩窟·白汽深层 · 熔火圈守层遭遇",
+      "location": "第44层·沸息岩窟·白汽深层·守层Boss区域",
+      "floor": "F44",
+      "description": "沸息岩窟·白汽深层的精英与稀有守卫和白汽泉炉兽构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f44-m2-f44-m2",
+          "name": "钳吻蒸穴蜥",
+          "identity": "精英怪物",
+          "portraitId": "f44-m2-f44-m2"
+        },
+        {
+          "id": "f44-m3-f44-m3",
+          "name": "白冠汽穴鹳",
+          "identity": "稀有怪物",
+          "portraitId": "f44-m3-f44-m3"
+        },
+        {
+          "id": "f44-boss-f44-b",
+          "name": "白汽泉炉兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f44-boss-f44-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1044
+      },
+      "sourceUID": 1044
+    },
+    "f45-frontier-boss": {
+      "id": "f45-frontier-boss",
+      "title": "F45 · 赤炉废都·沉铁熔城 · 熔火圈守层遭遇",
+      "location": "第45层·赤炉废都·沉铁熔城·守层Boss区域",
+      "floor": "F45",
+      "description": "赤炉废都·沉铁熔城的精英与稀有守卫和沉铁总炉监构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f45-m2-f45-m2",
+          "name": "铁舌熔城蜥",
+          "identity": "精英怪物",
+          "portraitId": "f45-m2-f45-m2"
+        },
+        {
+          "id": "f45-m3-f45-m3",
+          "name": "赤目烟鸢",
+          "identity": "稀有怪物",
+          "portraitId": "f45-m3-f45-m3"
+        },
+        {
+          "id": "f45-boss-f45-b",
+          "name": "沉铁总炉监",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f45-boss-f45-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1045
+      },
+      "sourceUID": 1045
+    },
+    "f46-frontier-boss": {
+      "id": "f46-frontier-boss",
+      "title": "F46 · 赤髓深窟·熔心裂巢 · 熔火圈守层遭遇",
+      "location": "第46层·赤髓深窟·熔心裂巢·守层Boss区域",
+      "floor": "F46",
+      "description": "赤髓深窟·熔心裂巢的精英与稀有守卫和赤髓熔腔母兽构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f46-m2-f46-m2",
+          "name": "黑钩熔穴蝎",
+          "identity": "精英怪物",
+          "portraitId": "f46-m2-f46-m2"
+        },
+        {
+          "id": "f46-m3-f46-m3",
+          "name": "紫颚深窟蝾",
+          "identity": "稀有怪物",
+          "portraitId": "f46-m3-f46-m3"
+        },
+        {
+          "id": "f46-boss-f46-b",
+          "name": "赤髓熔腔母兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f46-boss-f46-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1046
+      },
+      "sourceUID": 1046
+    },
+    "f47-frontier-boss": {
+      "id": "f47-frontier-boss",
+      "title": "F47 · 焰穹天井·坠星火庭 · 熔火圈守层遭遇",
+      "location": "第47层·焰穹天井·坠星火庭·守层Boss区域",
+      "floor": "F47",
+      "description": "焰穹天井·坠星火庭的精英与稀有守卫和穹顶焰翼领主构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f47-m2-f47-m2",
+          "name": "长颚穹壁蛛",
+          "identity": "精英怪物",
+          "portraitId": "f47-m2-f47-m2"
+        },
+        {
+          "id": "f47-m3-f47-m3",
+          "name": "金冠热翔枭",
+          "identity": "稀有怪物",
+          "portraitId": "f47-m3-f47-m3"
+        },
+        {
+          "id": "f47-boss-f47-b",
+          "name": "穹顶焰翼领主",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f47-boss-f47-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1047
+      },
+      "sourceUID": 1047
+    },
+    "f48-frontier-boss": {
+      "id": "f48-frontier-boss",
+      "title": "F48 · 赤铁回廊·千锤鸣道 · 熔火圈守层遭遇",
+      "location": "第48层·赤铁回廊·千锤鸣道·守层Boss区域",
+      "floor": "F48",
+      "description": "赤铁回廊·千锤鸣道的精英与稀有守卫和千锤回廊铁卫构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f48-m2-f48-m2",
+          "name": "四耳廊壁蜥",
+          "identity": "精英怪物",
+          "portraitId": "f48-m2-f48-m2"
+        },
+        {
+          "id": "f48-m3-f48-m3",
+          "name": "铁冠回音蝠",
+          "identity": "稀有怪物",
+          "portraitId": "f48-m3-f48-m3"
+        },
+        {
+          "id": "f48-boss-f48-b",
+          "name": "千锤回廊铁卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f48-boss-f48-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1048
+      },
+      "sourceUID": 1048
+    },
+    "f49-frontier-boss": {
+      "id": "f49-frontier-boss",
+      "title": "F49 · 赤月熔滨·炎湖断岸 · 熔火圈守层遭遇",
+      "location": "第49层·赤月熔滨·炎湖断岸·守层Boss区域",
+      "floor": "F49",
+      "description": "赤月熔滨·炎湖断岸的精英与稀有守卫和赤湖熔潮巨鳄构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f49-m2-f49-m2",
+          "name": "钩吻湖岸蜥",
+          "identity": "精英怪物",
+          "portraitId": "f49-m2-f49-m2"
+        },
+        {
+          "id": "f49-m3-f49-m3",
+          "name": "炎羽赤湖隼",
+          "identity": "稀有怪物",
+          "portraitId": "f49-m3-f49-m3"
+        },
+        {
+          "id": "f49-boss-f49-b",
+          "name": "赤湖熔潮巨鳄",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f49-boss-f49-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1049
+      },
+      "sourceUID": 1049
+    },
+    "f50-frontier-boss": {
+      "id": "f50-frontier-boss",
+      "title": "F50 · 烬雪门关·冷热分界 · 熔火圈守层遭遇",
+      "location": "第50层·烬雪门关·冷热分界·守层Boss区域",
+      "floor": "F50",
+      "description": "烬雪门关·冷热分界的精英与稀有守卫和烬雪双极门将构成的熔火圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f50-m2-f50-m2",
+          "name": "霜颚熔脊蜥",
+          "identity": "精英怪物",
+          "portraitId": "f50-m2-f50-m2"
+        },
+        {
+          "id": "f50-m3-f50-m3",
+          "name": "白焰断层鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f50-m3-f50-m3"
+        },
+        {
+          "id": "f50-boss-f50-b",
+          "name": "烬雪双极门将",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f50-boss-f50-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1050
+      },
+      "sourceUID": 1050
+    },
+    "f51-frontier-boss": {
+      "id": "f51-frontier-boss",
+      "title": "F51 · 霜枝边境·初雪寒林 · 冰原圈守层遭遇",
+      "location": "第51层·霜枝边境·初雪寒林·守层Boss区域",
+      "floor": "F51",
+      "description": "霜枝边境·初雪寒林的精英与稀有守卫和霜枝白角王构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f51-m2-f51-m2",
+          "name": "银爪林貂",
+          "identity": "精英怪物",
+          "portraitId": "f51-m2-f51-m2"
+        },
+        {
+          "id": "f51-m3-f51-m3",
+          "name": "霜翎雪鹰",
+          "identity": "稀有怪物",
+          "portraitId": "f51-m3-f51-m3"
+        },
+        {
+          "id": "f51-boss-f51-b",
+          "name": "霜枝白角王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f51-boss-f51-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1051
+      },
+      "sourceUID": 1051
+    },
+    "f52-frontier-boss": {
+      "id": "f52-frontier-boss",
+      "title": "F52 · 银脉冻川·冰封水网 · 冰原圈守层遭遇",
+      "location": "第52层·银脉冻川·冰封水网·守层Boss区域",
+      "floor": "F52",
+      "description": "银脉冻川·冰封水网的精英与稀有守卫和银脉冰河主兽构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f52-m2-f52-m2",
+          "name": "长吻寒鳍鱼",
+          "identity": "精英怪物",
+          "portraitId": "f52-m2-f52-m2"
+        },
+        {
+          "id": "f52-m3-f52-m3",
+          "name": "黑背冰河獭",
+          "identity": "稀有怪物",
+          "portraitId": "f52-m3-f52-m3"
+        },
+        {
+          "id": "f52-boss-f52-b",
+          "name": "银脉冰河主兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f52-boss-f52-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1052
+      },
+      "sourceUID": 1052
+    },
+    "f53-frontier-boss": {
+      "id": "f53-frontier-boss",
+      "title": "F53 · 苍蓝断冰·千隙冰川 · 冰原圈守层遭遇",
+      "location": "第53层·苍蓝断冰·千隙冰川·守层Boss区域",
+      "floor": "F53",
+      "description": "苍蓝断冰·千隙冰川的精英与稀有守卫和苍蓝裂冰巨兽构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f53-m2-f53-m2",
+          "name": "钩爪裂冰蜥",
+          "identity": "精英怪物",
+          "portraitId": "f53-m2-f53-m2"
+        },
+        {
+          "id": "f53-m3-f53-m3",
+          "name": "蓝翎冰谷鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f53-m3-f53-m3"
+        },
+        {
+          "id": "f53-boss-f53-b",
+          "name": "苍蓝裂冰巨兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f53-boss-f53-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1053
+      },
+      "sourceUID": 1053
+    },
+    "f54-frontier-boss": {
+      "id": "f54-frontier-boss",
+      "title": "F54 · 白息荒域·永风雪原 · 冰原圈守层遭遇",
+      "location": "第54层·白息荒域·永风雪原·守层Boss区域",
+      "floor": "F54",
+      "description": "白息荒域·永风雪原的精英与稀有守卫和永风霜鬃王构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f54-m2-f54-m2",
+          "name": "赤鬃雪狼",
+          "identity": "精英怪物",
+          "portraitId": "f54-m2-f54-m2"
+        },
+        {
+          "id": "f54-m3-f54-m3",
+          "name": "白冠风雪雕",
+          "identity": "稀有怪物",
+          "portraitId": "f54-m3-f54-m3"
+        },
+        {
+          "id": "f54-boss-f54-b",
+          "name": "永风霜鬃王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f54-boss-f54-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1054
+      },
+      "sourceUID": 1054
+    },
+    "f55-frontier-boss": {
+      "id": "f55-frontier-boss",
+      "title": "F55 · 晶眠深宫·万棱冰窟 · 冰原圈守层遭遇",
+      "location": "第55层·晶眠深宫·万棱冰窟·守层Boss区域",
+      "floor": "F55",
+      "description": "晶眠深宫·万棱冰窟的精英与稀有守卫和万棱晶眠守卫构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f55-m2-f55-m2",
+          "name": "霜颚冰洞鱼",
+          "identity": "精英怪物",
+          "portraitId": "f55-m2-f55-m2"
+        },
+        {
+          "id": "f55-m3-f55-m3",
+          "name": "苍瞳寒湖鲵",
+          "identity": "稀有怪物",
+          "portraitId": "f55-m3-f55-m3"
+        },
+        {
+          "id": "f55-boss-f55-b",
+          "name": "万棱晶眠守卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f55-boss-f55-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1055
+      },
+      "sourceUID": 1055
+    },
+    "f56-frontier-boss": {
+      "id": "f56-frontier-boss",
+      "title": "F56 · 七辉极野·流光雪穹 · 冰原圈守层遭遇",
+      "location": "第56层·七辉极野·流光雪穹·守层Boss区域",
+      "floor": "F56",
+      "description": "七辉极野·流光雪穹的精英与稀有守卫和极光巡界兽构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f56-m2-f56-m2",
+          "name": "蓝爪磁纹鼬",
+          "identity": "精英怪物",
+          "portraitId": "f56-m2-f56-m2"
+        },
+        {
+          "id": "f56-m3-f56-m3",
+          "name": "紫翎极光雕",
+          "identity": "稀有怪物",
+          "portraitId": "f56-m3-f56-m3"
+        },
+        {
+          "id": "f56-boss-f56-b",
+          "name": "极光巡界兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f56-boss-f56-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1056
+      },
+      "sourceUID": 1056
+    },
+    "f57-frontier-boss": {
+      "id": "f57-frontier-boss",
+      "title": "F57 · 苍壁寒垒·千盾冻城 · 冰原圈守层遭遇",
+      "location": "第57层·苍壁寒垒·千盾冻城·守层Boss区域",
+      "floor": "F57",
+      "description": "苍壁寒垒·千盾冻城的精英与稀有守卫和苍壁冰垒统领构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f57-m2-f57-m2",
+          "name": "双钩城壁蝎",
+          "identity": "精英怪物",
+          "portraitId": "f57-m2-f57-m2"
+        },
+        {
+          "id": "f57-m3-f57-m3",
+          "name": "黑额寒城鸦",
+          "identity": "稀有怪物",
+          "portraitId": "f57-m3-f57-m3"
+        },
+        {
+          "id": "f57-boss-f57-b",
+          "name": "苍壁冰垒统领",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f57-boss-f57-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1057
+      },
+      "sourceUID": 1057
+    },
+    "f58-frontier-boss": {
+      "id": "f58-frontier-boss",
+      "title": "F58 · 无声镜湖·万年冻心 · 冰原圈守层遭遇",
+      "location": "第58层·无声镜湖·万年冻心·守层Boss区域",
+      "floor": "F58",
+      "description": "无声镜湖·万年冻心的精英与稀有守卫和万年冻湖主兽构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f58-m2-f58-m2",
+          "name": "白吻古湖鱼",
+          "identity": "精英怪物",
+          "portraitId": "f58-m2-f58-m2"
+        },
+        {
+          "id": "f58-m3-f58-m3",
+          "name": "玄背潜冰鲵",
+          "identity": "稀有怪物",
+          "portraitId": "f58-m3-f58-m3"
+        },
+        {
+          "id": "f58-boss-f58-b",
+          "name": "万年冻湖主兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f58-boss-f58-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1058
+      },
+      "sourceUID": 1058
+    },
+    "f59-frontier-boss": {
+      "id": "f59-frontier-boss",
+      "title": "F59 · 潜霜暗脉·浮冰幽河 · 冰原圈守层遭遇",
+      "location": "第59层·潜霜暗脉·浮冰幽河·守层Boss区域",
+      "floor": "F59",
+      "description": "潜霜暗脉·浮冰幽河的精英与稀有守卫和潜霜暗河领主构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f59-m2-f59-m2",
+          "name": "钩鳍暗流鱼",
+          "identity": "精英怪物",
+          "portraitId": "f59-m2-f59-m2"
+        },
+        {
+          "id": "f59-m3-f59-m3",
+          "name": "苍颚冰河螈",
+          "identity": "稀有怪物",
+          "portraitId": "f59-m3-f59-m3"
+        },
+        {
+          "id": "f59-boss-f59-b",
+          "name": "潜霜暗河领主",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f59-boss-f59-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1059
+      },
+      "sourceUID": 1059
+    },
+    "f60-frontier-boss": {
+      "id": "f60-frontier-boss",
+      "title": "F60 · 霜碑终关·遗世冰门 · 冰原圈守层遭遇",
+      "location": "第60层·霜碑终关·遗世冰门·守层Boss区域",
+      "floor": "F60",
+      "description": "霜碑终关·遗世冰门的精英与稀有守卫和遗世霜碑门将构成的冰原圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f60-m2-f60-m2",
+          "name": "赤吻碑穴蜥",
+          "identity": "精英怪物",
+          "portraitId": "f60-m2-f60-m2"
+        },
+        {
+          "id": "f60-m3-f60-m3",
+          "name": "雪冠石楼枭",
+          "identity": "稀有怪物",
+          "portraitId": "f60-m3-f60-m3"
+        },
+        {
+          "id": "f60-boss-f60-b",
+          "name": "遗世霜碑门将",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f60-boss-f60-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1060
+      },
+      "sourceUID": 1060
+    },
+    "f61-frontier-boss": {
+      "id": "f61-frontier-boss",
+      "title": "F61 · 断冠王都·倾城残垣 · 遗迹圈守层遭遇",
+      "location": "第61层·断冠王都·倾城残垣·守层Boss区域",
+      "floor": "F61",
+      "description": "断冠王都·倾城残垣的精英、稀有守卫与倾城断冠卫构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f61-m2-f61-m2",
+          "name": "赤喙城隙雀",
+          "identity": "精英怪物",
+          "portraitId": "f61-m2-f61-m2"
+        },
+        {
+          "id": "f61-m3-f61-m3",
+          "name": "玄尾断塔隼",
+          "identity": "稀有怪物",
+          "portraitId": "f61-m3-f61-m3"
+        },
+        {
+          "id": "f61-boss-f61-b",
+          "name": "倾城断冠卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f61-boss-f61-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1061
+      },
+      "sourceUID": 1061
+    },
+    "f62-frontier-boss": {
+      "id": "f62-frontier-boss",
+      "title": "F62 · 千页幽廊·无声书府 · 遗迹圈守层遭遇",
+      "location": "第62层·千页幽廊·无声书府·守层Boss区域",
+      "floor": "F62",
+      "description": "千页幽廊·无声书府的精英、稀有守卫与万卷归档主机构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f62-m2-f62-m2",
+          "name": "墨足猎书蛛",
+          "identity": "精英怪物",
+          "portraitId": "f62-m2-f62-m2"
+        },
+        {
+          "id": "f62-m3-f62-m3",
+          "name": "金眸藏阁枭",
+          "identity": "稀有怪物",
+          "portraitId": "f62-m3-f62-m3"
+        },
+        {
+          "id": "f62-boss-f62-b",
+          "name": "万卷归档主机",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f62-boss-f62-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1062
+      },
+      "sourceUID": 1062
+    },
+    "f63-frontier-boss": {
+      "id": "f63-frontier-boss",
+      "title": "F63 · 沉渠旧域·暗水废城 · 遗迹圈守层遭遇",
+      "location": "第63层·沉渠旧域·暗水废城·守层Boss区域",
+      "floor": "F63",
+      "description": "沉渠旧域·暗水废城的精英、稀有守卫与沉渠闸门监察者构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f63-m2-f63-m2",
+          "name": "钝牙暗渠鱼",
+          "identity": "精英怪物",
+          "portraitId": "f63-m2-f63-m2"
+        },
+        {
+          "id": "f63-m3-f63-m3",
+          "name": "黄瞳沉渠鲵",
+          "identity": "稀有怪物",
+          "portraitId": "f63-m3-f63-m3"
+        },
+        {
+          "id": "f63-boss-f63-b",
+          "name": "沉渠闸门监察者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f63-boss-f63-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1063
+      },
+      "sourceUID": 1063
+    },
+    "f64-frontier-boss": {
+      "id": "f64-frontier-boss",
+      "title": "F64 · 锈轮荒带·机械遗骸原 · 遗迹圈守层遭遇",
+      "location": "第64层·锈轮荒带·机械遗骸原·守层Boss区域",
+      "floor": "F64",
+      "description": "锈轮荒带·机械遗骸原的精英、稀有守卫与锈轮总装机构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f64-m2-f64-m2",
+          "name": "赤节机轨螳",
+          "identity": "精英怪物",
+          "portraitId": "f64-m2-f64-m2"
+        },
+        {
+          "id": "f64-m3-f64-m3",
+          "name": "白瞳废架隼",
+          "identity": "稀有怪物",
+          "portraitId": "f64-m3-f64-m3"
+        },
+        {
+          "id": "f64-boss-f64-b",
+          "name": "锈轮总装机",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f64-boss-f64-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1064
+      },
+      "sourceUID": 1064
+    },
+    "f65-frontier-boss": {
+      "id": "f65-frontier-boss",
+      "title": "F65 · 残辉圣堂·破誓光庭 · 遗迹圈守层遭遇",
+      "location": "第65层·残辉圣堂·破誓光庭·守层Boss区域",
+      "floor": "F65",
+      "description": "残辉圣堂·破誓光庭的精英、稀有守卫与破誓圣堂裁定者构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f65-m2-f65-m2",
+          "name": "琉眼拱廊蛛",
+          "identity": "精英怪物",
+          "portraitId": "f65-m2-f65-m2"
+        },
+        {
+          "id": "f65-m3-f65-m3",
+          "name": "玄冠礼庭鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f65-m3-f65-m3"
+        },
+        {
+          "id": "f65-boss-f65-b",
+          "name": "破誓圣堂裁定者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f65-boss-f65-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1065
+      },
+      "sourceUID": 1065
+    },
+    "f66-frontier-boss": {
+      "id": "f66-frontier-boss",
+      "title": "F66 · 烬钟残院·灰祷教堂 · 遗迹圈守层遭遇",
+      "location": "第66层·烬钟残院·灰祷教堂·守层Boss区域",
+      "floor": "F66",
+      "description": "烬钟残院·灰祷教堂的精英、稀有守卫与烬钟守祷者构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f66-m2-f66-m2",
+          "name": "赤吻炭梁蜥",
+          "identity": "精英怪物",
+          "portraitId": "f66-m2-f66-m2"
+        },
+        {
+          "id": "f66-m3-f66-m3",
+          "name": "幽翎钟塔鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f66-m3-f66-m3"
+        },
+        {
+          "id": "f66-boss-f66-b",
+          "name": "烬钟守祷者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f66-boss-f66-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1066
+      },
+      "sourceUID": 1066
+    },
+    "f67-frontier-boss": {
+      "id": "f67-frontier-boss",
+      "title": "F67 · 断轴工域·失落铸坊 · 遗迹圈守层遭遇",
+      "location": "第67层·断轴工域·失落铸坊·守层Boss区域",
+      "floor": "F67",
+      "description": "断轴工域·失落铸坊的精英、稀有守卫与失落工房总机师构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f67-m2-f67-m2",
+          "name": "蓝脊机缝蜥",
+          "identity": "精英怪物",
+          "portraitId": "f67-m2-f67-m2"
+        },
+        {
+          "id": "f67-m3-f67-m3",
+          "name": "赤眼吊架隼",
+          "identity": "稀有怪物",
+          "portraitId": "f67-m3-f67-m3"
+        },
+        {
+          "id": "f67-boss-f67-b",
+          "name": "失落工房总机师",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f67-boss-f67-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1067
+      },
+      "sourceUID": 1067
+    },
+    "f68-frontier-boss": {
+      "id": "f68-frontier-boss",
+      "title": "F68 · 玄寝王陵·千棺地宫 · 遗迹圈守层遭遇",
+      "location": "第68层·玄寝王陵·千棺地宫·守层Boss区域",
+      "floor": "F68",
+      "description": "玄寝王陵·千棺地宫的精英、稀有守卫与玄寝石棺王构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f68-m2-f68-m2",
+          "name": "紫颚墓廊蜥",
+          "identity": "精英怪物",
+          "portraitId": "f68-m2-f68-m2"
+        },
+        {
+          "id": "f68-m3-f68-m3",
+          "name": "玄翎地宫枭",
+          "identity": "稀有怪物",
+          "portraitId": "f68-m3-f68-m3"
+        },
+        {
+          "id": "f68-boss-f68-b",
+          "name": "玄寝石棺王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f68-boss-f68-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1068
+      },
+      "sourceUID": 1068
+    },
+    "f69-frontier-boss": {
+      "id": "f69-frontier-boss",
+      "title": "F69 · 断界祭坛·裂脉深庭 · 遗迹圈守层遭遇",
+      "location": "第69层·断界祭坛·裂脉深庭·守层Boss区域",
+      "floor": "F69",
+      "description": "断界祭坛·裂脉深庭的精英、稀有守卫与裂界祭司构装体构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f69-m2-f69-m2",
+          "name": "青吻裂纹蜥",
+          "identity": "精英怪物",
+          "portraitId": "f69-m2-f69-m2"
+        },
+        {
+          "id": "f69-m3-f69-m3",
+          "name": "苍羽深庭鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f69-m3-f69-m3"
+        },
+        {
+          "id": "f69-boss-f69-b",
+          "name": "裂界祭司构装体",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f69-boss-f69-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1069
+      },
+      "sourceUID": 1069
+    },
+    "f70-frontier-boss": {
+      "id": "f70-frontier-boss",
+      "title": "F70 · 天阶残门·云界古关 · 遗迹圈守层遭遇",
+      "location": "第70层·天阶残门·云界古关·守层Boss区域",
+      "floor": "F70",
+      "description": "天阶残门·云界古关的精英、稀有守卫与云界古关门将构成的遗迹圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f70-m2-f70-m2",
+          "name": "赤钩关壁蜥",
+          "identity": "精英怪物",
+          "portraitId": "f70-m2-f70-m2"
+        },
+        {
+          "id": "f70-m3-f70-m3",
+          "name": "银冠云门隼",
+          "identity": "稀有怪物",
+          "portraitId": "f70-m3-f70-m3"
+        },
+        {
+          "id": "f70-boss-f70-b",
+          "name": "云界古关门将",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f70-boss-f70-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1070
+      },
+      "sourceUID": 1070
+    },
+    "f71-frontier-boss": {
+      "id": "f71-frontier-boss",
+      "title": "F71 · 云断外廊·千仞崖庭 · 云海圈守层遭遇",
+      "location": "第71层·千仞崖庭·守层Boss区域",
+      "floor": "F71",
+      "description": "楼层｜F71 云断外廊·千仞崖庭的精英、稀有守卫与断崖云翼兽构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f71-m2-f71-m2",
+          "name": "赤钩云壁蜥",
+          "identity": "精英怪物",
+          "portraitId": "f71-m2-f71-m2"
+        },
+        {
+          "id": "f71-m3-f71-m3",
+          "name": "金翎断崖鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f71-m3-f71-m3"
+        },
+        {
+          "id": "f71-boss-f71-b",
+          "name": "断崖云翼兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f71-boss-f71-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1071
+      },
+      "sourceUID": 1071
+    },
+    "f72-frontier-boss": {
+      "id": "f72-frontier-boss",
+      "title": "F72 · 鸣风天桥·逆流长道 · 云海圈守层遭遇",
+      "location": "第72层·逆流长道·守层Boss区域",
+      "floor": "F72",
+      "description": "楼层｜F72 鸣风天桥·逆流长道的精英、稀有守卫与双风桥梁守将构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f72-m2-f72-m2",
+          "name": "长须桥网蛛",
+          "identity": "精英怪物",
+          "portraitId": "f72-m2-f72-m2"
+        },
+        {
+          "id": "f72-m3-f72-m3",
+          "name": "苍喙风廊燕",
+          "identity": "稀有怪物",
+          "portraitId": "f72-m3-f72-m3"
+        },
+        {
+          "id": "f72-boss-f72-b",
+          "name": "双风桥梁守将",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f72-boss-f72-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1072
+      },
+      "sourceUID": 1072
+    },
+    "f73-frontier-boss": {
+      "id": "f73-frontier-boss",
+      "title": "F73 · 浮环天庭·悬空回廊 · 云海圈守层遭遇",
+      "location": "第73层·悬空回廊·守层Boss区域",
+      "floor": "F73",
+      "description": "楼层｜F73 浮环天庭·悬空回廊的精英、稀有守卫与浮环天庭执卫构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f73-m2-f73-m2",
+          "name": "紫背环廊蜥",
+          "identity": "精英怪物",
+          "portraitId": "f73-m2-f73-m2"
+        },
+        {
+          "id": "f73-m3-f73-m3",
+          "name": "银瞳云环雕",
+          "identity": "稀有怪物",
+          "portraitId": "f73-m3-f73-m3"
+        },
+        {
+          "id": "f73-boss-f73-b",
+          "name": "浮环天庭执卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f73-boss-f73-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1073
+      },
+      "sourceUID": 1073
+    },
+    "f74-frontier-boss": {
+      "id": "f74-frontier-boss",
+      "title": "F74 · 苍瞳魔廊·青眼之厅 · 云海圈守层遭遇",
+      "location": "第74层·青眼之厅·守层Boss区域",
+      "floor": "F74",
+      "description": "楼层｜F74 苍瞳魔廊·青眼之厅的精英、稀有守卫与青眼恶魔构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f74-m2-f74-m2",
+          "name": "蓝脊兵廊蜥",
+          "identity": "精英怪物",
+          "portraitId": "f74-m2-f74-m2"
+        },
+        {
+          "id": "f74-m3-f74-m3",
+          "name": "黑翼云穴枭",
+          "identity": "稀有怪物",
+          "portraitId": "f74-m3-f74-m3"
+        },
+        {
+          "id": "f74-boss-blue-eyed-demon",
+          "name": "青眼恶魔",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f74-boss-blue-eyed-demon"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1074
+      },
+      "sourceUID": 1074
+    },
+    "f75-frontier-boss": {
+      "id": "f75-frontier-boss",
+      "title": "F75 · 白骸死廊·猎骨之庭 · 云海圈守层遭遇",
+      "location": "第75层·猎骨之庭·守层Boss区域",
+      "floor": "F75",
+      "description": "楼层｜F75 白骸死廊·猎骨之庭的精英、稀有守卫与骸骨猎手构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f75-m2-f75-m2",
+          "name": "赤钳骨廊螳",
+          "identity": "精英怪物",
+          "portraitId": "f75-m2-f75-m2"
+        },
+        {
+          "id": "f75-m3-f75-m3",
+          "name": "苍目裂骨鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f75-m3-f75-m3"
+        },
+        {
+          "id": "f75-boss-bone-hunter",
+          "name": "骸骨猎手",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f75-boss-bone-hunter"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1075
+      },
+      "sourceUID": 1075
+    },
+    "f76-frontier-boss": {
+      "id": "f76-frontier-boss",
+      "title": "F76 · 群星浮屿·千岛云庭 · 云海圈守层遭遇",
+      "location": "第76层·千岛云庭·守层Boss区域",
+      "floor": "F76",
+      "description": "楼层｜F76 群星浮屿·千岛云庭的精英、稀有守卫与千屿浮冠兽构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f76-m2-f76-m2",
+          "name": "青翼滑膜蜥",
+          "identity": "精英怪物",
+          "portraitId": "f76-m2-f76-m2"
+        },
+        {
+          "id": "f76-m3-f76-m3",
+          "name": "白冠星屿雕",
+          "identity": "稀有怪物",
+          "portraitId": "f76-m3-f76-m3"
+        },
+        {
+          "id": "f76-boss-f76-b",
+          "name": "千屿浮冠兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f76-boss-f76-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1076
+      },
+      "sourceUID": 1076
+    },
+    "f77-frontier-boss": {
+      "id": "f77-frontier-boss",
+      "title": "F77 · 紫电云狱·鸣雷天层 · 云海圈守层遭遇",
+      "location": "第77层·鸣雷天层·守层Boss区域",
+      "floor": "F77",
+      "description": "楼层｜F77 紫电云狱·鸣雷天层的精英、稀有守卫与紫电云狱主宰构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f77-m2-f77-m2",
+          "name": "蓝颚雷云蜥",
+          "identity": "精英怪物",
+          "portraitId": "f77-m2-f77-m2"
+        },
+        {
+          "id": "f77-m3-f77-m3",
+          "name": "赤瞳电羽隼",
+          "identity": "稀有怪物",
+          "portraitId": "f77-m3-f77-m3"
+        },
+        {
+          "id": "f77-boss-f77-b",
+          "name": "紫电云狱主宰",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f77-boss-f77-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1077
+      },
+      "sourceUID": 1077
+    },
+    "f78-frontier-boss": {
+      "id": "f78-frontier-boss",
+      "title": "F78 · 天蚀巨穹·万风石庭 · 云海圈守层遭遇",
+      "location": "第78层·万风石庭·守层Boss区域",
+      "floor": "F78",
+      "description": "楼层｜F78 天蚀巨穹·万风石庭的精英、稀有守卫与天蚀穹顶风王构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f78-m2-f78-m2",
+          "name": "钩尾风穴蜥",
+          "identity": "精英怪物",
+          "portraitId": "f78-m2-f78-m2"
+        },
+        {
+          "id": "f78-m3-f78-m3",
+          "name": "玄冠旋风鹫",
+          "identity": "稀有怪物",
+          "portraitId": "f78-m3-f78-m3"
+        },
+        {
+          "id": "f78-boss-f78-b",
+          "name": "天蚀穹顶风王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f78-boss-f78-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1078
+      },
+      "sourceUID": 1078
+    },
+    "f79-frontier-boss": {
+      "id": "f79-frontier-boss",
+      "title": "F79 · 残虹天路·百折断桥 · 云海圈守层遭遇",
+      "location": "第79层·百折断桥·守层Boss区域",
+      "floor": "F79",
+      "description": "楼层｜F79 残虹天路·百折断桥的精英、稀有守卫与百折虹桥守卫构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f79-m2-f79-m2",
+          "name": "赤爪断梁蜥",
+          "identity": "精英怪物",
+          "portraitId": "f79-m2-f79-m2"
+        },
+        {
+          "id": "f79-m3-f79-m3",
+          "name": "蓝翎云桥枭",
+          "identity": "稀有怪物",
+          "portraitId": "f79-m3-f79-m3"
+        },
+        {
+          "id": "f79-boss-f79-b",
+          "name": "百折虹桥守卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f79-boss-f79-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1079
+      },
+      "sourceUID": 1079
+    },
+    "f80-frontier-boss": {
+      "id": "f80-frontier-boss",
+      "title": "F80 · 坠云终关·深渊天门 · 云海圈守层遭遇",
+      "location": "第80层·深渊天门·守层Boss区域",
+      "floor": "F80",
+      "description": "楼层｜F80 坠云终关·深渊天门的精英、稀有守卫与坠云深门裁卫构成的云海圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f80-m2-f80-m2",
+          "name": "紫吻暗壁蜥",
+          "identity": "精英怪物",
+          "portraitId": "f80-m2-f80-m2"
+        },
+        {
+          "id": "f80-m3-f80-m3",
+          "name": "玄翎深门雕",
+          "identity": "稀有怪物",
+          "portraitId": "f80-m3-f80-m3"
+        },
+        {
+          "id": "f80-boss-f80-b",
+          "name": "坠云深门裁卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f80-boss-f80-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1080
+      },
+      "sourceUID": 1080
+    },
+    "f81-frontier-boss": {
+      "id": "f81-frontier-boss",
+      "title": "F81 · F81 断层黑喉·塌陷裂口 · 深渊圈守层遭遇",
+      "location": "第81层·F81 断层黑喉·塌陷裂口·守层Boss区域",
+      "floor": "F81",
+      "description": "楼层｜F81 断层黑喉·塌陷裂口的精英、稀有守卫与黑喉裂层巨兽构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f81-m2-f81-m2",
+          "name": "赤颚断壁蜥",
+          "identity": "精英怪物",
+          "portraitId": "f81-m2-f81-m2"
+        },
+        {
+          "id": "f81-m3-f81-m3",
+          "name": "玄翼坠穴蝠",
+          "identity": "稀有怪物",
+          "portraitId": "f81-m3-f81-m3"
+        },
+        {
+          "id": "f81-boss-f81-b",
+          "name": "黑喉裂层巨兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f81-boss-f81-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1081
+      },
+      "sourceUID": 1081
+    },
+    "f82-frontier-boss": {
+      "id": "f82-frontier-boss",
+      "title": "F82 · F82 墨潮幽域·无光洞海 · 深渊圈守层遭遇",
+      "location": "第82层·F82 墨潮幽域·无光洞海·守层Boss区域",
+      "floor": "F82",
+      "description": "楼层｜F82 墨潮幽域·无光洞海的精英、稀有守卫与无光潮渊巨鲨构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f82-m2-f82-m2",
+          "name": "钩齿暗海鱼",
+          "identity": "精英怪物",
+          "portraitId": "f82-m2-f82-m2"
+        },
+        {
+          "id": "f82-m3-f82-m3",
+          "name": "苍颚无目鲨",
+          "identity": "稀有怪物",
+          "portraitId": "f82-m3-f82-m3"
+        },
+        {
+          "id": "f82-boss-f82-b",
+          "name": "无光潮渊巨鲨",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f82-boss-f82-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1082
+      },
+      "sourceUID": 1082
+    },
+    "f83-frontier-boss": {
+      "id": "f83-frontier-boss",
+      "title": "F83 · F83 蚀辉矿庭·腐化晶脉 · 深渊圈守层遭遇",
+      "location": "第83层·F83 蚀辉矿庭·腐化晶脉·守层Boss区域",
+      "floor": "F83",
+      "description": "楼层｜F83 蚀辉矿庭·腐化晶脉的精英、稀有守卫与蚀辉晶脉母核构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f83-m2-f83-m2",
+          "name": "紫脊矿穴蜥",
+          "identity": "精英怪物",
+          "portraitId": "f83-m2-f83-m2"
+        },
+        {
+          "id": "f83-m3-f83-m3",
+          "name": "黑瞳蚀晶枭",
+          "identity": "稀有怪物",
+          "portraitId": "f83-m3-f83-m3"
+        },
+        {
+          "id": "f83-boss-f83-b",
+          "name": "蚀辉晶脉母核",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f83-boss-f83-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1083
+      },
+      "sourceUID": 1083
+    },
+    "f84-frontier-boss": {
+      "id": "f84-frontier-boss",
+      "title": "F84 · F84 寂响深庭·回声深渊 · 深渊圈守层遭遇",
+      "location": "第84层·F84 寂响深庭·回声深渊·守层Boss区域",
+      "floor": "F84",
+      "description": "楼层｜F84 寂响深庭·回声深渊的精英、稀有守卫与深庭回声领主构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f84-m2-f84-m2",
+          "name": "六足听震蜥",
+          "identity": "精英怪物",
+          "portraitId": "f84-m2-f84-m2"
+        },
+        {
+          "id": "f84-m3-f84-m3",
+          "name": "幽冠回音鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f84-m3-f84-m3"
+        },
+        {
+          "id": "f84-boss-f84-b",
+          "name": "深庭回声领主",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f84-boss-f84-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1084
+      },
+      "sourceUID": 1084
+    },
+    "f85-frontier-boss": {
+      "id": "f85-frontier-boss",
+      "title": "F85 · F85 绝黯门庭·渊底封关 · 深渊圈守层遭遇",
+      "location": "第85层·F85 绝黯门庭·渊底封关·守层Boss区域",
+      "floor": "F85",
+      "description": "楼层｜F85 绝黯门庭·渊底封关的精英、稀有守卫与绝黯渊门镇卫构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f85-m2-f85-m2",
+          "name": "钩颚盲岩蜥",
+          "identity": "精英怪物",
+          "portraitId": "f85-m2-f85-m2"
+        },
+        {
+          "id": "f85-m3-f85-m3",
+          "name": "黑冠渊庭鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f85-m3-f85-m3"
+        },
+        {
+          "id": "f85-boss-f85-b",
+          "name": "绝黯渊门镇卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f85-boss-f85-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1085
+      },
+      "sourceUID": 1085
+    },
+    "f86-frontier-boss": {
+      "id": "f86-frontier-boss",
+      "title": "F86 · F86 沉碑幽林·溺石之域 · 深渊圈守层遭遇",
+      "location": "第86层·F86 沉碑幽林·溺石之域·守层Boss区域",
+      "floor": "F86",
+      "description": "楼层｜F86 沉碑幽林·溺石之域的精英、稀有守卫与沉碑潮甲王构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f86-m2-f86-m2",
+          "name": "赤鳍石林鱼",
+          "identity": "精英怪物",
+          "portraitId": "f86-m2-f86-m2"
+        },
+        {
+          "id": "f86-m3-f86-m3",
+          "name": "苍颚幽林鳄",
+          "identity": "稀有怪物",
+          "portraitId": "f86-m3-f86-m3"
+        },
+        {
+          "id": "f86-boss-f86-b",
+          "name": "沉碑潮甲王",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f86-boss-f86-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1086
+      },
+      "sourceUID": 1086
+    },
+    "f87-frontier-boss": {
+      "id": "f87-frontier-boss",
+      "title": "F87 · F87 腐月暗湖·黑潮渊滨 · 深渊圈守层遭遇",
+      "location": "第87层·F87 腐月暗湖·黑潮渊滨·守层Boss区域",
+      "floor": "F87",
+      "description": "楼层｜F87 腐月暗湖·黑潮渊滨的精英、稀有守卫与腐月黑潮母魟构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f87-m2-f87-m2",
+          "name": "铁齿黑潮鲶",
+          "identity": "精英怪物",
+          "portraitId": "f87-m2-f87-m2"
+        },
+        {
+          "id": "f87-m3-f87-m3",
+          "name": "幽鳍暗湖魟",
+          "identity": "稀有怪物",
+          "portraitId": "f87-m3-f87-m3"
+        },
+        {
+          "id": "f87-boss-f87-b",
+          "name": "腐月黑潮母魟",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f87-boss-f87-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1087
+      },
+      "sourceUID": 1087
+    },
+    "f88-frontier-boss": {
+      "id": "f88-frontier-boss",
+      "title": "F88 · F88 悬命锁域·断链天堑 · 深渊圈守层遭遇",
+      "location": "第88层·F88 悬命锁域·断链天堑·守层Boss区域",
+      "floor": "F88",
+      "description": "楼层｜F88 悬命锁域·断链天堑的精英、稀有守卫与悬命断链守卫构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f88-m2-f88-m2",
+          "name": "青钩悬壁蝎",
+          "identity": "精英怪物",
+          "portraitId": "f88-m2-f88-m2"
+        },
+        {
+          "id": "f88-m3-f88-m3",
+          "name": "灰冠深壑隼",
+          "identity": "稀有怪物",
+          "portraitId": "f88-m3-f88-m3"
+        },
+        {
+          "id": "f88-boss-f88-b",
+          "name": "悬命断链守卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f88-boss-f88-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1088
+      },
+      "sourceUID": 1088
+    },
+    "f89-frontier-boss": {
+      "id": "f89-frontier-boss",
+      "title": "F89 · F89 万籁鸣渊·深层共振井 · 深渊圈守层遭遇",
+      "location": "第89层·F89 万籁鸣渊·深层共振井·守层Boss区域",
+      "floor": "F89",
+      "description": "楼层｜F89 万籁鸣渊·深层共振井的精英、稀有守卫与万籁共振主兽构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f89-m2-f89-m2",
+          "name": "白颚共振蜥",
+          "identity": "精英怪物",
+          "portraitId": "f89-m2-f89-m2"
+        },
+        {
+          "id": "f89-m3-f89-m3",
+          "name": "赤瞳深鸣蝠",
+          "identity": "稀有怪物",
+          "portraitId": "f89-m3-f89-m3"
+        },
+        {
+          "id": "f89-boss-f89-b",
+          "name": "万籁共振主兽",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f89-boss-f89-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1089
+      },
+      "sourceUID": 1089
+    },
+    "f90-frontier-boss": {
+      "id": "f90-frontier-boss",
+      "title": "F90 · F90 渊冠终阙·王城暗门 · 深渊圈守层遭遇",
+      "location": "第90层·F90 渊冠终阙·王城暗门·守层Boss区域",
+      "floor": "F90",
+      "description": "楼层｜F90 渊冠终阙·王城暗门的精英、稀有守卫与渊冠终门裁卫构成的深渊圈完整战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f90-m2-f90-m2",
+          "name": "赤纹暗阶蜥",
+          "identity": "精英怪物",
+          "portraitId": "f90-m2-f90-m2"
+        },
+        {
+          "id": "f90-m3-f90-m3",
+          "name": "玄翼渊门雕",
+          "identity": "稀有怪物",
+          "portraitId": "f90-m3-f90-m3"
+        },
+        {
+          "id": "f90-boss-f90-b",
+          "name": "渊冠终门裁卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f90-boss-f90-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1090
+      },
+      "sourceUID": 1090
+    },
+    "f91-frontier-boss": {
+      "id": "f91-frontier-boss",
+      "title": "F91 · 绯晶御苑·红玉外庭 · 王城圈守层Boss遭遇",
+      "location": "第91层·绯晶御苑·红玉外庭·守层Boss区域",
+      "floor": "F91",
+      "description": "楼层｜绯晶御苑·红玉外庭的M2精英、M3稀有守卫与绯晶御苑总管构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f91-m2-f91-m2",
+          "name": "赤爪晶庭蜥",
+          "identity": "精英怪物",
+          "portraitId": "f91-m2-f91-m2"
+        },
+        {
+          "id": "f91-m3-f91-m3",
+          "name": "银冠宫檐隼",
+          "identity": "稀有怪物",
+          "portraitId": "f91-m3-f91-m3"
+        },
+        {
+          "id": "f91-boss-f91-b",
+          "name": "绯晶御苑总管",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f91-boss-f91-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1091
+      },
+      "sourceUID": 1091
+    },
+    "f92-frontier-boss": {
+      "id": "f92-frontier-boss",
+      "title": "F92 · 万锻御道·钢铁回廊 · 王城圈守层Boss遭遇",
+      "location": "第92层·万锻御道·钢铁回廊·守层Boss区域",
+      "floor": "F92",
+      "description": "楼层｜万锻御道·钢铁回廊的M2精英、M3稀有守卫与万锻回廊督卫构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f92-m2-f92-m2",
+          "name": "铜脊轨道鼬",
+          "identity": "精英怪物",
+          "portraitId": "f92-m2-f92-m2"
+        },
+        {
+          "id": "f92-m3-f92-m3",
+          "name": "赤瞳铁梁鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f92-m3-f92-m3"
+        },
+        {
+          "id": "f92-boss-f92-b",
+          "name": "万锻回廊督卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f92-boss-f92-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1092
+      },
+      "sourceUID": 1092
+    },
+    "f93-frontier-boss": {
+      "id": "f93-frontier-boss",
+      "title": "F93 · 千阶映界·百层回廊 · 王城圈守层Boss遭遇",
+      "location": "第93层·千阶映界·百层回廊·守层Boss区域",
+      "floor": "F93",
+      "description": "楼层｜千阶映界·百层回廊的M2精英、M3稀有守卫与百门生态调律者构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f93-m2-f93-m2",
+          "name": "青尾映界蜥",
+          "identity": "精英怪物",
+          "portraitId": "f93-m2-f93-m2"
+        },
+        {
+          "id": "f93-m3-f93-m3",
+          "name": "金瞳百廊鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f93-m3-f93-m3"
+        },
+        {
+          "id": "f93-boss-f93-b",
+          "name": "百门生态调律者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f93-boss-f93-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1093
+      },
+      "sourceUID": 1093
+    },
+    "f94-frontier-boss": {
+      "id": "f94-frontier-boss",
+      "title": "F94 · 御阶静厅·王座前殿 · 王城圈守层Boss遭遇",
+      "location": "第94层·御阶静厅·王座前殿·守层Boss区域",
+      "floor": "F94",
+      "description": "楼层｜御阶静厅·王座前殿的M2精英、M3稀有守卫与御阶仪卫统领构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f94-m2-f94-m2",
+          "name": "紫喙帘后蜥",
+          "identity": "精英怪物",
+          "portraitId": "f94-m2-f94-m2"
+        },
+        {
+          "id": "f94-m3-f94-m3",
+          "name": "苍眼御灯鸢",
+          "identity": "稀有怪物",
+          "portraitId": "f94-m3-f94-m3"
+        },
+        {
+          "id": "f94-boss-f94-b",
+          "name": "御阶仪卫统领",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f94-boss-f94-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1094
+      },
+      "sourceUID": 1094
+    },
+    "f95-frontier-boss": {
+      "id": "f95-frontier-boss",
+      "title": "F95 · 绯曜天阙·红玉宫门 · 王城圈守层Boss遭遇",
+      "location": "第95层·绯曜天阙·红玉宫门·守层Boss区域",
+      "floor": "F95",
+      "description": "楼层｜绯曜天阙·红玉宫门的M2精英、M3稀有守卫与绯曜宫门总卫构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f95-m2-f95-m2",
+          "name": "黑颚门桥蜥",
+          "identity": "精英怪物",
+          "portraitId": "f95-m2-f95-m2"
+        },
+        {
+          "id": "f95-m3-f95-m3",
+          "name": "绯冠红楼隼",
+          "identity": "稀有怪物",
+          "portraitId": "f95-m3-f95-m3"
+        },
+        {
+          "id": "f95-boss-f95-b",
+          "name": "绯曜宫门总卫",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f95-boss-f95-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1095
+      },
+      "sourceUID": 1095
+    },
+    "f96-frontier-boss": {
+      "id": "f96-frontier-boss",
+      "title": "F96 · 九域绯庭·红玉宫前苑 · 王城圈守层Boss遭遇",
+      "location": "第96层·九域绯庭·红玉宫前苑·守层Boss区域",
+      "floor": "F96",
+      "description": "楼层｜九域绯庭·红玉宫前苑的M2精英、M3稀有守卫与九域庭苑监察者构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f96-m2-f96-m2",
+          "name": "青鳞九域蜥",
+          "identity": "精英怪物",
+          "portraitId": "f96-m2-f96-m2"
+        },
+        {
+          "id": "f96-m3-f96-m3",
+          "name": "绯翼御庭雕",
+          "identity": "稀有怪物",
+          "portraitId": "f96-m3-f96-m3"
+        },
+        {
+          "id": "f96-boss-f96-b",
+          "name": "九域庭苑监察者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f96-boss-f96-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1096
+      },
+      "sourceUID": 1096
+    },
+    "f97-frontier-boss": {
+      "id": "f97-frontier-boss",
+      "title": "F97 · 万象归途·百层终廊 · 王城圈守层Boss遭遇",
+      "location": "第97层·万象归途·百层终廊·守层Boss区域",
+      "floor": "F97",
+      "description": "楼层｜万象归途·百层终廊的M2精英、M3稀有守卫与百层终廊执录者构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f97-m2-f97-m2",
+          "name": "紫爪归途鼬",
+          "identity": "精英怪物",
+          "portraitId": "f97-m2-f97-m2"
+        },
+        {
+          "id": "f97-m3-f97-m3",
+          "name": "金目终廊枭",
+          "identity": "稀有怪物",
+          "portraitId": "f97-m3-f97-m3"
+        },
+        {
+          "id": "f97-boss-f97-b",
+          "name": "百层终廊执录者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f97-boss-f97-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1097
+      },
+      "sourceUID": 1097
+    },
+    "f98-frontier-boss": {
+      "id": "f98-frontier-boss",
+      "title": "F98 · 绯曜万光·红玉大厅 · 王城圈守层Boss遭遇",
+      "location": "第98层·绯曜万光·红玉大厅·守层Boss区域",
+      "floor": "F98",
+      "description": "楼层｜绯曜万光·红玉大厅的M2精英、M3稀有守卫与万光大厅司晶者构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f98-m2-f98-m2",
+          "name": "青吻晶廊蜥",
+          "identity": "精英怪物",
+          "portraitId": "f98-m2-f98-m2"
+        },
+        {
+          "id": "f98-m3-f98-m3",
+          "name": "绯瞳穹灯隼",
+          "identity": "稀有怪物",
+          "portraitId": "f98-m3-f98-m3"
+        },
+        {
+          "id": "f98-boss-f98-b",
+          "name": "万光大厅司晶者",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f98-boss-f98-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1098
+      },
+      "sourceUID": 1098
+    },
+    "f99-frontier-boss": {
+      "id": "f99-frontier-boss",
+      "title": "F99 · 静冠御座·王座间 · 王城圈守层Boss遭遇",
+      "location": "第99层·静冠御座·王座间·守层Boss区域",
+      "floor": "F99",
+      "description": "楼层｜静冠御座·王座间的M2精英、M3稀有守卫与静冠御座大统领构成的王城圈完整可玩战棋遭遇。",
+      "danger": {
+        "level": "boss",
+        "label": "守层Boss"
+      },
+      "enemies": [
+        {
+          "id": "f99-m2-f99-m2",
+          "name": "白爪静殿蜥",
+          "identity": "精英怪物",
+          "portraitId": "f99-m2-f99-m2"
+        },
+        {
+          "id": "f99-m3-f99-m3",
+          "name": "金翎王庭鸮",
+          "identity": "稀有怪物",
+          "portraitId": "f99-m3-f99-m3"
+        },
+        {
+          "id": "f99-boss-f99-b",
+          "name": "静冠御座大统领",
+          "identity": "守层Boss 2×2",
+          "portraitId": "f99-boss-f99-b"
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage",
+          "label": "进入战斗",
+          "description": "检查队伍、装备和补给",
+          "tone": "danger"
+        },
+        {
+          "id": "observe",
+          "label": "观察",
+          "description": "先收集敌人信息"
+        },
+        {
+          "id": "retreat",
+          "label": "撤离",
+          "description": "离开当前接触区域"
+        }
+      ],
+      "battlefieldSize": {
+        "columns": 8,
+        "rows": 8,
+        "recommended": true,
+        "authoritative": true,
+        "sourceUID": 1099
+      },
+      "sourceUID": 1099
+    }
+  }
+}

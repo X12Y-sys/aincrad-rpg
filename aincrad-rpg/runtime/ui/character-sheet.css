@@ -1,0 +1,702 @@
+/* ==========================================================================
+   AINCRAD RPG · ADVENTURER ARCHIVE (CHARACTER SHEET)
+   Inherits Aincrad Glass & Ruby Obsidian Design System Tokens
+   ========================================================================== */
+
+.rpg-character-sheet {
+  --sheet-bg: var(--glass-surface-strong, linear-gradient(155deg, rgba(252, 254, 255, 0.94), rgba(235, 244, 252, 0.88)));
+  --sheet-sub: var(--glass-surface-subtle, rgba(242, 249, 255, 0.72));
+  --sheet-ink: var(--ink-primary, #0f1f30);
+  --sheet-secondary: var(--ink-secondary, #39536c);
+  --sheet-muted: var(--ink-muted, #5d768e);
+  --sheet-accent: var(--accent-primary, #0d92b2);
+  --sheet-gold: var(--accent-amber, #c68d2e);
+  --sheet-border: var(--glass-border, rgba(255, 255, 255, 0.76));
+  --sheet-line: var(--glass-border-outer, rgba(18, 62, 96, 0.18));
+  --sheet-inset: var(--glass-card-inset, inset 0 1px 0 rgba(255, 255, 255, 0.9));
+  --sheet-shadow: var(--glass-shadow, 0 14px 36px rgba(10, 28, 48, 0.18));
+  color: var(--sheet-ink);
+  font: 14px/1.55 var(--font-ui, "PingFang SC", "Noto Sans SC", sans-serif);
+  max-width: 100%;
+}
+
+.rpg-character-sheet *,
+.rpg-character-sheet *::before,
+.rpg-character-sheet *::after {
+  box-sizing: border-box;
+}
+
+.rpg-character-sheet button,
+.rpg-character-sheet input,
+.rpg-character-sheet select {
+  font: inherit;
+}
+
+.rpg-character-sheet button {
+  cursor: pointer;
+}
+
+.rpg-character-sheet [hidden] {
+  display: none !important;
+}
+
+.rpg-sheet-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--sheet-border);
+  border-left: 3px solid var(--sheet-accent);
+  background: var(--sheet-bg);
+  box-shadow: var(--sheet-inset), var(--glass-shadow-sm, 0 6px 18px rgba(10, 28, 48, 0.14));
+  backdrop-filter: var(--glass-blur, blur(16px));
+  color: var(--sheet-ink);
+  text-align: left;
+}
+
+.rpg-sheet-toggle span {
+  color: var(--sheet-gold);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rpg-sheet-toggle i {
+  margin-left: auto;
+  color: var(--sheet-muted);
+  font-style: normal;
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 12px;
+}
+
+.rpg-sheet-shell {
+  position: relative;
+  margin-top: 10px;
+  padding: clamp(14px, 2.4vw, 20px);
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--sheet-border);
+  background: var(--sheet-bg);
+  box-shadow: var(--sheet-inset), var(--sheet-shadow);
+  backdrop-filter: var(--glass-blur, blur(16px) saturate(155%));
+  overflow: hidden;
+}
+
+.rpg-sheet-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sheet-accent), var(--sheet-gold), transparent);
+  pointer-events: none;
+}
+
+.rpg-sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 0.65fr);
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sheet-line);
+}
+
+.rpg-sheet-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.rpg-sheet-avatar {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+  border-radius: var(--radius-sm, 10px);
+  border: 1.5px solid var(--sheet-accent);
+  background: radial-gradient(circle at 50% 35%, rgba(28, 56, 82, 0.55), rgba(10, 20, 34, 0.88));
+  box-shadow: 0 0 14px var(--accent-glow, rgba(13, 146, 178, 0.26));
+  color: var(--sheet-gold);
+  font-size: 24px;
+}
+
+.rpg-sheet-avatar img,
+.rpg-sheet-avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rpg-sheet-identity small,
+.rpg-start-menu header small {
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sheet-accent);
+}
+
+.rpg-sheet-identity h2 {
+  margin: 2px 0;
+  font-family: var(--font-display, Georgia, "Noto Sans SC", serif);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--sheet-ink);
+}
+
+.rpg-sheet-identity span {
+  color: var(--sheet-muted);
+  font-size: 12px;
+}
+
+.rpg-sheet-xp > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sheet-secondary);
+}
+
+.rpg-sheet-xp b {
+  color: var(--sheet-ink);
+}
+
+.rpg-sheet-xp i,
+.rpg-resource-row i {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--gauge-track, rgba(15, 36, 58, 0.16));
+  overflow: hidden;
+}
+
+.rpg-sheet-xp em {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sheet-accent), var(--sheet-gold));
+}
+
+.rpg-resource-row em {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--hp-high, linear-gradient(90deg, #18a87c, #49d8a5));
+}
+
+.rpg-sheet-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+}
+
+.rpg-sheet-tabs button {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sheet-muted);
+  font-weight: 600;
+  transition: all 0.16s;
+}
+
+.rpg-sheet-tabs button:hover {
+  color: var(--sheet-ink);
+  border-color: var(--sheet-line);
+}
+
+.rpg-sheet-tabs button.is-active {
+  border-color: var(--sheet-accent);
+  background: var(--btn-primary-bg, linear-gradient(135deg, #0d89a8, #146a94));
+  color: var(--ink-on-accent, #ffffff);
+  box-shadow: 0 4px 12px var(--accent-glow, rgba(13, 146, 178, 0.25));
+}
+
+.rpg-sheet-content {
+  min-height: 120px;
+}
+
+.rpg-sheet-overview,
+.rpg-record-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.rpg-sheet-panel {
+  min-width: 0;
+  padding: 13px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-sub);
+}
+
+.rpg-sheet-panel h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sheet-line);
+  font-family: var(--font-display, Georgia, "Noto Sans SC", serif);
+  font-size: 15px;
+  color: var(--sheet-ink);
+}
+
+.rpg-sheet-panel h3::before {
+  content: "◇";
+  color: var(--sheet-accent);
+  margin-right: 4px;
+  font-size: 12px;
+}
+
+.rpg-sheet-panel h3 small {
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--sheet-muted);
+  font-weight: 400;
+  margin-left: auto;
+}
+
+.rpg-attribute-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.rpg-six-attribute-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rpg-attribute-grid > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  align-items: center;
+  padding: 8px 9px;
+  border-radius: var(--radius-xs, 6px);
+  border: 1px solid var(--sheet-line);
+  background: var(--btn-bg, rgba(255, 255, 255, 0.65));
+}
+
+.rpg-six-attribute-grid > div > small {
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sheet-accent);
+}
+
+.rpg-attribute-grid span,
+.rpg-six-attribute-grid > div > span {
+  grid-column: 1;
+  color: var(--sheet-muted);
+  font-size: 11px;
+}
+
+.rpg-attribute-grid b,
+.rpg-six-attribute-grid > div > b {
+  grid-column: 1;
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sheet-ink);
+}
+
+.rpg-attribute-grid button,
+.rpg-six-attribute-grid > div > button {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-xs, 6px);
+  border: 1px solid var(--sheet-gold);
+  background: var(--accent-amber-soft, rgba(198, 141, 46, 0.16));
+  color: var(--sheet-ink);
+  font-weight: 700;
+}
+
+.rpg-attribute-grid button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rpg-derived-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.rpg-derived-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: var(--radius-xs, 6px);
+  border: 1px solid var(--sheet-line);
+  background: var(--btn-bg, rgba(255, 255, 255, 0.55));
+}
+
+.rpg-derived-grid small {
+  color: var(--sheet-muted);
+  font-size: 10px;
+}
+
+.rpg-derived-grid b {
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpg-resource-panel {
+  grid-column: 1 / -1;
+}
+
+.rpg-resource-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 3px 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.rpg-resource-row span {
+  color: var(--sheet-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rpg-resource-row b {
+  text-align: right;
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpg-resource-row i {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.rpg-equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.rpg-equipment-slot {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 11px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-sub);
+  transition: border-color 0.16s;
+}
+
+.rpg-equipment-slot:hover {
+  border-color: var(--sheet-accent);
+}
+
+.rpg-equipment-slot small {
+  font-family: var(--font-data, ui-monospace, monospace);
+  color: var(--sheet-gold);
+}
+
+.rpg-equipment-slot b {
+  overflow-wrap: anywhere;
+}
+
+.rpg-equipment-slot p {
+  margin: 0;
+  color: var(--sheet-muted);
+  font-size: 12px;
+}
+
+.rpg-character-sheet select,
+.rpg-start-menu input {
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs, 6px);
+  border: 1px solid var(--sheet-line);
+  background: var(--btn-bg, rgba(255, 255, 255, 0.8));
+  color: var(--sheet-ink);
+}
+
+.rpg-character-sheet [data-action="unequip"],
+.rpg-character-sheet [data-action="use"],
+.rpg-character-sheet [data-action="forget"],
+.rpg-archive-actions button {
+  padding: 6px 11px;
+  border-radius: var(--radius-xs, 6px);
+  border: 1px solid var(--sheet-line);
+  background: var(--btn-bg, rgba(255, 255, 255, 0.72));
+  color: var(--sheet-ink);
+  font-weight: 600;
+}
+
+.rpg-character-sheet [data-action="unequip"]:hover,
+.rpg-character-sheet [data-action="use"]:hover,
+.rpg-character-sheet [data-action="forget"]:hover,
+.rpg-archive-actions button:hover {
+  border-color: var(--sheet-accent);
+}
+
+.rpg-item-list,
+.rpg-skill-list {
+  display: grid;
+  gap: 8px;
+}
+
+.rpg-item-list article,
+.rpg-skill-list article {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-sub);
+  transition: border-color 0.16s;
+}
+
+.rpg-item-list article:hover,
+.rpg-skill-list article:hover {
+  border-color: var(--sheet-accent);
+}
+
+.rpg-item-list article > div:first-child,
+.rpg-skill-list article > div:first-child {
+  min-width: 0;
+}
+
+.rpg-item-list small,
+.rpg-skill-list small,
+.rpg-record-grid p small {
+  display: block;
+  color: var(--sheet-muted);
+  font-size: 11px;
+}
+
+.rpg-skill-list p {
+  margin: 4px 0 0;
+  color: var(--sheet-secondary);
+  font-size: 12px;
+}
+
+.rpg-skill-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rpg-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rpg-slot-grid > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+}
+
+.rpg-slot-grid small { color: var(--sheet-muted); }
+.rpg-slot-grid b { font-family: var(--font-data, ui-monospace, monospace); color: var(--sheet-ink); }
+.rpg-slot-grid i { grid-column: 1 / -1; height: 5px; border-radius: 999px; background: var(--gauge-track, rgba(15, 36, 58, 0.16)); overflow: hidden; }
+.rpg-slot-grid i em { display: block; height: 100%; background: linear-gradient(90deg, var(--sheet-accent), var(--sheet-gold)); }
+
+.rpg-proficiency-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+}
+
+.rpg-proficiency-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--sheet-line);
+}
+
+.rpg-proficiency-list b {
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.rpg-currency {
+  margin: 12px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--sheet-line);
+  color: var(--sheet-secondary);
+}
+
+.rpg-currency b {
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--sheet-gold);
+}
+
+.rpg-record-grid p {
+  margin: 7px 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--sheet-line);
+}
+
+.rpg-empty {
+  color: var(--sheet-muted);
+  font-size: 12px;
+}
+
+.rpg-archive-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rpg-sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sheet-line);
+}
+
+.rpg-sheet-foot small {
+  color: var(--sheet-muted);
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 11px;
+}
+
+.rpg-sheet-foot button {
+  padding: 5px 12px;
+  border-radius: var(--radius-xs, 6px);
+  border: 1px solid var(--sheet-line);
+  background: transparent;
+  color: var(--sheet-secondary);
+}
+
+.rpg-start-menu {
+  display: block;
+  padding: 12px 4px;
+}
+
+.rpg-start-menu h2 {
+  margin: 4px 0 8px;
+  font-family: var(--font-display, Georgia, "Noto Sans SC", serif);
+  font-size: 24px;
+  color: var(--sheet-ink);
+}
+
+.rpg-start-menu p {
+  margin: 0 0 14px;
+  color: var(--sheet-secondary);
+}
+
+.rpg-start-attributes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.rpg-start-attributes > span {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--sheet-line);
+  background: var(--sheet-sub);
+}
+
+.rpg-start-attributes small {
+  font-family: var(--font-data, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--sheet-accent);
+}
+
+.rpg-start-attributes b {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 21px;
+  line-height: 1.1;
+  color: var(--sheet-ink);
+}
+
+.rpg-start-attributes em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--sheet-muted);
+  text-align: center;
+}
+
+.rpg-start-menu form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rpg-start-menu label {
+  display: grid;
+  gap: 5px;
+  color: var(--sheet-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rpg-primary {
+  grid-column: 1 / -1;
+  padding: 11px 16px;
+  border-radius: var(--radius-xs, 6px);
+  border: 1px solid var(--btn-primary-border, rgba(145, 232, 248, 0.75));
+  background: var(--btn-primary-bg, linear-gradient(135deg, #0d89a8, #146a94));
+  color: var(--ink-on-accent, #ffffff);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 620px) {
+  .rpg-sheet-head,
+  .rpg-sheet-overview,
+  .rpg-record-grid,
+  .rpg-skill-dashboard,
+  .rpg-equipment-grid,
+  .rpg-start-menu form {
+    grid-template-columns: 1fr;
+  }
+  .rpg-attribute-grid,
+  .rpg-six-attribute-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rpg-start-attributes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rpg-derived-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rpg-primary {
+    grid-column: auto;
+  }
+}
+

@@ -1,0 +1,90 @@
+{
+  "runtime/engine/aincrad-wire.js": {},
+  "runtime/engine/battlefield-size.js": {},
+  "runtime/engine/repair.js": {
+    "./aincrad-wire.js": "runtime/engine/aincrad-wire.js",
+    "./battlefield-size.js": "runtime/engine/battlefield-size.js"
+  },
+  "runtime/engine/unit-builder.js": {
+    "./aincrad-wire.js": "runtime/engine/aincrad-wire.js",
+    "./battlefield-size.js": "runtime/engine/battlefield-size.js",
+    "./repair.js": "runtime/engine/repair.js"
+  },
+  "runtime/engine/mental-statuses.js": {},
+  "runtime/engine/akane.js": {
+    "./unit-builder.js": "runtime/engine/unit-builder.js"
+  },
+  "runtime/engine/rules-and-grid.js": {
+    "./aincrad-wire.js": "runtime/engine/aincrad-wire.js",
+    "./battlefield-size.js": "runtime/engine/battlefield-size.js",
+    "./unit-builder.js": "runtime/engine/unit-builder.js",
+    "./mental-statuses.js": "runtime/engine/mental-statuses.js",
+    "./akane.js": "runtime/engine/akane.js"
+  },
+  "runtime/engine/ai.js": {},
+  "runtime/engine/character-artifacts.js": {},
+  "runtime/portrait/svg-cropper.js": {},
+  "runtime/portrait/portrait-manager.js": {},
+  "runtime/effects/stage-renderer.js": {
+    "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
+    "./tactical-vfx-kit.js": "runtime/effects/tactical-vfx-kit.js"
+  },
+  "runtime/effects/atlas-manager.js": {},
+  "runtime/bridge/bridge.js": {},
+  "runtime/ui/status-panel-core.js": {},
+  "runtime/ui/perspective-stage.js": {},
+  "assets/scenes/installed-webp.js": {},
+  "runtime/ui/entrance-cinematics.js": {},
+  "runtime/ui/battle-host.js": {
+    "../engine/rules-and-grid.js": "runtime/engine/rules-and-grid.js",
+    "../engine/ai.js": "runtime/engine/ai.js",
+    "../engine/unit-builder.js": "runtime/engine/unit-builder.js",
+    "../engine/character-artifacts.js": "runtime/engine/character-artifacts.js",
+    "../engine/akane.js": "runtime/engine/akane.js",
+    "../engine/repair.js": "runtime/engine/repair.js",
+    "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
+    "../portrait/portrait-manager.js": "runtime/portrait/portrait-manager.js",
+    "../effects/stage-renderer.js": "runtime/effects/stage-renderer.js",
+    "../effects/atlas-manager.js": "runtime/effects/atlas-manager.js",
+    "../bridge/bridge.js": "runtime/bridge/bridge.js",
+    "./status-panel-core.js": "runtime/ui/status-panel-core.js",
+    "./perspective-stage.js": "runtime/ui/perspective-stage.js",
+    "../../assets/scenes/installed-webp.js": "assets/scenes/installed-webp.js",
+    "./entrance-cinematics.js": "runtime/ui/entrance-cinematics.js"
+  },
+  "runtime/engine/reward-resolver.js": {},
+  "runtime/bridge/rp-hub-adapter.js": {
+    "./bridge.js": "runtime/bridge/bridge.js"
+  },
+  "runtime/aincrad/session.js": {
+    "../bridge/bridge.js": "runtime/bridge/bridge.js",
+    "../engine/aincrad-wire.js": "runtime/engine/aincrad-wire.js",
+    "../bridge/rp-hub-adapter.js": "runtime/bridge/rp-hub-adapter.js"
+  },
+  "runtime/aincrad/static-battle.js": {
+    "../ui/battle-host.js": "runtime/ui/battle-host.js",
+    "../engine/reward-resolver.js": "runtime/engine/reward-resolver.js",
+    "../engine/repair.js": "runtime/engine/repair.js",
+    "./session.js": "runtime/aincrad/session.js"
+  },
+  "runtime/ui/panel-host.js": {
+    "../portrait/portrait-manager.js": "runtime/portrait/portrait-manager.js",
+    "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
+    "../engine/character-artifacts.js": "runtime/engine/character-artifacts.js"
+  },
+  "runtime/aincrad/static-panel.js": {
+    "../ui/panel-host.js": "runtime/ui/panel-host.js",
+    "../engine/repair.js": "runtime/engine/repair.js",
+    "./session.js": "runtime/aincrad/session.js"
+  },
+  "runtime/ui/character-sheet.js": {
+    "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
+    "../engine/character-artifacts.js": "runtime/engine/character-artifacts.js"
+  },
+  "runtime/aincrad/static-sheet.js": {
+    "../ui/character-sheet.js": "runtime/ui/character-sheet.js",
+    "../ui/status-panel-core.js": "runtime/ui/status-panel-core.js",
+    "./session.js": "runtime/aincrad/session.js"
+  },
+  "runtime/effects/tactical-vfx-kit.js": {}
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "atlases": {
+    "demo": {
+      "src": "../../dev/assets/demo-atlas.webp",
+      "kind": "mask"
+    }
+  },
+  "groups": {
+    "demo-burst": {
+      "atlas": "demo",
+      "x": 0,
+      "y": 0,
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "columns": 4,
+      "frames": 8,
+      "rows": 2,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "demo-rune": {
+      "atlas": "demo",
+      "x": 0,
+      "y": 192,
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "columns": 4,
+      "frames": 6,
+      "rows": 2,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "demo-spark": {
+      "atlas": "demo",
+      "x": 0,
+      "y": 384,
+      "cellWidth": 96,
+      "cellHeight": 96,
+      "columns": 4,
+      "frames": 8,
+      "rows": 2,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

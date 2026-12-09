@@ -1,0 +1,35 @@
+:root, :root[data-aincrad-theme] {
+  color-scheme:dark;
+  --font-display:Inter,"Noto Sans SC",system-ui,sans-serif;
+  --font-ui:Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  --rpg-bg:#071725;--rpg-paper:#eaf7ff;--rpg-muted:#b3d0e1;--rpg-gold:#8aeaff;
+  --rpg-blue:#71dbfb;--rpg-accent:#75defb;--rpg-panel:#0a2035;--rpg-line:#69dfff68;
+  --glass-surface:linear-gradient(145deg,#102d48ec,#091b2ae8);
+  --glass-surface-strong:linear-gradient(145deg,#183952f5,#0b2337ef);
+  --glass-surface-subtle:linear-gradient(145deg,#17314be6,#101e2ce8);
+  --glass-border:#69dfff69;--glass-edge:#aeeeff66;--accent-primary:#6fddfd;
+  --accent-glow:#70d7ec70;--accent-amber:#a2ecff;--accent-amber-soft:#8ae6ff2e;
+  --ink-primary:#eef9ff;--ink-secondary:#c1dae9;--ink-muted:#a8c9dc;--ink-on-accent:#071725;
+  --btn-bg:#14354e;--btn-hover-bg:#1d4966;--btn-border:#6cd8fb83;
+}
+body,.rpg-interactive-panel, .rpg-interactive-panel button,.game,.game button,.game select,.game textarea {
+  font-family:var(--font-ui);
+}
+.rpg-interactive-panel {
+  --panel-border:#69dfff68;--panel-accent:#8be9ff;--panel-gold:#b9e8f9;--panel-ink:#eff9ff;
+  --panel-muted:#abcde2;--panel-bg:var(--glass-surface);--panel-card:#0d263d;
+  --panel-inset:inset 0 1px #d7f7ff20;
+}
+.rpg-panel-card,.rpg-panel-card__item,.rpg-shop-service,.rpg-artifact-item,
+.game :is(.ink,.drawer,.dice-card,.unit-menu,.camera-tools,.top,.sao-dock,.encounter,.report-panel,.detail),
+.aincrad-sheet :is(.rpg-sheet-card,.rpg-modal,.rpg-sheet-dialog) {
+  color:#edf8ff;background:var(--glass-surface);border-color:#76ddfb75;
+  backdrop-filter:blur(14px) saturate(145%);box-shadow:inset 0 1px #d7f7ff24,0 7px 22px #020a1266;
+}
+.rpg-interactive-panel :is(button,select),
+.game :is(.primary,.secondary,.icon,.modal-close) {
+  color:#eaf8ff;background:#14354e;border-color:#72dcff91;
+}
+.rpg-interactive-panel button:focus-visible,.game button:focus-visible {outline:2px solid #a5eeff;outline-offset:2px}
+.rpg-interactive-panel [data-queued=true]{border-color:#97f8db}
+.aincrad-sheet{color:#eaf7ff;--rpg-gold:#8aeaff;--rpg-ink:#eaf7ff;--rpg-panel:#0b2438}

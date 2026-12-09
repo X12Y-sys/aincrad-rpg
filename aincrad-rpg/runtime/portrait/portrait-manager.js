@@ -1,0 +1,166 @@
+/* Portrait index resolver with alias matching, form/status switching, retries and safe fallbacks. */
+const asText = v => typeof v === 'string' ? v.trim() : v == null ? '' : String(v);
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function formFromUnit(unit, record, override = null) {
+  if (override) return override;
+  const rawForm = unit?.当前形态 || unit?.形态 || unit?.形态名称 || unit?.form;
+  const direct = asText(typeof rawForm === 'object' ? (rawForm?.名称 || rawForm?.name || rawForm?.id) : rawForm);
+  if (direct && record?.forms?.[direct]) return direct;
+  const statuses = Array.isArray(unit?.状态) ? unit.状态.map(s => typeof s === 'string' ? s : s?.名称).filter(Boolean) : [];
+  for (const status of statuses) {
+    const mapped = record?.statusForms?.[status];
+    if (mapped && record?.forms?.[mapped]) return mapped;
+  }
+  return record?.defaultForm || 'default';
+}
+
+export class PortraitManager {
+  constructor({ index = {}, fallbacks = {}, maxRetries = 2, retryDelay = 250, ImageClass = null } = {}) {
+    this.records = new Map();
+    this.aliases = new Map();
+    this.fallbacks = { ...fallbacks };
+    this.maxRetries = Math.max(0, Number(maxRetries) || 0);
+    this.retryDelay = Math.max(0, Number(retryDelay) || 0);
+    this.ImageClass = ImageClass;
+    this.pending = new Map();
+    this.loaded = new Map();
+    for (const [id, record] of Object.entries(index || {})) this.register(id, record);
+  }
+
+  register(id, record = {}) {
+    const key = asText(id || record.id);
+    if (!key) throw new TypeError('立绘记录需要稳定 ID');
+    const normalized = { ...record, id: key, forms: { ...(record.forms || {}) } };
+    if (!normalized.forms.default && normalized.src) {
+      normalized.forms.default = {
+        src: normalized.src, width: normalized.width, height: normalized.height,
+        avatar: normalized.avatar, eye: normalized.eye
+      };
+    }
+    this.records.set(key, normalized);
+    this.aliases.set(key.toLocaleLowerCase(), key);
+    for (const alias of normalized.aliases || []) {
+      const a = asText(alias);
+      if (a) this.aliases.set(a.toLocaleLowerCase(), key);
+    }
+    return normalized;
+  }
+
+  _find(name, identity = '') {
+    const key = asText(name);
+    const exact = this.aliases.get(key.toLocaleLowerCase());
+    if (exact) return this.records.get(exact);
+    const aliases = [...this.aliases.keys()].sort((a, b) => b.length - a.length);
+    const fuzzy = aliases.find(alias => alias.length > 1 && (key.toLocaleLowerCase().includes(alias) || alias.includes(key.toLocaleLowerCase())));
+    if (fuzzy) return this.records.get(this.aliases.get(fuzzy));
+    for (const term of asText(identity).split(/[\s,，、/|]+/).filter(Boolean)) {
+      const found = this.aliases.get(term.toLocaleLowerCase());
+      if (found) return this.records.get(found);
+      if (this.fallbacks[term]) return { id: `fallback:${term}`, ...this.fallbacks[term] };
+    }
+    return null;
+  }
+
+  resolve(name, { identity = '', form = null } = {}) {
+    const record = this._find(name, identity) || this.records.get('default') || this.fallbacks.default || {};
+    const formKey = form || record.defaultForm || 'default';
+    const selected = record.forms?.[formKey] || record.forms?.[record.defaultForm] ||
+      record.forms?.default || Object.values(record.forms || {})[0] || record;
+    return {
+      id: record.id || asText(name) || 'default',
+      form: record.forms?.[formKey] ? formKey : (record.defaultForm || 'default'),
+      ...selected,
+      record
+    };
+  }
+
+  resolveUnit(unit, { form = null, overrides = {} } = {}) {
+    const name = asText(unit?.立绘ID || unit?.立绘名 || unit?.显示名称 || unit?.出场称呼 || unit?.name);
+    const identity = [
+      unit?.身份, unit?.种族, ...(Array.isArray(unit?.属性标签) ? unit.属性标签 : []),
+      unit?.阵营, unit?.等阶
+    ].filter(Boolean).join(' ');
+    const record = this._find(name, identity) || this.records.get('default') || this.fallbacks.default || {};
+    const selectedForm = formFromUnit(unit, record, form || overrides[unit?.出场称呼] || overrides[unit?.显示名称] || overrides[name]);
+    return this.resolve(name, { identity, form: selectedForm });
+  }
+
+  switchForm(name, form, options = {}) {
+    return this.resolve(name, { ...options, form });
+  }
+
+  async _loadImage(src) {
+    const ImageCtor = this.ImageClass || globalThis.Image;
+    if (!src || typeof ImageCtor !== 'function') return null;
+    return new Promise((resolve, reject) => {
+      const image = new ImageCtor();
+      image.decoding = 'async';
+      image.onload = async () => {
+        try { await image.decode?.(); } catch {}
+        resolve(image);
+      };
+      image.onerror = () => reject(new Error(`立绘加载失败：${src.slice(0, 96)}`));
+      image.src = src;
+      if (image.complete && (image.naturalWidth || image.width)) resolve(image);
+    });
+  }
+
+  async load(name, options = {}) {
+    const record = this.resolve(name, options);
+    const cacheKey = `${record.id}|${record.form}|${record.src || ''}`;
+    if (this.loaded.has(cacheKey)) return { ...record, image: this.loaded.get(cacheKey), loaded: true };
+    if (this.pending.has(cacheKey)) return this.pending.get(cacheKey);
+    const task = (async () => {
+      if (record.src) {
+        for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
+          try {
+            const image = await this._loadImage(record.src);
+            if (image) {
+              this.loaded.set(cacheKey, image);
+              return { ...record, image, loaded: true, fallback: false, attempts: attempt + 1 };
+            }
+          } catch (error) {
+            if (attempt >= this.maxRetries) break;
+            await delay(this.retryDelay * (attempt + 1));
+          }
+        }
+      }
+      const fallback = this.fallbacks.default || this.records.get('default') || {};
+      const fallbackForm = fallback.forms?.[fallback.defaultForm || 'default'] || fallback.forms?.default || fallback;
+      let image = null;
+      if (fallbackForm.src) {
+        try { image = await this._loadImage(fallbackForm.src); } catch {}
+      }
+      return {
+        ...record, ...fallbackForm, id: record.id || 'default',
+        form: 'default', image, loaded: !!image, fallback: true,
+        attempts: this.maxRetries + 1
+      };
+    })().finally(() => this.pending.delete(cacheKey));
+    this.pending.set(cacheKey, task);
+    return task;
+  }
+
+  async preload(units = [], { concurrency = 4, overrides = {} } = {}) {
+    const queue = [...units];
+    const results = [];
+    const worker = async () => {
+      while (queue.length) {
+        const unit = queue.shift();
+        const name = asText(unit?.立绘ID || unit?.立绘名 || unit?.显示名称 || unit?.出场称呼 || unit?.name);
+        const resolved = this.resolveUnit(unit, { overrides });
+        results.push(await this.load(name, { identity: unit?.身份 || '', form: resolved.form }));
+      }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(concurrency, queue.length || 1)) }, worker));
+    return results;
+  }
+
+  clear() {
+    this.pending.clear();
+    this.loaded.clear();
+  }
+}
+
+export default PortraitManager;

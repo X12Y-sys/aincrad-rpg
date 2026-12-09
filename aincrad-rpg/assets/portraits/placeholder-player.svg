@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 512 768" role="img" aria-label="SAO 玩家剑士立绘剪影">
+<defs>
+  <linearGradient id="p-coat" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1b2b40"/>
+    <stop offset=".55" stop-color="#101a29"/>
+    <stop offset="1" stop-color="#0b121e"/>
+  </linearGradient>
+  <linearGradient id="p-cape" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#223852"/>
+    <stop offset="1" stop-color="#0e1826"/>
+  </linearGradient>
+  <linearGradient id="p-blade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e8fbff"/>
+    <stop offset=".45" stop-color="#7cd8e6"/>
+    <stop offset="1" stop-color="#2e5874"/>
+  </linearGradient>
+  <radialGradient id="p-shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#040a12" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#040a12" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<ellipse cx="256" cy="738" rx="116" ry="20" fill="url(#p-shadow)"/>
+<!-- Back coat / flowing mantle -->
+<path d="M188 265 L126 520 L102 688 Q175 660 220 698 L256 592 L294 696 Q344 656 410 684 L384 510 L324 265 Z" fill="url(#p-cape)" stroke="#7ad8e6" stroke-opacity=".42" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- One-handed SAO sword held diagonally across right side -->
+<g>
+  <path d="M358 456 L452 178 L466 154 L462 192 L374 468 Z" fill="url(#p-blade)" stroke="#d9f9ff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M366 460 L456 184" stroke="#ffffff" stroke-width="1.6" opacity=".8"/>
+  <path d="M332 442 L394 466 L388 478 L326 454 Z" fill="#9fb9c8" stroke="#e4f5f8" stroke-width="1.5"/>
+  <path d="M352 464 L334 516 L348 522 L366 470 Z" fill="#182636" stroke="#7ad8e6" stroke-width="1.4"/>
+  <circle cx="339" cy="524" r="7" fill="#7ad8e6" stroke="#e8fbff" stroke-width="1.5"/>
+</g>
+<!-- Boots & legs -->
+<path d="M210 520 L186 726 L224 730 L248 566 L266 566 L292 730 L330 726 L302 520 Z" fill="#121e2e" stroke="#6aa9be" stroke-opacity=".45" stroke-width="2"/>
+<!-- Torso & armored SAO trench coat -->
+<path d="M184 252 Q256 226 328 252 L352 404 L318 552 L256 520 L194 552 L162 404 Z" fill="url(#p-coat)" stroke="#88dce8" stroke-opacity=".62" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- Cross-chest baldric strap & silver-teal buckle -->
+<path d="M204 254 L316 420 L300 434 L190 268 Z" fill="#1f344c" stroke="#9ee8f2" stroke-opacity=".75" stroke-width="2"/>
+<polygon points="256,318 272,334 256,350 240,334" fill="#82dfe9" stroke="#e8fbff" stroke-width="2"/>
+<!-- High collar -->
+<path d="M210 246 L224 206 L256 226 L288 206 L302 246 Z" fill="#162638" stroke="#92e3ee" stroke-opacity=".75" stroke-width="2"/>
+<!-- Head & windswept dark hair -->
+<ellipse cx="256" cy="146" rx="46" ry="54" fill="#d8e5ec" stroke="#85d7e4" stroke-opacity=".4" stroke-width="2"/>
+<path d="M204 148 Q198 84 256 76 Q314 84 308 150 Q296 118 282 124 L274 108 L256 128 L240 108 L226 126 Q214 120 204 148 Z" fill="#131e2c" stroke="#7ad8e6" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>
+<!-- Focused eyes (aligned to eye crop region y=88..169) -->
+<path d="M228 144 Q238 139 248 144 Q238 148 228 144 Z" fill="#132234"/>
+<path d="M264 144 Q274 139 284 144 Q274 148 264 144 Z" fill="#132234"/>
+<circle cx="239" cy="144" r="3" fill="#8eeeff"/>
+<circle cx="273" cy="144" r="3" fill="#8eeeff"/>
+</svg>

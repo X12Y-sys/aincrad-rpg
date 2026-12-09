@@ -1,0 +1,35 @@
+import { mountBattle } from '../ui/battle-host.js';
+import { createRewardResolver } from '../engine/reward-resolver.js';
+import { repairJSON } from '../engine/repair.js';
+import { loadDictionaries, makeBridge } from './session.js';
+
+export async function mountStatic({ root, payload, kind, readonly }) {
+  const input = repairJSON(payload);
+  const id = String(input.战斗ID || input.战斗名称 || '').trim();
+  if (!id || id.length > 160) throw new Error('战斗缺少有效的战斗ID或战斗名称。');
+  const bridge = makeBridge({ readonly, battleId: id });
+  const saved = bridge.storage.get('battle.snapshot');
+  const continuing = kind === 'battle-continue';
+  if (continuing && !saved && input.装载用途 !== '接续') throw new Error('没有找到同ID战斗快照，请提供有效的接续快照。');
+
+  const dictionaries = await loadDictionaries(['characters', 'enemies', 'bosses', 'skills', 'maps', 'progression', 'portraits', 'statuses', 'items']);
+  const variables = await bridge.readVariables();
+  dictionaries.player_inventory = structuredClone(variables.player_inventory ?? {});
+  dictionaries.character_artifact_unlocks = variables.character_artifact_unlocks || {};
+  const resume = continuing ? saved : null;
+  const app = mountBattle({
+    root, battleId: id, payload: continuing ? input : saved || input, bridge, resumeSnapshot: resume,
+    continuation: continuing || !!saved, dictionaries,
+    portraits: input.立绘索引 || dictionaries.portraits.portraits,
+    fallbacks: input.立绘兜底 || dictionaries.portraits.fallbacks,
+    scene: input.场景配置,
+    atlasManifest: input.图集表,
+    rewardResolver: createRewardResolver(dictionaries.progression, { transactionPrefix: id }),
+    onReport(report) { window.AINCRAD_LAST_REPORT = report; }
+  });
+  window.AINCRAD_BATTLE = app;
+  return {
+    setVisible(visible) { app.setArchiveVisibility(visible); },
+    destroy() { app.destroy(); }
+  };
+}

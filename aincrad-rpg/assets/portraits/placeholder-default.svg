@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 512 768" role="img" aria-label="SAO 冒险者立绘剪影">
+<defs>
+  <linearGradient id="d-cloak" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#223447"/>
+    <stop offset="1" stop-color="#101a26"/>
+  </linearGradient>
+  <radialGradient id="d-shadow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#040a12" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#040a12" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<ellipse cx="256" cy="738" rx="108" ry="18" fill="url(#d-shadow)"/>
+<!-- Cloak & traveler mantle -->
+<path d="M184 246 L128 538 L146 688 L256 632 L366 688 L384 538 L328 246 Z" fill="url(#d-cloak)" stroke="#8cdce6" stroke-opacity=".52" stroke-width="2.4" stroke-linejoin="round"/>
+<!-- Boots -->
+<path d="M214 540 L198 726 L234 728 L250 582 L262 582 L278 728 L314 726 L298 540 Z" fill="#131f2e" stroke="#7bc5d4" stroke-opacity=".42" stroke-width="2"/>
+<!-- Inner tunic & sash -->
+<path d="M198 258 Q256 238 314 258 L328 498 L256 534 L184 498 Z" fill="#192838" stroke="#cbb582" stroke-opacity=".62" stroke-width="2.2"/>
+<polygon points="256,312 272,332 256,352 240,332" fill="#82dfe9" stroke="#e9fbff" stroke-width="2"/>
+<!-- Hooded head silhouette (aligned to avatar & eye crops) -->
+<path d="M188 228 Q186 90 256 76 Q326 90 324 228 Q256 254 188 228 Z" fill="#1b2c3e" stroke="#8cdce6" stroke-opacity=".62" stroke-width="2.2"/>
+<ellipse cx="256" cy="150" rx="40" ry="46" fill="#cddce4" opacity=".9"/>
+<path d="M230 146 Q240 142 248 146 Q240 150 230 146 Z" fill="#182738"/>
+<path d="M264 146 Q272 142 282 146 Q272 150 264 146 Z" fill="#182738"/>
+<circle cx="240" cy="146" r="2.8" fill="#86e4f0"/>
+<circle cx="272" cy="146" r="2.8" fill="#86e4f0"/>
+</svg>
