@@ -21,7 +21,7 @@ body,.rpg-interactive-panel, .rpg-interactive-panel button,.game,.game button,.g
   --panel-inset:inset 0 1px #d7f7ff20;
 }
 .rpg-panel-card,.rpg-panel-card__item,.rpg-shop-service,.rpg-artifact-item,
-.game :is(.ink,.drawer,.dice-card,.unit-menu,.camera-tools,.top,.sao-dock,.encounter,.report-panel,.detail),
+.game :is(.ink,.drawer,.dice-card,.unit-menu,.sao-dock,.encounter,.report-panel,.detail),
 .aincrad-sheet :is(.rpg-sheet-card,.rpg-modal,.rpg-sheet-dialog) {
   color:#edf8ff;background:var(--glass-surface);border-color:#76ddfb75;
   backdrop-filter:blur(14px) saturate(145%);box-shadow:inset 0 1px #d7f7ff24,0 7px 22px #020a1266;

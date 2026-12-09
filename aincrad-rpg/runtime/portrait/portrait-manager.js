@@ -82,7 +82,7 @@ export class PortraitManager {
       unit?.阵营, unit?.等阶
     ].filter(Boolean).join(' ');
     const record = this._find(name, identity) || this.records.get('default') || this.fallbacks.default || {};
-    const selectedForm = formFromUnit(unit, record, form || overrides[unit?.出场称呼] || overrides[unit?.显示名称] || overrides[name]);
+    const selectedForm = formFromUnit(unit, record, form || overrides[name]);
     return this.resolve(name, { identity, form: selectedForm });
   }
 

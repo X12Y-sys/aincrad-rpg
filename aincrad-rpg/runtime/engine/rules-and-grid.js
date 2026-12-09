@@ -692,6 +692,24 @@ class 续行与设置部分 {
       this._事件({ 类型: '操控变更', 目标: 称呼, 操控 });
     });
   }
+  切换验收行动者(称呼, 重置额度 = false) {
+    return this._事务(() => {
+      const f = this._场, unit = this._单位(称呼);
+      要求(!f.结束 && 是队友(unit) && 存活(unit), '只能在进行中的战斗切换至可行动己方单位');
+      const index = f.顺序.indexOf(称呼);
+      if (index < 0) f.顺序.push(称呼);
+      f.索引 = index < 0 ? f.顺序.length - 1 : index;
+      f.当前行动者 = 称呼;
+      f.阶段 = '行动中';
+      f.等待正文 = false;
+      unit.操控 = '是';
+      if (重置额度 || unit.当前行动点 <= 0) {
+        unit.当前行动点 = this._起手行动点(unit);
+        unit.零点次数 = 0;
+      }
+      if (重置额度 || unit.当前移动额度 <= 0) unit.当前移动额度 = this._移动额度上限(unit);
+    });
+  }
 }
 
 return {续行与设置部分};

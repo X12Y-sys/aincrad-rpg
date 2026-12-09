@@ -18,7 +18,7 @@ export async function mountStatic({ root, payload, kind, readonly }) {
   dictionaries.character_artifact_unlocks = variables.character_artifact_unlocks || {};
   const resume = continuing ? saved : null;
   const app = mountBattle({
-    root, battleId: id, payload: continuing ? input : saved || input, bridge, resumeSnapshot: resume,
+    root, battleId: id, payload: continuing ? input : saved || input, bridge, resumeSnapshot: resume, workbench: false,
     continuation: continuing || !!saved, dictionaries,
     portraits: input.立绘索引 || dictionaries.portraits.portraits,
     fallbacks: input.立绘兜底 || dictionaries.portraits.fallbacks,

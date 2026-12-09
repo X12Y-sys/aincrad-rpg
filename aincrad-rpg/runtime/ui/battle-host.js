@@ -195,11 +195,13 @@ export class BattleHost {
   constructor({
     root, payload, bridge = null, dictionaries = {}, atlasManifest = {},
     portraits = {}, fallbacks = {}, scene = null, onReport = null, resumeSnapshot = null, battleId = null,
-    continuation = false, rewardResolver = null, reducedMotion = null, showEncounter = false, immediateStart = false
+    continuation = false, rewardResolver = null, reducedMotion = null, showEncounter = false, immediateStart = false,
+    workbench, sandbox
   } = {}) {
     if (!root) throw new Error('BattleHost 需要 root 元素');
     this.root = root;
-    this.bridge = bridge || createBridge();
+    this.workbench = Boolean(workbench ?? sandbox ?? (globalThis.__AINCRAD_WORKBENCH__ === true));
+    this.bridge = bridge || createBridge(this.workbench ? { namespace: 'aincrad-workbench' } : undefined);
     this.onReport = onReport;
     this.battleId = battleId || payload?.战斗ID || null;
     this.rewardResolver = rewardResolver;
@@ -327,6 +329,7 @@ export class BattleHost {
   renderShell() {
     this.root.innerHTML = PAGE_SKELETON;
     this.root.classList.add('rpg-battle');
+    if (this.workbench) this.$('partyCount').nextElementSibling.textContent = '点选切换操控 · Shift 或右键查看详情';
     this.game = this.$('game');
     this.viewport = this.$('viewport');
     this.world = this.$('world');
@@ -470,7 +473,16 @@ export class BattleHost {
       const b = e.target.closest?.('[data-focus]'); if (b) void this.focusUnit(b.dataset.focus);
     });
     this.$('party').addEventListener('click', e => {
-      const b = e.target.closest?.('[data-party]'); if (b) this.openUnitMenu(b.dataset.party);
+      const button = e.target.closest?.('[data-party]');
+      if (!button) return;
+      if (this.workbench && !e.shiftKey && this.switchControlledAlly(button.dataset.party)) return;
+      this.openUnitMenu(button.dataset.party);
+    });
+    this.$('party').addEventListener('contextmenu', e => {
+      const button = e.target.closest?.('[data-party]');
+      if (!button || !this.workbench) return;
+      e.preventDefault();
+      this.openUnitMenu(button.dataset.party);
     });
     this.$('enemyList').addEventListener('click', e => {
       const b = e.target.closest?.('[data-enemy]'); if (b) this.openUnitDetail(b.dataset.enemy);
@@ -807,7 +819,7 @@ export class BattleHost {
   }
 
   bindEmbedSizing() {
-    if (window.parent === window) return;
+    if (window.parent === window || this.workbench) return;
     let parentHeight = 0;
     try { parentHeight = Number(window.parent.innerHeight) || 0; } catch {}
     const narrow = window.innerWidth < 700;
@@ -986,9 +998,11 @@ export class BattleHost {
       <span class="figure-art"><img src="${esc(record?.src || '')}" alt="${esc(unitName(unit))}全身立绘" draggable="false"></span>
       <span class="foot-ring" aria-hidden="true"></span>
       <span class="figure-touch" aria-hidden="true"></span>
-      <span class="figure-label">${esc(unitName(unit))}</span>
-      <span class="figure-hp"><i style="width:${hp.toFixed(1)}%"></i></span>
-      <span class="figure-stagger"><i style="width:${stagger.toFixed(1)}%"></i></span>
+      <span class="figure-nameplate">
+        <span class="figure-label">${esc(unitName(unit))}</span>
+        <span class="figure-hp"><i style="width:${hp.toFixed(1)}%"></i></span>
+        <span class="figure-stagger"><i style="width:${stagger.toFixed(1)}%"></i></span>
+      </span>
       <span class="stack-mark" ${same ? '' : 'hidden'}>${same ? `${group.length}人` : ''}</span>
       <span class="figure-state ${isDowned || status?.名称 === '失衡' ? 'warn' : ''}" ${stateLabel ? '' : 'hidden'}>${esc(stateLabel)}</span>
     </button>`;
@@ -1162,7 +1176,8 @@ export class BattleHost {
       const mental = (unit.状态 || []).find(x => ['virtue','collapse'].includes(x.mentalOutcome));
       const mentalStatus = mental ? `${mental.mentalOutcome === 'virtue' ? '美德' : '崩溃'} · ${mental.名称}` : '';
       const status = [downed(unit) ? '濒死' : !living(unit) ? '失去战斗能力' : '', mentalStatus, ...(unit.状态 || []).filter(x => x !== mental).map(x => x.名称)].filter(Boolean).join(' · ') || '正常';
-      return `<button class="party-person ${unit.出场称呼 === actor?.出场称呼 ? 'current' : ''} ${downed(unit) ? 'downed' : living(unit) ? '' : 'dead'}" data-party="${esc(unit.出场称呼)}" aria-label="${esc(unitName(unit))}人物菜单">
+      const partyAction = this.workbench && living(unit) && !state.结束 ? '，切换操控' : '人物菜单';
+      return `<button class="party-person ${unit.出场称呼 === actor?.出场称呼 ? 'current' : ''} ${downed(unit) ? 'downed' : living(unit) ? '' : 'dead'}" data-party="${esc(unit.出场称呼)}" aria-label="${esc(unitName(unit) + partyAction)}">
         ${svgFace(rec, unit)}<span class="party-text"><span class="party-name">${esc(unitName(unit))}</span>
         <span class="party-hp ${hpTierClass(unit.当前资源.生命, max)}"><i style="width:${clamp(unit.当前资源.生命 / max * 100,0,100)}%"></i></span>
         <span class="party-mp"><i style="width:${clamp(unit.当前资源.魔力 / mpMax * 100,0,100)}%"></i></span>
@@ -1180,8 +1195,8 @@ export class BattleHost {
     this.$('autoBattle').classList.toggle('on', this.autoBattle);
     this.$('autoBattle').textContent = this.autoBattle ? '自动·开' : '自动';
     this.$('speed').textContent = `${this.speed}×`;
-    this.$('handoff').hidden = !(state.等待正文 || state.结束);
-    this.$('sendReport').hidden = false;
+    this.$('handoff').hidden = !(state.结束 || (!this.workbench && state.等待正文));
+    this.$('sendReport').hidden = this.workbench;
     this.$('handoffText').textContent = state.结束 ? `战斗结束 · ${state.结果 || ''}` : '行动已交出，等待后续局势';
     this.$('guide').textContent = state.结束
       ? `${state.结果 || '战斗结束'} · 查看行动摘要或复制回报`
@@ -1700,6 +1715,21 @@ export class BattleHost {
     this.$('forecast').hidden = true; this.$('abilityMenu').hidden = true;
     this.render();
   }
+  switchControlledAlly(name, resetBudget = false) {
+    if (!this.workbench) return false;
+    const state = this.state();
+    const ally = state.单位.find(unit => unit.出场称呼 === name && unit.阵营 === '己方' && living(unit));
+    if (!ally || state.结束) return false;
+    if (this.autoBattle) this.setAutoBattle(false);
+    const result = this.engine.切换验收行动者(ally.出场称呼, resetBudget);
+    if (!result.成功) return false;
+    this.$('unitMenu').hidden = true;
+    this.selectedTacticalItemId = null;
+    this.selectedTacticalTargetId = null;
+    this.clearAim();
+    void this.focusUnit(ally.出场称呼, false);
+    return true;
+  }
   renderForecast() {
     if (!this.selectedCell || this.mode === 'inspect') {
       this.$('forecast').hidden = true;
@@ -1844,12 +1874,16 @@ export class BattleHost {
       this.renderHud();
       if (!this.animationDisabled) this.stage.playReinforcements(arrivals, state);
     }
-    let after = this.state();
+    const after = this.state();
     const actionName = actingName || events.find(event => ['技能','移动','行动结束','撤离'].includes(event.类型) && event.行动者)?.行动者 || events.find(event => event.行动者)?.行动者;
     const acting = after.单位.find(unit => unit.出场称呼 === actionName);
-    if (!after.结束 && !after.等待正文 && acting && acting.操控 === '是' &&
-        acting.出场称呼 === after.当前行动者 &&
-        (AP_COUNT(acting) <= 0 || !living(acting)) && !this.hasZeroApSkill(acting)) {
+    const spent = acting?.操控 === '是' &&
+      acting.出场称呼 === after.当前行动者 && (AP_COUNT(acting) <= 0 || !living(acting));
+    if (this.workbench && !this.autoBattle && !after.结束 && (after.等待正文 || spent)) {
+      const ally = [acting, ...after.单位].find(unit => unit?.阵营 === '己方' && living(unit));
+      if (ally && this.switchControlledAlly(ally.出场称呼, after.等待正文)) return;
+    }
+    if (!after.结束 && !after.等待正文 && spent && !this.hasZeroApSkill(acting)) {
       const end = this.engine.结束行动(acting.出场称呼);
       if (end?.成功) {
         await this.consumeResult(end, { actingName: acting.出场称呼 });
@@ -1876,6 +1910,7 @@ export class BattleHost {
   updateReportState() {
     const state = this.state();
     this.report = this.engine.导出回报(state.结束 ? '整场结算' : '本轮结算');
+    if (this.workbench && !state.结束) return;
     this.$('handoff').hidden = false;
     this.$('handoffText').textContent = state.结束 ? `战斗结束 · ${state.结果 || ''}` : '行动已交给正文';
   }
@@ -2091,11 +2126,8 @@ export class BattleHost {
       this.$('detailContent').insertAdjacentHTML('beforeend', `<button class="primary rescue-drag" data-rescue-drag>拖离救援 · 1 AP + 1 移动额度</button>`);
     }
     const record = this.getPortraitRecord(unit), forms = Object.keys(record?.record?.forms || {});
-    const detailImg = this.$('detailPortrait')?.querySelector('img');
-    if (detailImg && record?.src && detailImg.src !== record.src) detailImg.src = record.src;
     if (forms.length > 1) {
-      const currentForm = record?.form || 'default';
-      this.$('detailContent').insertAdjacentHTML('beforeend', `<div class="form-switch">${forms.map(form=>`<button class="secondary ${form === currentForm ? 'selected' : ''}" data-form="${esc(form)}">${esc(form)}</button>`).join('')}</div>`);
+      this.$('detailContent').insertAdjacentHTML('beforeend', `<div class="form-switch">${forms.map(form=>`<button class="secondary" data-form="${esc(form)}">${esc(form)}</button>`).join('')}</div>`);
       this.$('detailContent').querySelectorAll('[data-form]').forEach(b=>b.addEventListener('click',()=>this.switchPortraitForm(unit.出场称呼,b.dataset.form)));
     }
   }
@@ -2142,6 +2174,7 @@ export class BattleHost {
     return this.battleId ? { ...report, 战斗ID: this.battleId } : report;
   }
   async sendReport() {
+    if (this.workbench) return;
     const report = this.formatHandoffReport();
     const message = `[战斗回报]\n${JSON.stringify(report, null, 2)}\n[/战斗回报]`;
     void this.persistMentalTrauma(report);
