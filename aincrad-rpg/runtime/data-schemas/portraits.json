@@ -12,41 +12,43 @@
         "Kirito"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-kirito.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.349994,
+        0.041641,
+        0.329338,
+        0.238418
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.382927,
+        0.103629,
+        0.263471,
+        0.071525
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-kirito.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.349994,
+            0.041641,
+            0.329338,
+            0.238418
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.382927,
+            0.103629,
+            0.263471,
+            0.071525
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-asuna": {
       "id": "char-asuna",
@@ -165,41 +167,43 @@
         "Klein"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-klein.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.35922,
+        0.01332,
+        0.340211,
+        0.246289
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.393241,
+        0.077355,
+        0.272169,
+        0.073887
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-klein.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.35922,
+            0.01332,
+            0.340211,
+            0.246289
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.393241,
+            0.077355,
+            0.272169,
+            0.073887
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-agil": {
       "id": "char-agil",
@@ -210,41 +214,43 @@
         "Andrew Gilbert Mills"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-agil.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.454065,
+        0.012344,
+        0.344069,
+        0.249082
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.488472,
+        0.077105,
+        0.275255,
+        0.074725
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-agil.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.454065,
+            0.012344,
+            0.344069,
+            0.249082
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.488472,
+            0.077105,
+            0.275255,
+            0.074725
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-argo": {
       "id": "char-argo",
@@ -257,39 +263,38 @@
       ],
       "category": "character",
       "src": "../assets/portraits/char-argo.webp",
-      "width": 791,
-      "height": 1152,
+      "width": 702,
+      "height": 1024,
       "avatar": [
-        0.31951,
+        0.318806,
         0.0,
-        0.342017,
-        0.25526
+        0.342444,
+        0.255176
       ],
       "eye": [
-        0.353712,
-        0.066368,
-        0.273613,
-        0.076578
+        0.353051,
+        0.066346,
+        0.273956,
+        0.076553
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
           "src": "../assets/portraits/char-argo.webp",
-          "width": 791,
-          "height": 1152,
+          "width": 702,
+          "height": 1024,
           "avatar": [
-            0.31951,
+            0.318806,
             0.0,
-            0.342017,
-            0.25526
+            0.342444,
+            0.255176
           ],
           "eye": [
-            0.353712,
-            0.066368,
-            0.273613,
-            0.076578
+            0.353051,
+            0.066346,
+            0.273956,
+            0.076553
           ],
-          "sourceImage": "assets/portraits/char-argo.webp",
           "method": "alpha-bbox"
         },
         "战斗": {
@@ -362,41 +367,43 @@
         "Diabel"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-diabel.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.341498,
+        0.026016,
+        0.334599,
+        0.242227
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.374958,
+        0.088995,
+        0.26768,
+        0.072668
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-diabel.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.341498,
+            0.026016,
+            0.334599,
+            0.242227
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.374958,
+            0.088995,
+            0.26768,
+            0.072668
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-kibaou": {
       "id": "char-kibaou",
@@ -406,41 +413,43 @@
         "Kibaou"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-kibaou.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.334931,
+        0.025039,
+        0.336002,
+        0.243242
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.368532,
+        0.088282,
+        0.268802,
+        0.072973
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-kibaou.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.334931,
+            0.025039,
+            0.336002,
+            0.243242
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.368532,
+            0.088282,
+            0.268802,
+            0.072973
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-heathcliff": {
       "id": "char-heathcliff",
@@ -820,41 +829,43 @@
         "Keita"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-keita.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.342487,
+        0.036758,
+        0.329689,
+        0.238672
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.375456,
+        0.098812,
+        0.263751,
+        0.071602
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-keita.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.342487,
+            0.036758,
+            0.329689,
+            0.238672
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.375456,
+            0.098812,
+            0.263751,
+            0.071602
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-tetsuo": {
       "id": "char-tetsuo",
@@ -865,41 +876,43 @@
         "Tetsuo"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-tetsuo.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.373103,
+        0.035781,
+        0.33004,
+        0.238926
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.406107,
+        0.097902,
+        0.264032,
+        0.071678
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-tetsuo.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.373103,
+            0.035781,
+            0.33004,
+            0.238926
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.406107,
+            0.097902,
+            0.264032,
+            0.071678
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-sasamaru": {
       "id": "char-sasamaru",
@@ -909,41 +922,43 @@
         "Sasamaru"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-sasamaru.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.340558,
+        0.029922,
+        0.333547,
+        0.241465
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.373912,
+        0.092703,
+        0.266838,
+        0.072439
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-sasamaru.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.340558,
+            0.029922,
+            0.333547,
+            0.241465
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.373912,
+            0.092703,
+            0.266838,
+            0.072439
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-ducker": {
       "id": "char-ducker",
@@ -955,41 +970,43 @@
         "Ducker"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-ducker.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.342199,
+        0.027969,
+        0.333196,
+        0.241211
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.375519,
+        0.090684,
+        0.266557,
+        0.072363
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-ducker.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.342199,
+            0.027969,
+            0.333196,
+            0.241211
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.375519,
+            0.090684,
+            0.266557,
+            0.072363
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-tomori": {
       "id": "char-tomori",
@@ -1897,39 +1914,38 @@
       ],
       "category": "character",
       "src": "../assets/portraits/char-umiri.webp",
-      "width": 791,
-      "height": 1152,
+      "width": 702,
+      "height": 1024,
       "avatar": [
-        0.281886,
+        0.28211,
         0.0,
-        0.341412,
-        0.254809
+        0.341763,
+        0.254668
       ],
       "eye": [
-        0.316027,
-        0.06625,
-        0.27313,
-        0.076443
+        0.316286,
+        0.066214,
+        0.27341,
+        0.0764
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
           "src": "../assets/portraits/char-umiri.webp",
-          "width": 791,
-          "height": 1152,
+          "width": 702,
+          "height": 1024,
           "avatar": [
-            0.281886,
+            0.28211,
             0.0,
-            0.341412,
-            0.254809
+            0.341763,
+            0.254668
           ],
           "eye": [
-            0.316027,
-            0.06625,
-            0.27313,
-            0.076443
+            0.316286,
+            0.066214,
+            0.27341,
+            0.0764
           ],
-          "sourceImage": "assets/portraits/char-umiri.webp",
           "method": "alpha-bbox"
         },
         "战斗": {
@@ -2117,39 +2133,38 @@
       ],
       "category": "character",
       "src": "../assets/portraits/char-mana.webp",
-      "width": 789,
-      "height": 1152,
+      "width": 701,
+      "height": 1024,
       "avatar": [
-        0.254772,
+        0.25547,
         0.0,
-        0.344703,
-        0.256615
+        0.34498,
+        0.256699
       ],
       "eye": [
-        0.289242,
-        0.06672,
-        0.275762,
-        0.076984
+        0.289968,
+        0.066742,
+        0.275984,
+        0.07701
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
           "src": "../assets/portraits/char-mana.webp",
-          "width": 789,
-          "height": 1152,
+          "width": 701,
+          "height": 1024,
           "avatar": [
-            0.254772,
+            0.25547,
             0.0,
-            0.344703,
-            0.256615
+            0.34498,
+            0.256699
           ],
           "eye": [
-            0.289242,
-            0.06672,
-            0.275762,
-            0.076984
+            0.289968,
+            0.066742,
+            0.275984,
+            0.07701
           ],
-          "sourceImage": "assets/portraits/char-mana.webp",
           "method": "alpha-bbox"
         },
         "战斗": {
@@ -2546,39 +2561,38 @@
       ],
       "category": "character",
       "src": "../assets/portraits/char-tomo.webp",
-      "width": 789,
-      "height": 1152,
+      "width": 701,
+      "height": 1024,
       "avatar": [
-        0.287931,
+        0.287256,
         0.0,
-        0.346825,
-        0.258194
+        0.347028,
+        0.258223
       ],
       "eye": [
-        0.322614,
-        0.067131,
-        0.27746,
-        0.077458
+        0.321959,
+        0.067138,
+        0.277622,
+        0.077467
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
           "src": "../assets/portraits/char-tomo.webp",
-          "width": 789,
-          "height": 1152,
+          "width": 701,
+          "height": 1024,
           "avatar": [
-            0.287931,
+            0.287256,
             0.0,
-            0.346825,
-            0.258194
+            0.347028,
+            0.258223
           ],
           "eye": [
-            0.322614,
-            0.067131,
-            0.27746,
-            0.077458
+            0.321959,
+            0.067138,
+            0.277622,
+            0.077467
           ],
-          "sourceImage": "assets/portraits/char-tomo.webp",
           "method": "alpha-bbox"
         },
         "战斗": {
@@ -3771,41 +3785,43 @@
         "Tomoya。登录缘由：作为作品与游戏爱好者体验SAO。开场意向：收集可验证信息，留意认识的人是否登录。"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-tomoya.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.338327,
+        0.031875,
+        0.332144,
+        0.240449
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.371541,
+        0.094392,
+        0.265715,
+        0.072135
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-tomoya.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.338327,
+            0.031875,
+            0.332144,
+            0.240449
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.371541,
+            0.094392,
+            0.265715,
+            0.072135
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-megumi": {
       "id": "char-megumi",
@@ -4255,41 +4271,43 @@
         "Iori。登录缘由：作为游戏与创作圈参与者体验SAO。开场意向：核对已知亲友线索，寻求可靠的临时合作。"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-iori.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.343666,
+        0.030898,
+        0.333196,
+        0.241211
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.376985,
+        0.093613,
+        0.266557,
+        0.072363
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-iori.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.343666,
+            0.030898,
+            0.333196,
+            0.241211
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.376985,
+            0.093613,
+            0.266557,
+            0.072363
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-michiru": {
       "id": "char-michiru",
@@ -4411,41 +4429,43 @@
         "Hachiman。登录缘由：作为游戏兴趣范围内的一次VR体验。开场意向：避开无依据的群体承诺，核查菜单和熟人线索。"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-hachiman.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.322914,
+        0.015273,
+        0.33951,
+        0.245781
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.356865,
+        0.079177,
+        0.271608,
+        0.073734
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-hachiman.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.322914,
+            0.015273,
+            0.33951,
+            0.245781
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.356865,
+            0.079177,
+            0.271608,
+            0.073734
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-yukino": {
       "id": "char-yukino",
@@ -5008,41 +5028,43 @@
         "Saika。登录缘由：在空闲时体验VR游戏。开场意向：核查基本操作并寻找可信的同学线索。"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-saika.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.341561,
+        0.01918,
+        0.337405,
+        0.244258
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.375302,
+        0.082687,
+        0.269924,
+        0.073277
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-saika.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.341561,
+            0.01918,
+            0.337405,
+            0.244258
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.375302,
+            0.082687,
+            0.269924,
+            0.073277
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-zaimokuza": {
       "id": "char-zaimokuza",
@@ -5056,41 +5078,43 @@
         "Zaimokuza"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-zaimokuza.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.344669,
+        0.026992,
+        0.337055,
+        0.244004
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.378375,
+        0.090433,
+        0.269644,
+        0.073201
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-zaimokuza.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.344669,
+            0.026992,
+            0.337055,
+            0.244004
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.378375,
+            0.090433,
+            0.269644,
+            0.073201
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-hayato": {
       "id": "char-hayato",
@@ -5104,41 +5128,43 @@
         "Hayato。登录缘由：休闲时体验热门VR游戏。开场意向：核对可联系的同学，评估临时互助队。"
       ],
       "category": "character",
-      "src": "../assets/portraits/placeholder-character.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/char-hayato.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.333752,
+        0.031875,
+        0.332495,
+        0.240703
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.367002,
+        0.094458,
+        0.265996,
+        0.072211
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-character.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/char-hayato.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.333752,
+            0.031875,
+            0.332495,
+            0.240703
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.367002,
+            0.094458,
+            0.265996,
+            0.072211
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "char-haruno": {
       "id": "char-haruno",
@@ -6121,39 +6147,38 @@
       ],
       "category": "character",
       "src": "../assets/portraits/char-oshi-mem.webp",
-      "width": 970,
-      "height": 1152,
+      "width": 862,
+      "height": 1024,
       "avatar": [
-        0.420802,
+        0.420379,
         0.0,
-        0.282108,
-        0.258194
+        0.282212,
+        0.258223
       ],
       "eye": [
-        0.449012,
-        0.067131,
-        0.225686,
-        0.077458
+        0.4486,
+        0.067138,
+        0.225769,
+        0.077467
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
           "src": "../assets/portraits/char-oshi-mem.webp",
-          "width": 970,
-          "height": 1152,
+          "width": 862,
+          "height": 1024,
           "avatar": [
-            0.420802,
+            0.420379,
             0.0,
-            0.282108,
-            0.258194
+            0.282212,
+            0.258223
           ],
           "eye": [
-            0.449012,
-            0.067131,
-            0.225686,
-            0.077458
+            0.4486,
+            0.067138,
+            0.225769,
+            0.077467
           ],
-          "sourceImage": "assets/portraits/char-oshi-mem.webp",
           "method": "alpha-bbox"
         },
         "战斗": {
@@ -6229,39 +6254,38 @@
       ],
       "category": "character",
       "src": "../assets/portraits/char-oshi-miyako.webp",
-      "width": 768,
-      "height": 1152,
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.296116,
+        0.297076,
         0.0,
-        0.355685,
-        0.257743
+        0.355994,
+        0.257715
       ],
       "eye": [
-        0.331684,
-        0.067013,
-        0.284548,
-        0.077323
+        0.332676,
+        0.067006,
+        0.284795,
+        0.077314
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
           "src": "../assets/portraits/char-oshi-miyako.webp",
-          "width": 768,
-          "height": 1152,
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.296116,
+            0.297076,
             0.0,
-            0.355685,
-            0.257743
+            0.355994,
+            0.257715
           ],
           "eye": [
-            0.331684,
-            0.067013,
-            0.284548,
-            0.077323
+            0.332676,
+            0.067006,
+            0.284795,
+            0.077314
           ],
-          "sourceImage": "assets/portraits/char-oshi-miyako.webp",
           "method": "alpha-bbox"
         },
         "战斗": {
@@ -6336,39 +6360,38 @@
       ],
       "category": "character",
       "src": "../assets/portraits/char-oshi-frill.webp",
-      "width": 768,
-      "height": 1152,
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.362055,
+        0.362533,
         0.0,
-        0.35662,
-        0.25842
+        0.357046,
+        0.258477
       ],
       "eye": [
-        0.397717,
-        0.067189,
-        0.285296,
-        0.077526
+        0.398237,
+        0.067204,
+        0.285637,
+        0.077543
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
           "src": "../assets/portraits/char-oshi-frill.webp",
-          "width": 768,
-          "height": 1152,
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.362055,
+            0.362533,
             0.0,
-            0.35662,
-            0.25842
+            0.357046,
+            0.258477
           ],
           "eye": [
-            0.397717,
-            0.067189,
-            0.285296,
-            0.077526
+            0.398237,
+            0.067204,
+            0.285637,
+            0.077543
           ],
-          "sourceImage": "assets/portraits/char-oshi-frill.webp",
           "method": "alpha-bbox"
         },
         "战斗": {
@@ -29395,41 +29418,43 @@
         "F100-B"
       ],
       "category": "boss",
-      "src": "../assets/portraits/placeholder-boss.svg",
-      "width": 512,
-      "height": 768,
+      "src": "../assets/portraits/f100-boss-heathcliff-kayaba.webp",
+      "width": 682,
+      "height": 1024,
       "avatar": [
-        0.2,
-        0.05,
-        0.6,
-        0.42
+        0.273856,
+        0.04457,
+        0.510938,
+        0.358203
       ],
       "eye": [
-        0.18,
-        0.2,
-        0.64,
-        0.12
+        0.32495,
+        0.137703,
+        0.408751,
+        0.107461
       ],
       "defaultForm": "default",
       "forms": {
         "default": {
-          "src": "../assets/portraits/placeholder-boss.svg",
-          "width": 512,
-          "height": 768,
+          "src": "../assets/portraits/f100-boss-heathcliff-kayaba.webp",
+          "width": 682,
+          "height": 1024,
           "avatar": [
-            0.2,
-            0.05,
-            0.6,
-            0.42
+            0.273856,
+            0.04457,
+            0.510938,
+            0.358203
           ],
           "eye": [
-            0.18,
-            0.2,
-            0.64,
-            0.12
-          ]
+            0.32495,
+            0.137703,
+            0.408751,
+            0.107461
+          ],
+          "method": "alpha-bbox"
         }
-      }
+      },
+      "method": "alpha-bbox"
     },
     "default": {
       "id": "default",

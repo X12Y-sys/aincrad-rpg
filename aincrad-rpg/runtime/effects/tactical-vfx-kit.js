@@ -1,7 +1,23 @@
 /**
  * AINCRAD Tactical VFX Kit — 4 Core Archetypes (melee / ranged / buff / debuff)
- * Pure Canvas 2D, deterministic by progress p ∈ [0, 1], zero external asset dependency.
+ * Pure Canvas 2D, deterministic by progress p ∈ [0, 1]. The base drawing has zero external
+ * asset dependency; an optional EffectAtlas may layer painted sprites on top when available.
+ * This module stays import-free so it can be inlined into a single script bundle.
  */
+
+/** 特效贴图分类：决定回退到哪一组贴图（melee / ranged / hit / buff-debuff / monster）。 */
+export function resolveEffectCategory(meta = {}) {
+  const usage = String(meta.用途 || meta.vfxKind || meta.kind || '').trim();
+  if (/减益|削弱|debuff|侵蚀/i.test(usage)) return 'buff-debuff';
+  if (/增幅|强化|增益|buff|治疗|恢复/i.test(usage)) return 'buff-debuff';
+  if (/暴击|斩杀|处决/i.test(usage)) return 'hit';
+  if (/召唤|怪物|魔物/i.test(usage)) return 'monster';
+  if (usage === 'ranged' || /远程|射|投|矢|弓|枪弹/i.test(usage)) return 'ranged';
+  if (usage === 'melee' || /近战|斩|刺|砍|拳|爪/i.test(usage)) return 'melee';
+  const range = Number(meta.射程 ?? meta.range);
+  if (Number.isFinite(range) && range >= 3) return 'ranged';
+  return 'melee';
+}
 
 export const ELEMENT_PALETTE = {
   fire:      ['#fff6d6', '#ff9b42', '#d62828'],
@@ -303,14 +319,39 @@ function drawDebuff(ctx, p, _origin, target, [core, mid, outer], scale = 1) {
   ctx.restore();
 }
 
+/** 贴图叠加：若提供的 EffectAtlas 有对应类别的特效图，就在目标点上叠加渲染。
+ *  贴图缺失或尚未加载时静默跳过，纯 Canvas 光效始终作为兜底，演出不会中断。 */
+function drawEffectSprite(ctx, p, target, atlas, category, seed, scale = 1) {
+  if (!atlas || typeof atlas.image !== 'function') return false;
+  const image = atlas.image(category, seed);
+  if (!image || !image.naturalWidth) return false;
+  // 演出节奏：0→0.22 快速浮现并放大，0.22→0.72 保持并缓慢漂移，0.72→1 淡出
+  const appear = p < 0.22 ? p / 0.22 : 1;
+  const fadeOut = p > 0.72 ? 1 - (p - 0.72) / 0.28 : 1;
+  const alpha = Math.max(0, Math.sin(Math.PI * Math.min(1, appear * 0.5 + 0.5)) * fadeOut);
+  if (alpha <= 0.01) return false;
+  const grow = 0.62 + 0.38 * easeOut(appear);
+  const size = 132 * grow * scale;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = alpha * 0.92;
+  ctx.drawImage(image, target.x - size / 2, target.y - size / 2, size, size);
+  ctx.restore();
+  return true;
+}
+
 /** 统一总入口：传入 Canvas 2D ctx、进度 p、起止像素坐标与元信息 */
-export function drawTacticalVfx(ctx, p, { origin = null, targets = [], meta = {}, source = null, scale = 1 } = {}) {
+export function drawTacticalVfx(ctx, p, { origin = null, targets = [], meta = {}, source = null, scale = 1, atlas = null } = {}) {
   if (!ctx || !targets?.length) return;
   const kind = resolveVfxKind(meta);
   const colors = resolveVfxPalette(meta, source);
   const fn = kind === 'ranged' ? drawRanged : kind === 'buff' ? drawBuff : kind === 'debuff' ? drawDebuff : drawMelee;
+  const spriteCategory = resolveEffectCategory(meta);
+  const seed = String(meta.技能名称 || meta.name || meta.vfxKind || kind);
   for (const t of targets) {
     if (!t || !Number.isFinite(t.x) || !Number.isFinite(t.y)) continue;
     fn(ctx, clamp(p), origin, t, colors, scale);
+    // 贴图叠加在纯 Canvas 光效之上，两者可同时存在；贴图不可用时这里什么都不做。
+    drawEffectSprite(ctx, clamp(p), t, atlas, spriteCategory, seed, scale);
   }
 }

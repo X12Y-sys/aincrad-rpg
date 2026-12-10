@@ -86,5 +86,7 @@
     "../ui/status-panel-core.js": "runtime/ui/status-panel-core.js",
     "./session.js": "runtime/aincrad/session.js"
   },
-  "runtime/effects/tactical-vfx-kit.js": {}
+  "runtime/effects/tactical-vfx-kit.js": {},
+  "runtime/effects/effect-atlas.js": {},
+  "assets/effects/manifest.js": {}
 }

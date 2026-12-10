@@ -332,7 +332,8 @@ export class StageRenderer {
   constructor(canvas, {
     mapCanvas = null, mapFloats = null, duelStage = null, board = null, boardWrap = null,
     atlasManager = null, reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches || false,
-    speed = 1, skip = false, getUnitElement = null, getGroundPoint = null, worldCanvas = false
+    speed = 1, skip = false, getUnitElement = null, getGroundPoint = null, worldCanvas = false,
+    effectAtlas = null
   } = {}) {
     this.canvas = canvas;
     this.ctx = canvas?.getContext?.('2d') || null;
@@ -343,6 +344,7 @@ export class StageRenderer {
     this.board = board;
     this.boardWrap = boardWrap;
     this.atlas = atlasManager;
+    this.effectAtlas = effectAtlas;
     this.reducedMotion = !!reducedMotion;
     this.speed = speed === 2 ? 2 : 1;
     this.skip = !!skip;
@@ -966,7 +968,7 @@ export class StageRenderer {
         ],
         vfxKind: rawSkill?.vfxKind || rawSkill?.kind || meta?.vfxKind
       };
-      drawTacticalVfx(c, p, { origin: vfxOrigin, targets: vfxTargets, meta: vfxMeta, source });
+      drawTacticalVfx(c, p, { origin: vfxOrigin, targets: vfxTargets, meta: vfxMeta, source, atlas: this.effectAtlas });
     }
   }
 

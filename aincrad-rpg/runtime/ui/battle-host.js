@@ -12,6 +12,8 @@ import { createBridge } from '../bridge/bridge.js';
 import { LedgerManager } from './status-panel-core.js';
 import { PerspectiveStage, WORLD_SIZE } from './perspective-stage.js';
 import installedSceneWebp from '../../assets/scenes/installed-webp.js';
+import effectManifest from '../../assets/effects/manifest.js';
+import { EffectAtlas } from '../effects/effect-atlas.js';
 import {
   buildEntryPlan, buildEntryTimeline, buildCameraSet, buildDrawLines,
   ENTRY, entryTitle, entryTitleUnits, isSurpriseStart, easeInOut, interpolateCamera
@@ -231,6 +233,7 @@ export class BattleHost {
     this._ledgerSettled = false;
     this.builder = new UnitBuilder(dictionaries);
     this.atlas = new AtlasManager({ coreAtlases: [] }).register(atlasManifest);
+    this.effectAtlas = new EffectAtlas({ manifest: effectManifest });
     this.portraits = portraits instanceof PortraitManager
       ? portraits
       : new PortraitManager({ index: portraits, fallbacks: fallbacks || {}, maxRetries: 2, retryDelay: 220 });
@@ -321,6 +324,8 @@ export class BattleHost {
       this.render();
       this.scheduleFeastTurns();
     });
+    // 特效贴图在后台预载；失败不影响战斗，Canvas 光效始终兜底。
+    void this.effectAtlas.preload(['melee', 'ranged', 'hit', 'buff-debuff']);
   }
 
   state() { return this.engine.获取状态(); }
@@ -361,6 +366,7 @@ export class BattleHost {
     this.stage = new StageRenderer(this.duelCanvas, {
       mapCanvas: this.mapCanvas, mapFloats: this.mapFloats, duelStage: this.duel,
       board: this.ground, boardWrap: this.viewport, atlasManager: this.atlas,
+      effectAtlas: this.effectAtlas,
       getUnitElement: name => this.getUnitElement(name),
       getGroundPoint: (p, unit = null) => {
         const centerOffset = unit?.体型 === 2 ? .5 : 0;
