@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-13",
   "note": "未绑定资产清单。文件名即帧ID，可直接用于 portraits.json 绑定或后续人工归类。",
   "cdnBase": "https://cdn.jsdelivr.net/gh/X12Y-sys/aincrad-rpg@main/aincrad-rpg/",
   "counts": {
-    "portraits": 468,
+    "portraits": 469,
     "scenes": 11,
     "effects": 34,
-    "bound": 88,
+    "bound": 89,
     "unbound": 380
   },
   "unboundPortraitIds": [
@@ -628,6 +628,7 @@
       "char-haruno__daily.webp",
       "char-haruno__home.webp",
       "char-hayato.webp",
+      "char-heathcliff.webp",
       "char-hina-ebina.webp",
       "char-hina-ebina__daily.webp",
       "char-hina-ebina__home.webp",
