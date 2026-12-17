@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "shops": {
+    "f01-start-town-system-shop": {
+      "id": "f01-start-town-system-shop",
+      "title": "第一层·起始之街系统商店",
+      "currency": "Col",
+      "shopType": "system",
+      "itemIds": [
+        "basic-healing-potion",
+        "basic-mp-potion",
+        "field-repair-kit",
+        "rescue-kit",
+        "starter-short-sword",
+        "starter-cloth-tunic",
+        "small-healing-potion",
+        "emergency-rescue-potion"
+      ],
+      "services": [
+        {
+          "id": "repair",
+          "name": "装备修理",
+          "description": "按装备耐久与正式报价修理；本演示不自动扣款。",
+          "slots": [
+            "weapon",
+            "armor",
+            "accessory"
+          ]
+        }
+      ]
+    }
+  },
+  "currency": "Col"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "regions": {
+    "training-outskirts": {
+      "id": "training-outskirts",
+      "name": "训练场外围",
+      "danger": "moderate",
+      "encounters": [
+        "demo-contact"
+      ]
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "setting": "aincrad",
+  "maxLevel": null,
+  "xp": {
+    "base": 90,
+    "growth": 1.35,
+    "rounding": "ceil",
+    "formula": "ceil(90 * L^1.35)"
+  },
+  "pointsPerLevel": 5,
+  "actionPoints": {
+    "base": 2,
+    "everyLevels": 10,
+    "cap": 6,
+    "formula": "min(6, 2 + floor((L - 1) / 10))",
+    "bands": [
+      {
+        "minLevel": 1,
+        "maxLevel": 10,
+        "ap": 2
+      },
+      {
+        "minLevel": 11,
+        "maxLevel": 20,
+        "ap": 3
+      },
+      {
+        "minLevel": 21,
+        "maxLevel": 30,
+        "ap": 4
+      },
+      {
+        "minLevel": 31,
+        "maxLevel": 40,
+        "ap": 5
+      },
+      {
+        "minLevel": 41,
+        "maxLevel": null,
+        "ap": 6
+      }
+    ],
+    "explicitOverride": "合法正整数行动点上限优先；缺失或非法时按单位等级计算"
+  },
+  "forgetRefundPoints": 1,
+  "initialFreePoints": 0,
+  "initialAttributes": {
+    "STR": 10,
+    "DEX": 10,
+    "AGI": 10,
+    "VIT": 10,
+    "INT": 10,
+    "WIL": 10
+  },
+  "attributeLabels": {
+    "STR": "力量",
+    "DEX": "灵巧",
+    "AGI": "敏捷",
+    "VIT": "体质",
+    "INT": "智力",
+    "WIL": "精神/意志"
+  },
+  "attributeEffectiveness": {
+    "formula": "E(x)=x (x<=20); otherwise 20+24*ln(1+(x-20)/24)",
+    "softCap": 20,
+    "scale": 24
+  },
+  "currency": "Col",
+  "skillSlots": {
+    "active": {
+      "base": 3,
+      "everyLevels": 8,
+      "cap": 9,
+      "formula": "min(9,3+floor((L-1)/8))"
+    },
+    "passive": {
+      "base": 1,
+      "everyLevels": 15,
+      "cap": 4,
+      "formula": "min(4,1+floor((L-1)/15))"
+    }
+  },
+  "proficiency": {
+    "growthFormula": "deltaP = basePoints / (1 + P/200)",
+    "attackBonus": "floor(4*ln(1+P/100))",
+    "sourceUID": 2006
+  },
+  "stats": {
+    "hp": {
+      "base": 90,
+      "perVIT": 7,
+      "perLevel": 6,
+      "formula": "floor(max(1,90+7*E(VIT)+6*(L-1)+equipment+buffs))"
+    },
+    "mp": {
+      "base": 20,
+      "perINT": 3,
+      "perWIL": 1.5,
+      "perLevel": 2.5,
+      "formula": "floor(max(0,20+3*E(INT)+1.5*E(WIL)+2.5*(L-1)+equipment+buffs))"
+    },
+    "physicalAttack": {
+      "base": 8,
+      "perSTR": 2.2,
+      "perDEX": 0.45,
+      "perLevel": 0.65,
+      "proficiencyBonus": "floor(4*ln(1+weaponProficiency/100))",
+      "formula": "floor(8+2.2*E(STR)+0.45*E(DEX)+0.65*(L-1)+weaponAttack+proficiencyBonus)"
+    },
+    "magicAttack": {
+      "base": 8,
+      "perINT": 2.2,
+      "perWIL": 0.45,
+      "perLevel": 0.65,
+      "proficiencyBonus": "floor(4*ln(1+magicProficiency/100))",
+      "formula": "floor(8+2.2*E(INT)+0.45*E(WIL)+0.65*(L-1)+magicWeaponAttack+proficiencyBonus)"
+    },
+    "physicalDefense": {
+      "base": 5,
+      "perVIT": 0.75,
+      "perSTR": 0.25,
+      "perLevel": 0.4,
+      "formula": "floor(5+0.75*E(VIT)+0.25*E(STR)+0.4*(L-1)+armorPhysical)"
+    },
+    "magicDefense": {
+      "base": 5,
+      "perWIL": 0.75,
+      "perINT": 0.25,
+      "perLevel": 0.4,
+      "formula": "floor(5+0.75*E(WIL)+0.25*E(INT)+0.4*(L-1)+armorMagic)"
+    },
+    "accuracy": {
+      "perDEX": 1.2,
+      "perAGI": 0.3,
+      "proficiencyBonus": "4*ln(1+weaponProficiency/100)"
+    },
+    "evasion": {
+      "perAGI": 1.2,
+      "perDEX": 0.3
+    },
+    "initiative": {
+      "adapter": "E(AGI)",
+      "note": "仅用于现有战棋引擎速度排序的兼容映射；世界书未单列独立速度公式。"
+    },
+    "engineCompatibility": {
+      "battleWill": 100,
+      "hidden": true,
+      "note": "通用战棋核心保留的内部资源槽，不替代WIL六维，也不作为角色卡世界观货币或属性。"
+    }
+  },
+  "equipmentSlots": [
+    {
+      "id": "weapon",
+      "label": "武器",
+      "accepts": [
+        "weapon"
+      ]
+    },
+    {
+      "id": "armor",
+      "label": "防具",
+      "accepts": [
+        "armor"
+      ]
+    },
+    {
+      "id": "accessory-1",
+      "label": "饰品 I",
+      "accepts": [
+        "accessory"
+      ]
+    },
+    {
+      "id": "accessory-2",
+      "label": "饰品 II",
+      "accepts": [
+        "accessory"
+      ]
+    }
+  ],
+  "portraitChoices": [
+    {
+      "id": "default",
+      "label": "默认旅者",
+      "src": "../assets/portraits/placeholder-player.svg",
+      "width": 512,
+      "height": 768
+    },
+    {
+      "id": "character",
+      "label": "艾恩葛朗特人物",
+      "src": "../assets/portraits/placeholder-character.svg",
+      "width": 512,
+      "height": 768
+    },
+    {
+      "id": "enemy",
+      "label": "怪物占位",
+      "src": "../assets/portraits/placeholder-enemy.svg",
+      "width": 512,
+      "height": 768
+    },
+    {
+      "id": "boss",
+      "label": "守层Boss占位",
+      "src": "../assets/portraits/placeholder-boss.svg",
+      "width": 512,
+      "height": 768
+    }
+  ],
+  "directions": [
+    {
+      "id": "balanced",
+      "label": "均衡"
+    },
+    {
+      "id": "frontline",
+      "label": "近战"
+    },
+    {
+      "id": "arcane",
+      "label": "术法"
+    },
+    {
+      "id": "support",
+      "label": "支援"
+    }
+  ],
+  "directionPresets": {
+    "balanced": {},
+    "frontline": {
+      "strength": 12
+    },
+    "arcane": {
+      "magic": 12
+    },
+    "support": {
+      "will": 12
+    }
+  },
+  "rewards": {
+    "normalMonsterXP": {
+      "formula": "ceil(0.075 * XP_next(L_enemy) * clamp(1 + 0.12*(L_enemy-L_player), 0.1, 1.5))",
+      "baseRatio": 0.075,
+      "levelDifferenceFactor": 0.12,
+      "multiplierMin": 0.1,
+      "multiplierMax": 1.5,
+      "sourceUID": 2006,
+      "note": "公式定义奖励候选值；是否入账仍需唯一战斗事件与明确奖励结算，不因模型重述自动发奖。"
+    },
+    "proficiency": {
+      "formula": "deltaP=basePoints/(1+P/200)",
+      "sourceUID": 2006
+    },
+    "experiencePerDefeat": 0,
+    "proficiencyPerSkillUse": 0,
+    "note": "运行时不自动授予；战斗回报必须通过可追溯奖励授权记录入账。"
+  },
+  "directionPresetsCompatibilityOnly": true,
+  "directionPresetsNote": "旧通用框架API兼容夹具；艾恩葛朗特建档界面不显示职业/方向预设，正式Lv.1六维仍各10。",
+  "startingKit": {
+    "wallet": 500,
+    "currency": "Col",
+    "equipment": {
+      "weapon": {
+        "id": "starter-short-sword",
+        "name": "新手短剑",
+        "type": "weapon",
+        "slot": "weapon",
+        "weaponType": "剑",
+        "bonuses": {
+          "weaponAttack": 2
+        }
+      },
+      "armor": {
+        "id": "starter-cloth-tunic",
+        "name": "新手布衣",
+        "type": "armor",
+        "slot": "armor",
+        "bonuses": {
+          "armorPhysical": 1
+        }
+      }
+    },
+    "inventory": {
+      "small-healing-potion": {
+        "id": "small-healing-potion",
+        "name": "小型生命药水",
+        "type": "consumable",
+        "quantity": 2
+      }
+    },
+    "skills": [
+      "basic-strike"
+    ],
+    "proficiency": {
+      "basic-strike": 0
+    }
+  },
+  "initialAllocation": {
+    "total": 60,
+    "min": 1,
+    "max": 20
+  }
+}

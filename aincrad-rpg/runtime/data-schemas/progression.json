@@ -15,11 +15,31 @@
     "cap": 6,
     "formula": "min(6, 2 + floor((L - 1) / 10))",
     "bands": [
-      { "minLevel": 1, "maxLevel": 10, "ap": 2 },
-      { "minLevel": 11, "maxLevel": 20, "ap": 3 },
-      { "minLevel": 21, "maxLevel": 30, "ap": 4 },
-      { "minLevel": 31, "maxLevel": 40, "ap": 5 },
-      { "minLevel": 41, "maxLevel": null, "ap": 6 }
+      {
+        "minLevel": 1,
+        "maxLevel": 10,
+        "ap": 2
+      },
+      {
+        "minLevel": 11,
+        "maxLevel": 20,
+        "ap": 3
+      },
+      {
+        "minLevel": 21,
+        "maxLevel": 30,
+        "ap": 4
+      },
+      {
+        "minLevel": 31,
+        "maxLevel": 40,
+        "ap": 5
+      },
+      {
+        "minLevel": 41,
+        "maxLevel": null,
+        "ap": 6
+      }
     ],
     "explicitOverride": "合法正整数行动点上限优先；缺失或非法时按单位等级计算"
   },
@@ -272,11 +292,15 @@
       }
     },
     "skills": [
-      "basic-strike",
-      "starter-slash"
+      "basic-strike"
     ],
     "proficiency": {
-      "剑": 0
+      "basic-strike": 0
     }
+  },
+  "initialAllocation": {
+    "total": 60,
+    "min": 1,
+    "max": 20
   }
 }

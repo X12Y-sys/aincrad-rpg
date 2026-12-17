@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "artifacts": {
+    "akane-interpretation-notebook": {
+      "id": "akane-interpretation-notebook",
+      "characterId": "char-akane",
+      "name": "黑川赤音的演绎手记",
+      "description": "一本记录着黑川赤音对人物、动作、情绪和行为习惯的研究笔记。她习惯从细节中理解一个人，再将观察所得转化为自己的演技。随着不断积累，她已经能够将理解转化为真正属于自己的力量。",
+      "questId": "char-akane-observation",
+      "effectId": "akane-full-immersion",
+      "effectName": "完全沉浸",
+      "effectDescription": "分析不再强制结束回合，演绎消耗0 AP。",
+      "type": "character-artifact",
+      "useCondition": "outside-battle",
+      "acquisition": "quest-only",
+      "defaultUnlocked": false
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "boards": {
+    "f01-start-town-board": {
+      "id": "f01-start-town-board",
+      "title": "第一层·起始之街委托板",
+      "faction": "起始城镇自治协作站",
+      "currency": "Col",
+      "quests": [
+        {
+          "id": "f01-herb-gathering",
+          "title": "采集回复草",
+          "rank": "普通",
+          "description": "在黎明草海边缘采集可辨认的药草，提交前核对数量与来源。",
+          "rewardSummary": "经验与 Col（完成后按委托记录发放）",
+          "status": "available"
+        },
+        {
+          "id": "f01-boar-report",
+          "title": "黎明草海怪物调查",
+          "rank": "普通",
+          "description": "记录獠牙野猪、灰鬃狼的活动范围与危险行为。",
+          "rewardSummary": "Col 与探索记录",
+          "status": "available"
+        },
+        {
+          "id": "f01-illfang-scout",
+          "title": "守层Boss情报确认",
+          "rank": "高危",
+          "description": "仅收集已观察到的狗头人领主·伊尔方信息，不要求单人挑战。",
+          "rewardSummary": "情报报酬按委托公告结算",
+          "status": "available"
+        },
+        {
+          "id": "char-akane-observation",
+          "title": "从观察到演绎",
+          "rank": "角色专属",
+          "characterId": "char-akane",
+          "description": "接取后让赤音在实战中通过分析观察队友、演绎理解其动作，并成功施放演绎技能；赢得战斗后提交训练成果。星野爱仍在世，赤音以自己的演技继续磨炼。",
+          "objectives": [
+            {
+              "id": "observe",
+              "event": "分析"
+            },
+            {
+              "id": "interpret",
+              "event": "演绎"
+            },
+            {
+              "id": "practice",
+              "event": "技能",
+              "copied": true
+            }
+          ],
+          "reward": {
+            "itemId": "akane-interpretation-notebook",
+            "summary": "黑川赤音的演绎手记"
+          },
+          "rewardSummary": "黑川赤音的演绎手记",
+          "status": "available"
+        }
+      ]
+    }
+  },
+  "currency": "Col"
+}
