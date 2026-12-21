@@ -7,7 +7,8 @@
     "scenes": 11,
     "effects": 34,
     "bound": 89,
-    "unbound": 380
+    "unbound": 380,
+    "videos": 1
   },
   "unboundPortraitIds": [
     "00413041-46dc-4004-9b21-4a97d1299e2c",
@@ -912,5 +913,21 @@
       "ranged-03.webp",
       "ranged-04.webp"
     ]
+  },
+  "videos": {
+    "aincrad-full": {
+      "title": "AINCRAD 完整版动画",
+      "file": "AINCRAD_full.mp4",
+      "releaseTag": "media-v1",
+      "releaseUrl": "https://github.com/X12Y-sys/aincrad-rpg/releases/tag/media-v1",
+      "downloadUrl": "https://github.com/X12Y-sys/aincrad-rpg/releases/download/media-v1/AINCRAD_full.mp4",
+      "codec": "h264/aac",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationSec": 260.54,
+      "sizeBytes": 237873364,
+      "sha256": "5816a1c07d2f866ea1ac0f8ebf258b63b25063331cd607beb9de8cd1947ecb3f"
+    }
   }
 }
