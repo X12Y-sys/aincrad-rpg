@@ -51,7 +51,9 @@ export function weightedSpecies(pool) {
 export class UnitBuilder {
   constructor({ characters = {}, enemies = {}, bosses = {}, skills = {}, statuses = {}, formulas = {}, maps = {}, character_artifact_unlocks = null } = {}) {
     this.characters = asRecordMap(normalizeAincradWire(characters));
-    this.enemies = asRecordMap(normalizeAincradWire(enemies));
+    this.biomeEnemies = enemies.biomeEnemies || {};
+    this.combatScaling = enemies.combatScaling;
+    this.enemies = {...asRecordMap(normalizeAincradWire(enemies)), ...this.biomeEnemies};
     this.bosses = asRecordMap(normalizeAincradWire(bosses));
     this.skills = normalizeAincradWire(skills?.skills || skills || {});
     this.statuses = normalizeAincradWire(statuses?.statuses || statuses || {});
@@ -60,7 +62,49 @@ export class UnitBuilder {
     this.characterArtifactUnlocks=character_artifact_unlocks;
   }
 
-  resolve(spec) {
+  scaleEnemyForFloor(source, targetFloor) {
+    if (!source || !Object.hasOwn(this.biomeEnemies, source.id) || Object.hasOwn(this.bosses, source.id)) return source;
+    const flRaw = typeof targetFloor === 'string' ? Number(String(targetFloor).replace(/^F/i, '')) : Number(targetFloor);
+    if (!Number.isFinite(flRaw) || flRaw < 1) return source;
+    const fl = clamp(Math.floor(flRaw), 1, 100);
+    const tier = source.等阶 || source.tier || source.baseProfile?.tier || '普通';
+    const mults = this.combatScaling?.tierMultipliers?.[tier] || ({
+      普通: { hp: 1.0, atk: 1.0, def: 1.0, exp: 1.0, col: 1.0, move: 4 },
+      精英: { hp: 1.45, atk: 1.18, def: 1.18, exp: 1.55, col: 1.5, move: 4 },
+      稀有: { hp: 1.65, atk: 1.28, def: 1.22, exp: 2.1, col: 2.0, move: 5 },
+      特殊: { hp: 1.95, atk: 1.35, def: 1.3, exp: 2.6, col: 2.5, move: 4 }
+    })[tier] || { hp: 1.0, atk: 1.0, def: 1.0, exp: 1.0, col: 1.0, move: 4 };
+    const hp = Math.round((132 + 11.2 * fl + 0.015 * fl * fl) * mults.hp);
+    const atk = Math.round((31 + 3.0 * fl) * mults.atk);
+    const def = Math.round((13 + 1.18 * fl) * mults.def);
+    const matk = Math.round(atk * (tier === '稀有' || tier === '特殊' ? 0.85 : 0.45));
+    const mdef = Math.round(def * 0.85);
+    const spd = Math.max(3, Math.min(18, 3 + Math.floor(fl / 12) + (tier === '稀有' ? 1 : 0)));
+    const exp = Math.round((18 + 4.5 * fl) * mults.exp);
+    const col = Math.round((22 + 6.0 * fl) * mults.col);
+    const dropQuality = fl >= 85 ? '传说' : fl >= 65 ? '史诗' : fl >= 40 ? '精良' : fl >= 18 ? '优秀' : '常规';
+    const floorId = 'F' + String(fl).padStart(2, '0');
+    return {
+      ...source,
+      floor: fl,
+      floorId,
+      层级: floorId,
+      等级: fl,
+      level: fl,
+      expReward: exp,
+      colReward: col,
+      dropQuality,
+      combatProfile: { ...(source.combatProfile || {}), HP: hp, ATK: atk, DEF: def, move: source.baseProfile?.move ?? mults.move },
+      常态数值: {
+        ...(source.常态数值 || {}),
+        最大生命: hp, 最大魔力: tier === '稀有' || tier === '特殊' ? 40 : 0, 最大专注值: 100,
+        攻击: atk, 防御: def, 魔攻: matk, 抗性: mdef, 速度: spd,
+        P_ATK: atk, M_ATK: matk, P_DEF: def, M_DEF: mdef
+      }
+    };
+  }
+
+  resolve(spec, contextFloor = null) {
     spec = normalizeAincradWire(spec);
     const raw = typeof spec === 'string' ? { 出场称呼: spec, name: spec } : (spec || {});
     const id = raw.档案ID || raw.id || raw.敌人ID || raw.首领ID || raw.characterId || raw.enemyId || raw.bossId;
@@ -73,6 +117,10 @@ export class UnitBuilder {
     for (const map of maps) {
       source = findByAlias(map, id) || findByAlias(map, raw.物种称呼 || name);
       if (source) break;
+    }
+    if (source && Object.hasOwn(this.biomeEnemies,source.id)) {
+      const floor = contextFloor ?? raw.floorId ?? raw.floor ?? raw.层级 ?? this.battleFloor ?? source.floorRange?.[0];
+      source = this.scaleEnemyForFloor(source, floor);
     }
     const archiveName = source && (name === source.id || raw.物种称呼 === source.id);
     const label = archiveName && (!raw.显示名称 || raw.显示名称 === name)
@@ -126,48 +174,90 @@ export class UnitBuilder {
     return attrs;
   }
 
-  deriveStats(facts = {}) {
+  deriveStats(facts = {}, trace = null) {
     if (facts.常态数值 && !(facts.growthV07 && facts.growthLevel && facts.growthLevel < (facts.等级??facts.level))) return clone(facts.常态数值);
     const a = this.normalizeAttributes(facts);
     const E = Object.fromEntries(Object.entries(a).map(([k, v]) => [k, effective(v)]));
     const level = Math.max(1, Number(facts.等级 || facts.level) || 1);
+    // A trace is requested by the sheet only. The board and sheet share this arithmetic.
     const equipment = facts.装备 || facts.equipment || {};
-    const equipmentBonuses = Object.values(equipment).reduce((sum, item) => {
-      for (const [key, value] of Object.entries(item?.bonuses || item?.属性加成 || {})) sum[key] = (sum[key] || 0) + (Number(value) || 0);
-      return sum;
-    }, {});
-    const gear = facts.装备加成 || facts.gearBonuses || facts.derivedBonuses || equipmentBonuses;
-    const proficiency = facts.武器熟练度 || facts.proficiency || {};
+    const explicit = facts.装备加成 || facts.gearBonuses || facts.derivedBonuses;
+    const equipmentRows = explicit ? [['装备合计', {bonuses: explicit}]] : Object.entries(equipment);
+    const proficiency = Object.create(null);
+    const records = facts.武器熟练度 || facts.proficiency || {};
+    for(const [id,raw] of Object.entries(records)) {
+      const value=typeof raw==='object'?pick(raw,'points','熟练度'):pick(records,id);
+      if(!Number.isFinite(value)) continue;
+      proficiency[id]=value;
+      for(const name of [raw?.name,raw?.id]) if(name && !Object.hasOwn(records,name)) proficiency[name]=value;
+    }
     const weaponType = facts.武器类型 || facts.weaponType || equipment?.weapon?.weaponType || equipment?.weapon?.武器类型 || '剑';
-    const weaponProf = pick(proficiency, weaponType, `weapon:${weaponType}`, 'weapon', '近战') ?? 0;
-    const magicProf = pick(proficiency, 'magic', '魔法', '法术', ...(weaponType === '法杖' || weaponType?.endsWith?.('法杖') ? [weaponType, `weapon:${weaponType}`] : [])) ?? 0;
-    const weaponAttack = pick(gear, 'weaponAttack', 'weapon_attack', '武器攻击') ?? 0;
-    const magicAttack = pick(gear, 'magicAttack', 'magic_attack', '法器攻击') ?? 0;
-    const armorPhysical = pick(gear, 'armorPhysical', 'physicalDefense', '物理防御') ?? 0;
-    const armorMagic = pick(gear, 'armorMagic', 'magicDefense', '魔法防御') ?? 0;
-    const hpBonus = pick(gear, 'hp', '生命', 'HP') ?? 0;
-    const mpBonus = pick(gear, 'mp', '魔力', 'MP') ?? 0;
-    const accuracyBonus = pick(gear, 'accuracy', '命中') ?? 0;
-    const evasionBonus = pick(gear, 'evasion', '闪避') ?? 0;
-    const hp = Math.floor(Math.max(1, 90 + 7 * E.VIT + 6 * (level - 1) + hpBonus));
-    const mp = Math.floor(Math.max(0, 20 + 3 * E.INT + 1.5 * E.WIL + 2.5 * (level - 1) + mpBonus));
-    const patk = Math.floor(Math.max(0, 8 + 2.2 * E.STR + 0.45 * E.DEX + 0.65 * (level - 1) + weaponAttack + Math.floor(4 * Math.log(1 + weaponProf / 100))));
-    const matk = Math.floor(Math.max(0, 8 + 2.2 * E.INT + 0.45 * E.WIL + 0.65 * (level - 1) + magicAttack + Math.floor(4 * Math.log(1 + magicProf / 100))));
-    const pdef = Math.floor(Math.max(0, 5 + 0.75 * E.VIT + 0.25 * E.STR + 0.4 * (level - 1) + armorPhysical));
-    const mdef = Math.floor(Math.max(0, 5 + 0.75 * E.WIL + 0.25 * E.INT + 0.4 * (level - 1) + armorMagic));
-    const acc = 1.2 * E.DEX + 0.3 * E.AGI + 4 * Math.log(1 + weaponProf / 100) + accuracyBonus;
-    const critRateBonus=pick(gear,'critRate','暴击率')??0,critDamageBonus=pick(gear,'critDamage','暴击伤害')??0
-    const CRIT_RATE=Math.max(0,Math.min(1,.05+Math.round(acc*100)*.000035+critRateBonus))
-    const CRIT_DMG=Math.min(2.2,1.35+Math.round(acc*100)*.000035)+critDamageBonus
-    const eva = 1.2 * E.AGI + 0.3 * E.DEX + evasionBonus;
+    const prof = (...keys) => {
+      const key = keys.find(k => pick(proficiency,k) !== undefined) || keys[0];
+      return { key, points: Math.max(0, pick(proficiency,key) ?? 0) };
+    };
+    const weaponProf = prof(weaponType, 'weapon:'+weaponType, 'weapon', '近战');
+    const magicProf = prof('magic','魔法','法术', ...(weaponType?.endsWith?.('法杖') ? [weaponType,'weapon:'+weaponType] : []));
+    const gear = (...keys) => equipmentRows.map(([slot,item]) => {
+      const value = pick(item?.bonuses || item?.属性加成, ...keys);
+      if (!Number.isFinite(value) || !value) return null;
+      return {label:item?.name || item?.名称 || item?.id || slot, value, slot, source:'gear'};
+    }).filter(Boolean);
+    function stat(key, base, weights, perLevel, gearKeys, mastery = null, round = 'floor', min = 0) {
+      const terms = [{label:'基础',value:base,source:'base'}];
+      let raw = base;
+      for (const [attr, factor] of Object.entries(weights)) {
+        const value = factor * E[attr];
+        raw += value;
+        terms.push({source:'attribute',label:attr,points:a[attr],effective:E[attr],factor,value});
+      }
+      if (perLevel) {
+        const value = perLevel * (level-1);
+        raw += value;
+        terms.push({label:'等级',source:'level',level,factor:perLevel,value});
+      }
+      const pieces = gear(...gearKeys);
+      const equipmentTotal = pieces.reduce((n,x)=>n+x.value,0);
+      raw += equipmentTotal;
+      terms.push(...pieces);
+      if (mastery) {
+        const n = 4 * Math.log(1 + mastery.points / 100);
+        const value = round === 'floor' ? Math.floor(n) : n;
+        terms.push({label:mastery.key,source:'proficiency',points:mastery.points,value,round});
+        raw += value;
+      }
+      const result = round === 'floor' ? Math.floor(Math.max(min,raw)) : Math.round(raw*100)/100;
+      if (trace) trace[key] = {terms,raw,round,min,equipmentTotal,result};
+      return result;
+    }
+    const hp = stat('最大生命',90,{VIT:7},6,['hp','生命','HP'],null,'floor',1);
+    const mp = stat('最大魔力',20,{INT:3,WIL:1.5},2.5,['mp','魔力','MP']);
+    const will = stat('最大专注值',100,{},0,[]);
+    const patk = stat('攻击',8,{STR:2.2,DEX:.45},.65,['weaponAttack','weapon_attack','武器攻击','P_ATK'],weaponProf);
+    const matk = stat('魔攻',8,{INT:2.2,WIL:.45},.65,['magicAttack','magic_attack','法器攻击','M_ATK'],magicProf);
+    const pdef = stat('防御',5,{VIT:.75,STR:.25},.4,['armorPhysical','physicalDefense','物理防御','P_DEF']);
+    const mdef = stat('抗性',5,{WIL:.75,INT:.25},.4,['armorMagic','magicDefense','魔法防御','M_DEF']);
+    const speed = stat('速度',0,{AGI:1},0,[],null,'floor',1);
+    const acc = stat('命中',0,{DEX:1.2,AGI:.3},0,['accuracy','命中','ACC'],weaponProf,'hundredth');
+    const eva = stat('闪避',0,{AGI:1.2,DEX:.3},0,['evasion','闪避','EVA'],null,'hundredth');
+    const critRateBonus=gear('critRate','暴击率','CRIT_RATE').reduce((n,x)=>n+x.value,0);
+    const critDamageBonus=gear('critDamage','暴击伤害','CRIT_DMG').reduce((n,x)=>n+x.value,0);
+    const CRIT_RATE=Math.max(0,Math.min(1,.05+Math.round(acc*100)*.000035+critRateBonus));
+    const CRIT_DMG=Math.min(2.2,1.35+Math.round(acc*100)*.000035)+critDamageBonus;
+    if (trace) {
+      const increment=Math.round(acc*100)*.000035;
+      trace.暴击率={result:CRIT_RATE,terms:[{source:'base',label:'基础',value:.05},{source:'accuracy',label:'命中',points:acc,value:increment},...gear('critRate','暴击率','CRIT_RATE')],equipmentTotal:critRateBonus};
+      trace.暴击伤害={result:CRIT_DMG,terms:[{source:'base',label:'基础',value:1.35},{source:'accuracy',label:'命中',points:acc,value:increment},...gear('critDamage','暴击伤害','CRIT_DMG')],equipmentTotal:critDamageBonus};
+    }
+
     return {
-      最大生命: hp, 最大魔力: mp, 最大专注值: 100,
+      最大生命: hp, 最大魔力: mp, 最大专注值: will,
       攻击: patk, 防御: pdef, 魔攻: matk, 抗性: mdef,
-      速度: Math.max(1, Math.floor(E.AGI)),
+      速度: speed,
       暴击率:CRIT_RATE,暴击伤害:CRIT_DMG,CRIT_RATE,CRIT_DMG,critRateBonus,critDamageBonus,
-      命中: Math.round(acc * 100) / 100, 闪避: Math.round(eva * 100) / 100,
+      命中: acc, 闪避: eva,
       P_ATK: patk, M_ATK: matk, P_DEF: pdef, M_DEF: mdef,
-      ACC: Math.round(acc * 100) / 100, EVA: Math.round(eva * 100) / 100
+      ACC: acc, EVA: eva
     };
   }
 
@@ -293,7 +383,7 @@ export class UnitBuilder {
     const floor = this.maps.floors?.[floorId];
     if (!floor) throw new Error('生态楼层不存在：' + floorId);
     if (floor.subZones) {
-      const zone = subZone == null ? floor.subZones[0] : floor.subZones.find(z => z.id === subZone || z.name === subZone);
+      const zone = subZone == null ? floor.subZones[0] : floor.subZones.find(z => z.id === subZone || z.name === subZone || z.aliases?.includes(subZone));
       if (!zone) throw new Error(floorId + ' 未收录生境：' + subZone);
       return clone(zone);
     }
@@ -357,6 +447,7 @@ export class UnitBuilder {
 
 
   buildEncounter(payload) {
+    this.battleFloor = payload.生态?.floorId ?? payload.floorId ?? payload.floor ?? payload.地图?.floorId;
     const sides = payload.单位
       ? payload.单位.map(raw => {
           const spec = typeof raw === 'string' ? { id: raw } : { ...raw };

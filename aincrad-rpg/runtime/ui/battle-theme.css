@@ -2324,3 +2324,15 @@ button.secondary{padding: 7px 14px;border-radius: var(--radius-xs);border: 1px s
 #game.aurora #forecast .side-effect .affected-face{width:24px;height:24px}
 #game.aurora #forecast .forecast-more summary{padding:4px 1px;cursor:pointer;color:#ead6b8;font-size:12px}
 #game.aurora #forecast .forecast-more .affected-unit{margin:4px 0}
+
+/* Keep the image on the same 2000×1400 logical plane as tiles and effects,
+   including hosts that add an automatic image height to every frame. */
+.rpg-battle #game .world > img.scenery {
+  width:2000px!important;height:1400px!important;max-width:none!important;
+  max-height:none!important;object-fit:cover;object-position:center;
+}
+.rpg-battle #game:fullscreen, .rphub-full #game {
+  inset:0!important; width:100vw!important; height:100dvh!important;
+  min-height:0!important;max-height:none!important;max-width:none!important;border-radius:0!important;
+}
+.rpg-battle #game #viewport {width:100%;height:100%;inset:0;}

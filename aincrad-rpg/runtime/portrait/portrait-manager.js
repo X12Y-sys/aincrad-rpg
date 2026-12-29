@@ -43,18 +43,21 @@ export class PortraitManager {
     this.aliases.set(key.toLocaleLowerCase(), key);
     for (const alias of normalized.aliases || []) {
       const a = asText(alias);
-      if (a) this.aliases.set(a.toLocaleLowerCase(), key);
+      if (!a) continue;
+      const lookup = a.toLocaleLowerCase();
+      const old = this.aliases.get(lookup);
+      if (old === undefined || old === key) this.aliases.set(lookup, key);
+      else if (this.records.get(old)?.src !== normalized.src) this.aliases.set(lookup, null);
     }
     return normalized;
   }
 
   _find(name, identity = '') {
     const key = asText(name);
+    if (this.records.has(key)) return this.records.get(key);
     const exact = this.aliases.get(key.toLocaleLowerCase());
     if (exact) return this.records.get(exact);
-    const aliases = [...this.aliases.keys()].sort((a, b) => b.length - a.length);
-    const fuzzy = aliases.find(alias => alias.length > 1 && (key.toLocaleLowerCase().includes(alias) || alias.includes(key.toLocaleLowerCase())));
-    if (fuzzy) return this.records.get(this.aliases.get(fuzzy));
+    // An unknown ID is never a prefix search: identical names can have different forms.
     for (const term of asText(identity).split(/[\s,，、/|]+/).filter(Boolean)) {
       const found = this.aliases.get(term.toLocaleLowerCase());
       if (found) return this.records.get(found);
@@ -96,14 +99,19 @@ export class PortraitManager {
     if (!src || typeof ImageCtor !== 'function') return null;
     return new Promise((resolve, reject) => {
       const image = new ImageCtor();
+      const timer = setTimeout(() => { image.onload = image.onerror = null; reject(new Error('立绘读取超时')); }, 5000);
       image.decoding = 'async';
       image.onload = async () => {
-        try { await image.decode?.(); } catch {}
-        resolve(image);
+        try {
+          await image.decode?.();
+          if (image.naturalWidth === 0) throw Error('立绘未解码');
+          resolve(image);
+        } catch (error) { reject(error); }
+        finally { clearTimeout(timer); }
       };
-      image.onerror = () => reject(new Error(`立绘加载失败：${src.slice(0, 96)}`));
+      image.onerror = () => { clearTimeout(timer); reject(new Error(`立绘加载失败：${src.slice(0, 96)}`)); };
       image.src = src;
-      if (image.complete && (image.naturalWidth || image.width)) resolve(image);
+      if (image.complete && (image.naturalWidth || image.width)) void image.onload();
     });
   }
 

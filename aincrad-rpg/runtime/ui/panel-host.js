@@ -98,6 +98,12 @@ export class InteractivePanel {
 }
 
 export class EncounterPanel extends InteractivePanel {
+  async handleClick(event) {
+    const button=event.target.closest?.('[data-panel-action="encounter"]');
+    if(!button||button.disabled||this.destroyed||!this.root.contains(button))return;
+    if(this.onChoice)return this.onChoice(button);
+    return super.handleClick(event);
+  }
   render() {
     this.title.textContent = this.payload.title || this.payload.encounterName || '遭遇';
     this.body.replaceChildren();
@@ -110,7 +116,7 @@ export class EncounterPanel extends InteractivePanel {
     this.foes = make('div', 'rpg-encounter-foes');
     for (const foe of arr(this.payload.enemies || this.payload.foes)) {
       const card = make('article', 'rpg-encounter-foe');
-      const portrait = make('div', 'rpg-encounter-foe__portrait'); portrait.dataset.portraitId = foe.portraitId || foe.portrait || foe.id || foe.name || '';
+      const portrait = make('div', 'rpg-encounter-foe__portrait'); if (!foe.unresolved) portrait.dataset.portraitId = foe.portraitId || foe.portrait || foe.id || foe.name || '';
       const copy = make('div', 'rpg-encounter-foe__copy');
       copy.append(make('b', '', foe.name || foe.label || '未知目标'), make('small', '', foe.identity || foe.faction || '未识别单位'));
       if (foe.summary || foe.description) copy.append(make('p', '', foe.summary || foe.description));

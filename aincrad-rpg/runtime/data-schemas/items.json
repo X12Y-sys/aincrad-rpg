@@ -17453,6 +17453,23 @@
       },
       "starter": true,
       "description": "贴身轻便的巡林皮衣，兼顾基础护身与灵活闪避。"
+    },
+    "blank-skillbook": {
+      "id": "blank-skillbook",
+      "name": "空白技能书",
+      "type": "skillbook",
+      "rarity": "普通",
+      "notForSale": true,
+      "description": "记录一次亲历、训练或传授中真正掌握的招式。选择学习方向并提交研习，正式学会新技能后才消耗 1 本。仅有灵感或重复技能不消耗。",
+      "tags": [
+        "skillbook",
+        "blank"
+      ],
+      "use": "study",
+      "consumable": {
+        "on": "confirmed-new-skill",
+        "quantity": 1
+      }
     }
   },
   "currency": "Col"

@@ -85,7 +85,7 @@ function inferBattleFloor(payload, dictionaries) {
     const key = floorKey(unit?.floorId ?? unit?.层级 ?? unit?.楼层 ?? unit?.floor);
     if (key && maps[key]) return key;
     const id = unit?.档案ID || unit?.id || unit?.enemyId || unit?.bossId;
-    const record = dictionaries?.bosses?.[id] || dictionaries?.enemies?.[id];
+    const record = dictionaries?.bosses?.bosses?.[id] || dictionaries?.enemies?.enemies?.[id] || dictionaries?.bosses?.[id] || dictionaries?.enemies?.[id];
     const recordKey = floorKey(record?.floorId ?? record?.floor);
     if (recordKey && maps[recordKey]) return recordKey;
   }
@@ -149,12 +149,12 @@ function buildSceneCandidates({ floorId = null, floorScene = {}, suppliedScene =
   const fKey = floorKey(floorId);
   const biomeId = suppliedScene?.biomeId || floorScene?.biomeId || biomeIdForFloor(fKey);
   const floorHighRes = packagedHighRes(floorScene?.highRes, '', fKey && `${fKey.toLowerCase()}.webp`, knownHighResScenes?.floors);
-  const biomeHighRes = packagedHighRes(floorScene?.biomeHighRes, 'biomes/', biomeId && `${biomeId}.webp`, knownHighResScenes?.biomes);
+  const biomeHighRes = packagedHighRes(biomeId===floorScene?.biomeId?floorScene?.biomeHighRes:null, 'biomes/', biomeId && `${biomeId}.webp`, knownHighResScenes?.biomes);
   const floorFallbackSvg = kind === 'duel'
     ? (floorScene?.fallbackSvg || floorScene?.duel || floorScene?.background || floorScene?.src)
     : (floorScene?.fallbackSvg || floorScene?.background || floorScene?.src);
   const preferred = fKey === 'F100' ? [floorHighRes, biomeHighRes] : [biomeHighRes, floorHighRes];
-  const raw = [explicit, ...preferred, floorFallbackSvg, new URL("../../assets/scenes/starlit.jpg",import.meta.url).href, DEFAULT_SCENE];
+  const raw = [...preferred, explicit, floorFallbackSvg, new URL("../../assets/scenes/starlit.jpg",import.meta.url).href, DEFAULT_SCENE];
   const seen = new Set(), out = [];
   for (const item of raw) {
     if (!item) continue;
@@ -219,6 +219,7 @@ export class BattleHost {
     this.dictionaries = dictionaries;
     this.itemDefinitions = dictionaries?.items?.items || dictionaries?.items || {};
     this._tacticalInventoryReady = false;
+    this._hiddenBattle = !!this.bridge.readonly?.();
     this._tacticalActionSeq = 0;
     this.floorId = inferBattleFloor(payload, dictionaries);
     const floorScene = dictionaries?.maps?.floors?.[this.floorId]?.scene || {};
@@ -331,6 +332,7 @@ export class BattleHost {
     this.ready = Promise.all([this.preloadPortraits(), restore, this.persistPreBattleInventory()]);
     this.ready.then(([, , inventoryReady]) => {
       this._tacticalInventoryReady = inventoryReady !== false;
+      if(this.destroyed)return;
       this.feastReady = true;
       this.render();
       this.scheduleFeastTurns();
@@ -627,6 +629,7 @@ export class BattleHost {
     this.bindKeyboard();
     this.bindMotionRate();
     this.bindEmbedSizing();
+    this.bindBoardSize();
     this.$('encounter').hidden = !this.showEncounter;
     this.$('fullscreen').hidden = !(document.fullscreenEnabled || window.parent !== window);
   }
@@ -778,6 +781,7 @@ export class BattleHost {
       this.setTilt(0);
       this.camera=cameras.end;this.applyCamera();
       this.skipEntrance=false;this._entranceRunning=false;
+      if(!this.workbench)this.reframe();
       this.showTurnBroadcast(this.state());
     };
     try {
@@ -910,7 +914,7 @@ export class BattleHost {
     const clearPinch = e => { if (e.touches.length < 2) pinch = null; };
     this.viewport.addEventListener('touchend', clearPinch);
     this.viewport.addEventListener('touchcancel', clearPinch);
-    window.addEventListener('resize', () => this.reframe(), { signal: this.listeners.signal });
+    // Container, fullscreen and viewport transitions share bindBoardSize().
   }
 
   bindMotionRate() {
@@ -922,6 +926,41 @@ export class BattleHost {
     };
     document.addEventListener('animationstart', this._motionRateListener, true);
     document.addEventListener('transitionrun', this._motionRateListener, true);
+  }
+
+  bindBoardSize() {
+    const signal=this.listeners.signal;
+    let dimensions='';
+    const fit=()=>{
+      this._sizeFrame=0;
+      if (this.destroyed || !this.viewport?.isConnected) return;
+      const w=this.viewport.clientWidth, h=this.viewport.clientHeight;
+      if (!w || !h) return;
+      const next=[w,h,devicePixelRatio,!!document.fullscreenElement,!!this.fakeFullscreen].join('/');
+      if (dimensions===next) return;
+      dimensions=next;
+      this.drag=null;
+      this._camSize=null;
+      if (this._cameraRaf) {cancelAnimationFrame(this._cameraRaf);this._cameraRaf=0;}
+      if (!this._entranceRunning) this._cameraToken=(this._cameraToken||0)+1;
+      this.stage?.resize();
+      this.applyCamera(w,h);
+      if (!this._entranceRunning && (this.feastReady || this.game.classList.contains('laid'))) this.reframe();
+      if (this.scenery?.naturalWidth) this.paintSceneryFar(this.scenery);
+    };
+    const queue=()=>{if(!this._sizeFrame)this._sizeFrame=requestAnimationFrame(fit);};
+    if (typeof ResizeObserver!=='undefined') {
+      this._boardSizeObserver=new ResizeObserver(queue);
+      this._boardSizeObserver.observe(this.viewport);
+      this._boardSizeObserver.observe(this.game);
+    }
+    window.addEventListener('resize',queue,{signal});
+    window.visualViewport?.addEventListener('resize',queue,{signal});
+    document.addEventListener('fullscreenchange',queue,{signal});
+    window.addEventListener('keydown',event=>{
+      if (this.fakeFullscreen && event.key==='Escape') void this.toggleFullscreen();
+    },{signal});
+    queue();
   }
 
   bindEmbedSizing() {
@@ -1635,6 +1674,7 @@ export class BattleHost {
   }
 
   async persistPreBattleInventory() {
+    if(this.continuation || this.bridge.readonly?.())return true;
     const receipt = this.state()?.preBattleMitigationReceipt;
     if (!receipt?.consumedItems?.length) return true;
     try {
@@ -1654,9 +1694,12 @@ export class BattleHost {
     return true;
   }
   saveCheckpoint() {
-    if (!this._tacticalInventoryReady) return;
+    if (!this._tacticalInventoryReady || this.bridge.readonly?.() || this.destroyed) return;
     const snapshot = this.engine.导出接续();
     if (this.battleId) snapshot.战斗ID = this.battleId;
+    if(this.autoManualNames)for(const u of snapshot.单位)if(this.autoManualNames.has(u.出场称呼))u.操控='是';
+    snapshot.floorId=this.floorId;
+    snapshot.场景配置={biomeId:this.scene?.biomeId};
     const saved = this.bridge.storage.set('battle.snapshot', snapshot);
     if (saved === false) this.$('guide').textContent = '本地存档空间不足，请从战斗设置复制接续快照。';
   }
@@ -1806,7 +1849,7 @@ export class BattleHost {
   }
   applyCamera(vw = null, vh = null, fitAction = false) {
     const w = vw || this.viewport.clientWidth, h = vh || this.viewport.clientHeight;
-    const c = this.camera = fitAction ? this.camera : this.perspective.clampCamera(this.camera, w, h);
+    const c = this.camera = fitAction && this.workbench ? this.camera : this.perspective.clampCamera(this.camera, w, h);
     this.world.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0) scale(${c.scale})`;
     if (Math.abs(c.scale - this.nameplateScale) >= .03) {
       this.nameplateScale = c.scale;
@@ -1819,12 +1862,26 @@ export class BattleHost {
     const dock = this.$('commands').getBoundingClientRect();
     return { 上: top ? Math.max(0, top.bottom - g.top) : 0, 下: Math.max(bottom ? g.bottom - bottom.top : 0, g.bottom - dock.top, 0) };
   }
+  overviewCamera(position, camera) {
+    if (this.workbench||this.testMode||!position) return camera;
+    const w=this.viewport.clientWidth,h=this.viewport.clientHeight;
+    if(!w||!h)return camera;
+    const margin=this.hudInsets(),height=Math.max(160,h-Math.min(margin.上,120)-Math.min(margin.下,175));
+    const scale=Math.max(this.perspective.minCoverScale(w,h),Math.min(2.6,Math.min(w/1350,height/775)*this.zoom));
+    const pt=this.perspective.groundPoint(position.列,position.行);
+    // Keep the whole formation in view at normal zoom. On a narrow screen
+    // follow the actor as soon as they approach the edge of the viewport.
+    const x=clamp(1000,pt.x-w*.34/scale,pt.x+w*.34/scale);
+    const y=clamp(728,pt.y-height*.39/scale,pt.y+Math.max(0,height*.39/scale-this.perspective.figureHeight(position.行)));
+    return this.perspective.clampCamera({scale,x:w/2-x*scale,y:Math.min(margin.上,120)+height*.5-y*scale},w,h);
+  }
   async focusAt(position, animate = true) {
     const state = this.state(), actor = state.单位.find(u => u.出场称呼 === state.当前行动者);
     const big = state.单位.find(u => u.体型 === 2 && living(u) &&
       Math.abs(u.位置.列 + .5 - position.列) < 1 && Math.abs(u.位置.行 + .5 - position.行) < 1);
     const zoomCamera = this.perspective.focusCamera(position, this.viewport.clientWidth, this.viewport.clientHeight,
       this.zoom, this.hudInsets(), big ? 2 : 1);
+    Object.assign(zoomCamera,this.overviewCamera(position,zoomCamera));
     // Keep the training formation clear of the command dock at default zoom.
     // Manual zoom and ordinary encounters retain the standard camera.
     if(this.testMode&&this.zoom===.59&&this.perspective.groundPoint){
@@ -1856,9 +1913,10 @@ export class BattleHost {
     });
   }
   async focusUnit(name, animate = true) {
-    const unit = this.state().单位.find(u => u.出场称呼 === name);
+    const rows=this.state().单位;
+    const unit=rows.find(u=>u.出场称呼===name)||(!name&&rows[0]);
     if (!unit) return;
-    this.focusName = name;
+    this.focusName=unit.出场称呼;
     return this.focusAt(unitCenter(this.perspective, unit), animate);
   }
   frameAim(cells = []) {
@@ -1894,10 +1952,18 @@ export class BattleHost {
   }
   reframe() {
     if (this.selectedCell && this.mode !== 'inspect') this.frameAim([...this.aimCells, ...this.impactCells]);
-    else if (this.focusName) void this.focusUnit(this.focusName, false);
+    else {
+      const state=this.state();
+      const actor=state.单位.find(u=>u.出场称呼===state.当前行动者);
+      if(actor)void this.focusUnit(actor.出场称呼,false);
+      else {
+        this.camera=this.perspective.unitsCamera(state.单位,this.viewport.clientWidth,this.viewport.clientHeight,this.hudInsets());
+        this.applyCamera();
+      }
+    }
   }
   setZoom(value) {
-    this.zoom = clamp(Number(value) || 1, .5, 1.5);
+    this.zoom = clamp(Number(value) || 1, .5, this.workbench||this.testMode?1.5:2.4);
     void this.focusUnit(this.state().当前行动者, true);
   }
 
@@ -2416,7 +2482,7 @@ export class BattleHost {
   }
   async endTurn() {
     const state = this.state();
-    if (!state.当前行动者 || state.怪物盛宴配置 && state.单位.find(u => u.出场称呼 === state.当前行动者)?.操控 !== '是') return;
+    if (this.bridge.readonly?.() || !state.当前行动者 || state.单位.find(u => u.出场称呼 === state.当前行动者)?.操控 !== '是') return;
     const result = this.engine.结束行动(state.当前行动者);
     if (!result?.成功) { this.logs.push(result?.错误 || '结束行动失败'); this.render(); return; }
     await this.consumeResult(result, { actingName: state.当前行动者 });
@@ -2434,7 +2500,7 @@ export class BattleHost {
     }
     const state = result.状态?this.visualState(result.状态):this.state();
     // Persist a committed round before the first animation can yield to a page refresh.
-    if (state.怪物盛宴配置) this.saveCheckpoint();
+    if (!this.workbench || state.怪物盛宴配置) this.saveCheckpoint();
     const before=this.presentedField||{};
     const skillEvent=events.find(e=>e.类型==='技能');
     const moveEvent=events.find(e=>e.类型==='移动');
@@ -2529,20 +2595,21 @@ export class BattleHost {
   }
   updateReportState() {
     const state = this.state();
-    this.report = this.engine.导出回报(state.结束 ? '整场结算' : '本轮结算');
+    this.report=this.formatHandoffReport();
     if (this.workbench && !state.结束) return;
     this.$('handoff').hidden = false;
     this.$('handoffText').textContent = state.结束 ? `战斗结束 · ${state.结果 || ''}` : '行动已交给正文';
   }
-  // Keep AI turns on this board, yielding at every manual ally. One driver also owns full auto.
+  // Normal encounters share the bounded AP planner with scripted waves.
+  // Spectators may inspect a checkpoint but must never advance it.
   scheduleFeastTurns(state = null) {
-    if(this.destroyed||this._hiddenBattle||this._driver||this.ai.running||this._resumePending)return
-    const f=state||this.engine._场
-    if(f.结束||f.等待正文)return
-    if(this._pausedTurn===f.回合序号)return
-    if(this.autoBattle)return this.runAutoLoop(this.autoLoopToken)
-    if(this.feastReady&&(f.怪物盛宴配置||this.testMode)&&this.ai.activeUnit()?.操控==='否')
-      return this._drive('feast')
+    if (this.destroyed || this._hiddenBattle || this._driver || this.ai.running || this._resumePending ||
+        this.bridge?.readonly?.() || !this.feastReady || this._entranceRunning || !this.$('encounter')?.hidden) return;
+    const f=state||this.engine._场;
+    if (f.结束 || f.等待正文 || this.engine._叙事?.() || (this._pausedTurn!=null&&this._pausedTurn===this.engine._场.回合序号)) return;
+    if (this.autoBattle) return this.runAutoLoop(this.autoLoopToken);
+    if ((!this.workbench || f.怪物盛宴配置 || this.testMode) && this.ai.activeUnit()?.操控==='否')
+      return this._drive('feast');
   }
   async runStep(){await this.ready;return this._drive('step')}
   async runRound(){await this.ready;return this._drive('round')}
@@ -2589,7 +2656,8 @@ export class BattleHost {
     this._driver=mode
     this.ai.running=true
     const token=this.autoLoopToken,start=this.engine._场.轮次
-    const live=()=>!this.destroyed&&!this._hiddenBattle&&token===this.autoLoopToken
+    let steps=0, attempted=null, failedName=null, exhausted=false;
+    const live=()=>!this.destroyed&&!this._hiddenBattle&&!this.bridge?.readonly?.()&&token===this.autoLoopToken
     const wait=ms=>new Promise(resolve=>{
       const done=()=>{clearTimeout(timer);this._wakeDrive=null;resolve()}
       const timer=setTimeout(done,Math.max(16,ms))
@@ -2600,7 +2668,11 @@ export class BattleHost {
       while(live()){
         const f=this.engine._场,actor=this.ai.activeUnit()
         if(f.结束||f.等待正文||actor?.操控==='是'||(mode==='round'&&f.轮次!==start))break
-        if(f.轮次-start>=30)throw Error('连续自动作战已达 30 轮')
+        if(f.轮次-start>=30 || ++steps>Math.max(256,f.单位.length*13*30)) {
+          exhausted=true;
+          throw Error('已达连续自动行动上限，请核对战况。');
+        }
+        attempted=f.回合序号; failedName=actor?.出场称呼;
         const name=actor?.出场称呼,ticket=this.ai.prepareStep(),plan=ticket.plan
         const turn=f.回合序号
         await wait(16)
@@ -2620,17 +2692,38 @@ export class BattleHost {
       if(live()&&this.autoBattle&&this.engine._场.结束)this.setAutoBattle(false)
     }catch(error){
       if(live()){
-        this.feastReady=false
-        if(this.autoBattle)this.setAutoBattle(false)
-        this.logs.push(String(error))
-        this.$('guide').textContent='自动作战已暂停，'+error.message
-        this.stage?.hideDuel?.()
+        const message=String(error?.message||error);
+        this.logs.push('自动行动异常：'+message);
+        this.stage?.finishAction?.();
+        this.stage?.hideDuel?.();
+        this._protectionApproval=null;
+        const f=this.engine._场, actor=this.ai.activeUnit();
+        if (this.autoBattle)this.setAutoBattle(false);
+        // Skip only the failed ticket. A stale animation must never end the next actor's turn.
+        if (mode==='feast' && actor?.操控==='否' && !f.结束 && !f.等待正文 && !exhausted &&
+            attempted===f.回合序号 && actor.出场称呼===failedName) {
+          try {
+            const end=this.engine.结束行动(failedName);
+            if (end.成功) {
+              this.logs.push('已安全结束 '+failedName+' 的行动。');
+              this.render();
+              if (this.ai.activeUnit()?.操控==='否' && !this.state().结束) this._resumePending=true;
+              return;
+            }
+          } catch (e) { this.logs.push(e.message); }
+        }
+        const next=this.engine._场;
+        if (!next.结束 && !next.等待正文 && this.ai.activeUnit()?.操控==='否') {
+          this._pausedTurn=next.回合序号;
+          this.game.classList.add('paused-turn');
+          this.$('guide').textContent='自动行动暂停，可继续至手动回合。'+message;
+        } else this.render();
       }
     }finally{
       this._driver=null
       this.ai.running=false
       this.game.classList.toggle('auto-interrupted',false)
-      if(this._resumePending){this._resumePending=false;this._drive(this.autoBattle?'auto':'feast')}
+      if(this._resumePending){this._resumePending=false;this.scheduleFeastTurns()}
       else if(!live()||mode==='step'||mode==='round')this.scheduleFeastTurns()
     }
   }
@@ -2794,21 +2887,62 @@ export class BattleHost {
     this.render();
   }
   formatHandoffReport() {
-    const report = this.report || this.engine.导出回报(this.state().结束 ? '整场结算' : '本轮结算');
-    return this.battleId ? { ...report, 战斗ID: this.battleId } : report;
+    const state=this.state();
+    const report=this.engine.导出回报(state.结束?'整场结算':'本轮结算');
+    if (!this.battleId) return report;
+    const resources=state.单位.filter(u=>u.阵营==='己方').map(u=>({
+      档案ID:u.档案ID,出场称呼:u.出场称呼,当前资源:u.当前资源,永久死亡:!!u.永久死亡
+    }));
+    const rewards=['experience','proficiency'].flatMap(type=>this.ledger.entries(type).map(row=>({
+      id:row.id,type,delta:row.delta,claimed:row.claimed
+    })));
+    return {...report,战斗ID:this.battleId,combatId:this.battleId,encounterId:this.battleId,
+      event_id:this.battleId+(state.结束?'-result':'-turn-'+state.轮次),战斗名称:state.战斗名称,楼层:this.floorId,
+      轮次:state.轮次,己方资源:resources,敌方档案:state.单位.filter(u=>u.阵营==='敌方').map(u=>({档案ID:u.档案ID,出场称呼:u.出场称呼})),rewards};
+  }
+  async persistResult() {
+    if (!this.state().结束 || this.workbench || this.testMode || this.bridge.readonly?.() || !this.battleId) return;
+    if (this._resultPending) return this._resultPending;
+    const report=this.formatHandoffReport(), id=report.event_id;
+    this.onReport?.(report);
+    const flag='battle-result-'+this.battleId;
+    this._resultPending=this.bridge.transactVariables(async()=>{
+      const vars=await this.bridge.readVariables();
+      if (vars.world_flags?.[flag]?.event_id===id) return;
+      const unit=report.己方资源.find(u=>u.档案ID==='player'||u.出场称呼==='玩家');
+      if (!unit || !vars.player_created) return;
+      const {生命:hp,魔力:mp,专注值:will}=unit.当前资源;
+      const patch={player_resources:{hp,mp,will},world_flags:{...vars.world_flags,
+        [flag]:{value:report.战斗结果,event_id:id,scope:'battle',source:'battle',updated_at:new Date().toISOString()}}};
+      if (unit.永久死亡) patch.player_permanent_death=true;
+      if (this.destroyed||this.bridge.readonly?.()) throw Error('原战斗不在当前对话。');
+      await this.bridge.patchVariables(patch);
+      const check=await this.bridge.readVariables();
+      if (check.world_flags?.[flag]?.event_id!==id ||
+          Object.entries(patch.player_resources).some(([k,v])=>v!==check.player_resources?.[k]) ||
+          (unit.永久死亡&&!check.player_permanent_death)) throw Error('战果写入待核对');
+      await this.persistMentalTrauma(report);
+    }).catch(e=>{this._resultPending=null;throw e});
+    return this._resultPending;
   }
   async sendReport() {
-    if (this.workbench) return;
-    const report = this.formatHandoffReport();
-    const message = `[战斗回报]\n${JSON.stringify(report, null, 2)}\n[/战斗回报]`;
-    void this.persistMentalTrauma(report);
+    if (this.workbench || this.bridge.readonly?.() || this._sendingReport) return;
+    const state=this.state();
+    if (!state.结束&&!state.等待正文)return;
+    this._sendingReport=true;
+    this.$('sendReport').disabled=true;
     try {
-      await this.bridge.insertIntoComposer(message);
-      this.$('handoffText').textContent = '战斗回报已写入输入框';
+      if (state.结束) await this.persistResult();
+      const report=this.formatHandoffReport();
+      const message='[战斗回报]\n'+JSON.stringify(report)+'\n[/战斗回报]';
+      await this.bridge.queueInteraction(message,{card:true});
+      this.$('handoffText').textContent='回报已加入互动卡，可补充行动后发送';
       this.onReport?.(report);
     } catch (error) {
-      this.$('handoffText').textContent = `回报已保留：${error.message}`;
-      this.onReport?.(report);
+      this.$('handoffText').textContent='回报已保留：'+error.message;
+    } finally {
+      this._sendingReport=false;
+      this.$('sendReport').disabled=false;
     }
   }
   async copyReport() {
@@ -2883,6 +3017,7 @@ export class BattleHost {
     this.$('encounter').hidden = true;
     void Promise.resolve(this.ready).then(async () => {
       await this.playEntranceCinematic({ gate: true });
+      this.scheduleFeastTurns();
       const state = this.state();
       if (!this.animationDisabled && !this.stage.reducedMotion)
         this.stage.showTemporaryAP(this.engine._场.事件.filter(e => e.turn === this.engine._场.回合序号), state);
@@ -2895,6 +3030,7 @@ export class BattleHost {
     catch { this.$('dataInput').value = text; this.$('dataError').textContent = '剪贴板不可用，已填入数据框。'; }
   }
   async applyEditorData() {
+    if(this.bridge.readonly?.()||this.battleId&&!this.workbench&&!this.testMode){this.$('dataError').textContent='正式战斗仅支持原快照恢复。';return;}
     try {
       const raw = JSON.parse(this.$('dataInput').value || '{}');
       if (typeof this.bridge?.readVariables === 'function') {
@@ -2933,7 +3069,7 @@ export class BattleHost {
     }
   }
   settleLedgers() {
-    if (this.testMode || this.state().testOnly) return;
+    if (this.testMode || this.state().testOnly || this.bridge.readonly?.()) return;
     if(!this._artifactSettled&&!this._artifactSettling){
       this._artifactSettling=true;
       const engine=this.engine, startedAt=this.artifactBattleStartedAt;
@@ -2942,7 +3078,9 @@ export class BattleHost {
     if (this._ledgerSettled) return;
     this._ledgerSettled = true;
     const report = this.engine.导出回报('整场结算');
-    void this.persistMentalTrauma(report);
+    if (!this.workbench && this.battleId && this.bridge.transactVariables) {
+      void this.persistResult().catch(error=>{this.logs.push(error.message);this.$('handoffText').textContent='战报已保留，'+error.message;});
+    } else void this.persistMentalTrauma(report);
     if (!this.rewardResolver) return;
     try {
       const entries = this.rewardResolver(report, this.engine) || [];
@@ -3035,6 +3173,7 @@ export class BattleHost {
     // The static star field is provided by the scenery layer.
   }
   setArchiveVisibility(visible){
+    if(this._hiddenBattle===!visible)return;
     this._hiddenBattle=!visible
     if(visible)this.scheduleFeastTurns()
     else if(this.autoBattle)this.setAutoBattle(false)
@@ -3051,6 +3190,9 @@ export class BattleHost {
     clearTimeout(this.cameraReturn);
     this.stage?.destroy();
     this._embedResizeObserver?.disconnect();
+    this._boardSizeObserver?.disconnect();
+    cancelAnimationFrame(this._sizeFrame);
+    cancelAnimationFrame(this._cameraRaf);
     this._embedMutationObserver?.disconnect();
     if (this._motionRateListener) {
       document.removeEventListener('animationstart', this._motionRateListener, true);

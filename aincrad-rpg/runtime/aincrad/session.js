@@ -44,6 +44,9 @@ export function makeBridge({ readonly, battleId }) {
   let storage;
   try { storage = host?.localStorage || window.localStorage; } catch {}
   const variables = new NamespaceStorage(namespace, storage);
+  const checkScope = () => {
+    if (readonly() || (rpHost && rpHost.getScope().scopeId !== scope.scopeId)) throw Error('对话分支已切换，当前记录只供查阅。');
+  };
   const adapter = {
     ...(rpHost?{host:()=>rpHost.adapter.host(),hasReceipt:e=>rpHost.adapter.hasReceipt(e)}:{}),
     getScope: () => scope,
@@ -55,6 +58,7 @@ export function makeBridge({ readonly, battleId }) {
       return normalizeAincradWire(context()?.chatMetadata?.variables?.aincrad_state || variables.get('player.variables', {}));
     },
     async patchVariables(patch) {
+      checkScope();
       if (readonly() || this.isGenerating()) throw new Error('当前楼层无法写入存档。');
       if (rpHost) return rpHost.patchVariables(patch);
       const next = { ...await this.readVariables(), ...structuredClone(patch) };
@@ -70,7 +74,27 @@ export function makeBridge({ readonly, battleId }) {
       if (readonly() || this.isGenerating()) throw new Error('请在最新楼层且生成结束后提交。');
       return fillComposer(host, text);
     },
-    async queueInteraction(text) { return this.insertIntoComposer(text); },
+    async queueInteraction(text,options) {
+      checkScope();
+      if (!options?.card || !rpHost) return this.insertIntoComposer(text);
+      if(this.isGenerating())throw Error('请等当前正文生成完毕。');
+      const {p,w}=rpHost.adapter.host();
+      const pending=String(p.pendingCardInteraction?.value??p.pendingCardInteraction??'');
+      if(pending===text)return true;
+      if(pending)throw Error('已有一张待发送的互动卡，请先发送或取消它。');
+      if(typeof w.triggerSlash!=='function')return this.insertIntoComposer(text);
+      await w.triggerSlash(text);
+      if((p.pendingCardInteraction?.value??p.pendingCardInteraction)!==text)throw Error('互动卡尚未加入，请稍后重试。');
+      return true;
+    },
+    async cancelQueuedInteraction(text){
+      checkScope();
+      const p=rpHost?.adapter.host()?.p;
+      if(!p||(p.pendingCardInteraction?.value??p.pendingCardInteraction)!==text)return false;
+      if(p.clearPendingCardInteraction)p.clearPendingCardInteraction();
+      else await rpHost.cancelQueuedInteraction(text);
+      return true;
+    },
     subscribe(callback) { return rpHost?.subscribe(callback) || (() => {}); },
     exportBranchArchive(data) { return rpHost?.adapter.exportBranchArchive(data); },
     importBranchArchive(data, store) { return rpHost?.adapter.importBranchArchive(data, store); }
@@ -91,10 +115,11 @@ export function makeBridge({ readonly, battleId }) {
     try { Object.defineProperty(target, 'AINCRAD_HOST_BRIDGE', { configurable: true, writable: true, value: exposedBridge }); }
     catch { try { target.AINCRAD_HOST_BRIDGE = exposedBridge; } catch {} }
   }
+  bridge.readonly = () => readonly() || !!(rpHost && rpHost.getScope().scopeId !== scope.scopeId);
   const history = bridge.storage;
   const write = history.set.bind(history);
   history.set = (key, value) => {
-    if (readonly()) return true;
+    if (readonly() || (rpHost && rpHost.getScope().scopeId !== scope.scopeId)) return true;
     const saved = write(key, value);
     if (battleId && key === 'battle.snapshot') variables.set(key, value);
     return saved;
@@ -109,7 +134,7 @@ export function makeBridge({ readonly, battleId }) {
 export async function loadDictionaries(names) {
   const entries = await Promise.all(names.map(async name => {
     const response = await fetch(new URL('../data-schemas/' + name + '.json', import.meta.url), {
-      signal: AbortSignal.timeout(9000)
+      signal: AbortSignal.timeout(16000)
     });
     if (!response.ok) throw new Error('静态数据字典无法读取：' + name);
     return [name, await response.json()];

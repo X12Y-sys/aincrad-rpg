@@ -5577,6 +5577,7 @@ export const CombatEngine = 模块10.战斗引擎;
     模块3.混入(CombatEngine,saekanoRules(模块3))
     模块3.混入(CombatEngine,oregairuRules(模块3))
     模块3.混入(CombatEngine,expansion31Rules(模块3))
+export const normalizeCombatSkill = raw => 模块3.规范技能(raw);
 export const SUPPORTED_EFFECT_TYPES = 模块10.支持效果类型;
 export const baselineAiAction = 模块10.基准旧AI动作;
 export const Grid = Object.freeze({

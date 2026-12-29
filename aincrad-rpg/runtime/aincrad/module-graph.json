@@ -24,7 +24,8 @@
     "./saekano.js": "runtime/engine/saekano.js",
     "./oregairu.js": "runtime/engine/oregairu.js",
     "./expansion31.js": "runtime/engine/expansion31.js",
-    "./repair.js": "runtime/engine/repair.js"
+    "./repair.js": "runtime/engine/repair.js",
+    "./seven.js": "runtime/engine/seven.js"
   },
   "runtime/engine/ai.js": {},
   "runtime/engine/character-artifacts.js": {
@@ -81,7 +82,8 @@
     "../engine/repair.js": "runtime/engine/repair.js",
     "./session.js": "runtime/aincrad/session.js",
     "../engine/unit-builder.js": "runtime/engine/unit-builder.js",
-    "./player-sync.js": "runtime/aincrad/player-sync.js"
+    "./player-sync.js": "runtime/aincrad/player-sync.js",
+    "./encounter.js": "runtime/aincrad/encounter.js"
   },
   "runtime/ui/panel-host.js": {
     "../portrait/portrait-manager.js": "runtime/portrait/portrait-manager.js",
@@ -91,7 +93,9 @@
   "runtime/aincrad/static-panel.js": {
     "../ui/panel-host.js": "runtime/ui/panel-host.js",
     "../engine/repair.js": "runtime/engine/repair.js",
-    "./session.js": "runtime/aincrad/session.js"
+    "./session.js": "runtime/aincrad/session.js",
+    "./encounter.js": "runtime/aincrad/encounter.js",
+    "./static-battle.js": "runtime/aincrad/static-battle.js"
   },
   "runtime/ui/character-sheet.js": {
     "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
@@ -133,5 +137,9 @@
   "runtime/aincrad/skill-forms.js": {},
   "runtime/aincrad/player-sync.js": {
     "../engine/unit-builder.js": "runtime/engine/unit-builder.js"
-  }
+  },
+  "runtime/aincrad/encounter.js": {
+    "../engine/battlefield-size.js": "runtime/engine/battlefield-size.js"
+  },
+  "runtime/engine/seven.js": {}
 }

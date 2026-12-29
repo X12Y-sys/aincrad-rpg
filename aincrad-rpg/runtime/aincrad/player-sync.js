@@ -8,21 +8,39 @@ const basic = sk => !!sk && (sk.type === 'basic' || sk.名称 === '普通武器�
 export function isPlayerSpec(spec, variables) {
   const raw = typeof spec === 'string' ? {出场称呼:spec} : obj(spec);
   const id = raw.档案ID || raw.id || raw.characterId;
-  if (id) return ['player','char-player','char-self'].includes(String(id));
+  if (id) return ['player','char-player','char-self','玩家',variables?.player_name].includes(String(id)) || /^player[-_:]\d+$/i.test(String(id));
   return ['玩家','player','char-player','char-self',variables?.player_name].filter(Boolean).includes(raw.出场称呼 || raw.name || raw.名称 || raw.显示名称);
+}
+// Join instance records by their stable ID only. A read never grants equipment,
+// creates stock, or converts a different item with a similar display name.
+export function carriedItems(variables,dictionaries={}) {
+  const source=variables?.player_inventory||{}, dict=dictionaries.items?.items||dictionaries.items||{};
+  return Object.entries(source).flatMap(([key,raw])=>{
+    const id=idOf(raw)||(Array.isArray(source)?'':key);
+    const quantity=Number(typeof raw==='number'?raw:raw?.quantity??raw?.count??raw?.数量);
+    if (!id||!Number.isInteger(quantity)||quantity<=0) return [];
+    return [{...obj(dict[id]),...obj(raw),id,quantity}];
+  });
+}
+export function equippedItems(variables,dictionaries={}) {
+  const items=dictionaries.items?.items||dictionaries.items||{};
+  const held=new Map(carriedItems(variables,dictionaries).map(x=>[x.id,x]));
+  const equipment={};
+  for (const [slot,raw] of Object.entries(obj(variables?.player_equipment))) {
+    if (!raw||raw==='未装备'||raw==='none'||raw==='unarmed')continue;
+    const id=idOf(raw);
+    if(!id)continue;
+    const row={...obj(items[id]),...obj(held.get(id)),...obj(raw),id};
+    const bonuses=obj(raw?.bonuses||raw?.属性加成||raw?.bonus||row.bonuses||row.属性加成||row.bonus);
+    if(Object.keys(bonuses).length)row.bonuses=bonuses;
+    if (row.name||row.名称||row.bonuses||row.属性加成)equipment[slot]=clone(row);
+  }
+  return equipment;
 }
 export function playerCombatFacts(variables, dictionaries) {
   if (!variables?.player_created) throw Error('请先完成玩家建档，再建立正式战斗。');
-  const items = dictionaries.items?.items || dictionaries.items || {};
   const skills = dictionaries.skills?.skills || dictionaries.skills || {};
-  const equipment = {};
-  for (const [slot, raw] of Object.entries(obj(variables.player_equipment))) {
-    if (!raw) continue;
-    const id = idOf(raw);
-    const row = {...obj(items[id]), ...obj(raw)};
-    if (id) row.id = id;
-    if (row.id && (row.name || row.名称 || row.bonuses || row.属性加成)) equipment[slot] = clone(row);
-  }
+  const equipment = equippedItems(variables,dictionaries);
   const rows = Array.isArray(variables.player_skills) ? variables.player_skills : Object.entries(obj(variables.player_skills)).map(([id,r])=>typeof r==='object'?{id,...r}:id);
   const learned = [], selected = [], custom = [], visible = [];
   for (const raw of rows) {
@@ -43,7 +61,8 @@ export function playerCombatFacts(variables, dictionaries) {
     equippedSkillIds:selected,learnedSkillIds:learned,技能:custom,立绘ID:'player',操控:'是',
     精神创伤:clone(variables.player_mental_trauma||[]),永久死亡:variables.player_permanent_death===true};
   const builder = new UnitBuilder(dictionaries);
-  const stats = builder.deriveStats(facts);
+  const trace = {};
+  const stats = builder.deriveStats(facts,trace);
   const r = obj(variables.player_resources);
   facts.当前资源 = {生命:Math.max(0, Math.min(stats.最大生命,number(r.hp,stats.最大生命))),
     魔力:Math.max(0, Math.min(stats.最大魔力,number(r.mp,stats.最大魔力))),
@@ -51,7 +70,7 @@ export function playerCombatFacts(variables, dictionaries) {
   const unit = builder.build(facts,'己方');
   const weaponBasic = unit.技能.find(basic);
   if (weaponBasic) visible.unshift({...clone(weaponBasic),equipped:true,weaponBasic:true});
-  return {facts,stats,unit,skills:visible,equipment};
+  return {facts,stats,trace,unit,skills:visible,equipment};
 }
 export function hydratePlayerSpec(spec,variables,dictionaries) {
   if (!isPlayerSpec(spec,variables)) return spec;
