@@ -10,12 +10,9 @@
       "floorName": "起始之原·黎明草海",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f01-dawnfield.svg",
-        "duel": "../assets/scenes/f01-dawnfield.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f01.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f01-dawnfield.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "原作",
@@ -212,12 +209,9 @@
       "floorName": "乌尔巴斯·风蚀断岭",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f02.svg",
-        "duel": "../assets/scenes/f02.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f02.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f02.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "原作",
@@ -420,12 +414,9 @@
       "floorName": "祖姆菲特·千枝迷森",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f03.svg",
-        "duel": "../assets/scenes/f03.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f03.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f03.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "原作",
@@ -626,12 +617,9 @@
       "floorName": "罗比亚·潮镜水都",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f04.svg",
-        "duel": "../assets/scenes/f04.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f04.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f04.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "原作",
@@ -834,12 +822,9 @@
       "floorName": "空墓回廊·无声石庭",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f05.svg",
-        "duel": "../assets/scenes/f05.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f05.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f05.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "原作",
@@ -1042,12 +1027,9 @@
       "floorName": "翠瘴密林·错序方庭",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f06.svg",
-        "duel": "../assets/scenes/f06.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f06.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f06.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "原作+融合补足",
@@ -1255,12 +1237,9 @@
       "floorName": "风铃丘林·悬根之谷",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f07.svg",
-        "duel": "../assets/scenes/f07.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f07.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f07.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "融合补足",
@@ -1460,12 +1439,9 @@
       "floorName": "苍苔梯谷·千瀑林阶",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f08.svg",
-        "duel": "../assets/scenes/f08.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f08.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f08.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "融合补足",
@@ -1669,12 +1645,9 @@
       "floorName": "镜冠古林·倒悬枝城",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f09.svg",
-        "duel": "../assets/scenes/f09.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f09.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f09.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "融合补足",
@@ -1874,12 +1847,9 @@
       "floorName": "万枝门庭·林海前哨",
       "biomeId": "t0-meadow",
       "scene": {
-        "background": "../assets/scenes/f10.svg",
-        "duel": "../assets/scenes/f10.svg",
         "biomeId": "t0-meadow",
         "highRes": "../assets/scenes/f10.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp",
-        "fallbackSvg": "../assets/scenes/f10.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t0-meadow.webp"
       },
       "ecologyBand": "拓荒圈",
       "origin": "融合补足",
@@ -2079,12 +2049,9 @@
       "floorName": "苍穹木境·林海外缘",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f11.svg",
-        "duel": "../assets/scenes/f11.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f11.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f11.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -2292,12 +2259,9 @@
       "floorName": "千根幽谷·悬脉深林",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f12.svg",
-        "duel": "../assets/scenes/f12.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f12.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f12.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -2501,12 +2465,9 @@
       "floorName": "绞翠天廊·万藤织域",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f13.svg",
-        "duel": "../assets/scenes/f13.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f13.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f13.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -2710,12 +2671,9 @@
       "floorName": "幽辉菌冠·夜光林穹",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f14.svg",
-        "duel": "../assets/scenes/f14.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f14.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f14.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -2919,12 +2877,9 @@
       "floorName": "苍绿圣环·林海内庭",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f15.svg",
-        "duel": "../assets/scenes/f15.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f15.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f15.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -3128,12 +3083,9 @@
       "floorName": "翠环深庭·林海内环",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f16.svg",
-        "duel": "../assets/scenes/f16.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f16.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f16.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -3341,12 +3293,9 @@
       "floorName": "千垂碧幕·垂落藤海",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f17.svg",
-        "duel": "../assets/scenes/f17.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f17.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f17.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -3550,12 +3499,9 @@
       "floorName": "漂根碧泽·浮根群岛",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f18.svg",
-        "duel": "../assets/scenes/f18.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f18.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f18.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -3759,12 +3705,9 @@
       "floorName": "琥心巨木·古木髓宫",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f19.svg",
-        "duel": "../assets/scenes/f19.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f19.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f19.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -3968,12 +3911,9 @@
       "floorName": "青澜根门·林海分水岭",
       "biomeId": "t1-forest",
       "scene": {
-        "background": "../assets/scenes/f20.svg",
-        "duel": "../assets/scenes/f20.svg",
         "biomeId": "t1-forest",
         "highRes": "../assets/scenes/f20.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp",
-        "fallbackSvg": "../assets/scenes/f20.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t1-forest.webp"
       },
       "ecologyBand": "林海圈",
       "origin": "融合补足",
@@ -4177,12 +4117,9 @@
       "floorName": "澄镜湖岸·白沙浅湾",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f21.svg",
-        "duel": "../assets/scenes/f21.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f21.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f21.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -4390,12 +4327,9 @@
       "floorName": "青穗水林·芦苇湿原",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f22.svg",
-        "duel": "../assets/scenes/f22.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f22.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f22.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "原作+融合补足",
@@ -4603,12 +4537,9 @@
       "floorName": "百汊流洲·交错河网",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f23.svg",
-        "duel": "../assets/scenes/f23.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f23.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f23.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -4816,12 +4747,9 @@
       "floorName": "潜脉幽宫·地底泉河",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f24.svg",
-        "duel": "../assets/scenes/f24.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f24.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f24.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -5029,12 +4957,9 @@
       "floorName": "苍渊静湖·沉光水庭",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f25.svg",
-        "duel": "../assets/scenes/f25.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f25.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f25.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -5242,12 +5167,9 @@
       "floorName": "沉枝幽泽·没顶水林",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f26.svg",
-        "duel": "../assets/scenes/f26.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f26.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f26.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -5455,12 +5377,9 @@
       "floorName": "灰纱迷沼·无声雾原",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f27.svg",
-        "duel": "../assets/scenes/f27.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f27.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f27.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -5668,12 +5587,9 @@
       "floorName": "潮息岩窟·双向海门",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f28.svg",
-        "duel": "../assets/scenes/f28.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f28.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f28.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -5881,12 +5797,9 @@
       "floorName": "白盐镜湾·晶潮浅海",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f29.svg",
-        "duel": "../assets/scenes/f29.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f29.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f29.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -6094,12 +6007,9 @@
       "floorName": "枯潮分水岭·岩漠前门",
       "biomeId": "t2-marsh",
       "scene": {
-        "background": "../assets/scenes/f30.svg",
-        "duel": "../assets/scenes/f30.svg",
         "biomeId": "t2-marsh",
         "highRes": "../assets/scenes/f30.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp",
-        "fallbackSvg": "../assets/scenes/f30.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t2-marsh.webp"
       },
       "ecologyBand": "湖泽圈",
       "origin": "融合补足",
@@ -6309,12 +6219,9 @@
       "floorName": "断风峡道·鸣砂石门",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f31.svg",
-        "duel": "../assets/scenes/f31.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f31.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f31.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -6522,12 +6429,9 @@
       "floorName": "霜盐高原·碎镜台地",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f32.svg",
-        "duel": "../assets/scenes/f32.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f32.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f32.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -6735,12 +6639,9 @@
       "floorName": "流金砂海·古驿长路",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f33.svg",
-        "duel": "../assets/scenes/f33.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f33.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f33.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -6948,12 +6849,9 @@
       "floorName": "万柱荒庭·石影迷阵",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f34.svg",
-        "duel": "../assets/scenes/f34.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f34.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f34.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -7161,12 +7059,9 @@
       "floorName": "赤痕裂谷·枯河断脉",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f35.svg",
-        "duel": "../assets/scenes/f35.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f35.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f35.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -7372,12 +7267,9 @@
       "floorName": "琉烬砂海·万镜荒原",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f36.svg",
-        "duel": "../assets/scenes/f36.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f36.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f36.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -7585,12 +7477,9 @@
       "floorName": "白骨盐盆·空湖裂原",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f37.svg",
-        "duel": "../assets/scenes/f37.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f37.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f37.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -7796,12 +7685,9 @@
       "floorName": "埋日王陵·流砂祭道",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f38.svg",
-        "duel": "../assets/scenes/f38.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f38.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f38.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -8009,12 +7895,9 @@
       "floorName": "蚀骨狭谷·千刃风廊",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f39.svg",
-        "duel": "../assets/scenes/f39.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f39.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f39.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -8222,12 +8105,9 @@
       "floorName": "赤铁门关·熔界断垒",
       "biomeId": "t3-desert",
       "scene": {
-        "background": "../assets/scenes/f40.svg",
-        "duel": "../assets/scenes/f40.svg",
         "biomeId": "t3-desert",
         "highRes": "../assets/scenes/f40.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp",
-        "fallbackSvg": "../assets/scenes/f40.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t3-desert.webp"
       },
       "ecologyBand": "岩漠圈",
       "origin": "融合补足",
@@ -8435,12 +8315,9 @@
       "floorName": "赤冠火环·焰山外缘",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f41.svg",
-        "duel": "../assets/scenes/f41.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f41.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f41.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -8647,12 +8524,9 @@
       "floorName": "熔脉长川·赤流断台",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f42.svg",
-        "duel": "../assets/scenes/f42.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f42.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f42.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -8859,12 +8733,9 @@
       "floorName": "寂灰荒原·埋火之野",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f43.svg",
-        "duel": "../assets/scenes/f43.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f43.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f43.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -9071,12 +8942,9 @@
       "floorName": "沸息岩窟·白汽深层",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f44.svg",
-        "duel": "../assets/scenes/f44.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f44.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f44.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -9283,12 +9151,9 @@
       "floorName": "赤炉废都·沉铁熔城",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f45.svg",
-        "duel": "../assets/scenes/f45.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f45.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f45.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -9495,12 +9360,9 @@
       "floorName": "赤髓深窟·熔心裂巢",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f46.svg",
-        "duel": "../assets/scenes/f46.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f46.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f46.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -9707,12 +9569,9 @@
       "floorName": "焰穹天井·坠星火庭",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f47.svg",
-        "duel": "../assets/scenes/f47.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f47.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f47.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -9921,12 +9780,9 @@
       "floorName": "赤铁回廊·千锤鸣道",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f48.svg",
-        "duel": "../assets/scenes/f48.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f48.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f48.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -10133,12 +9989,9 @@
       "floorName": "赤月熔滨·炎湖断岸",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f49.svg",
-        "duel": "../assets/scenes/f49.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f49.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f49.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -10345,12 +10198,9 @@
       "floorName": "烬雪门关·冷热分界",
       "biomeId": "t4-volcano",
       "scene": {
-        "background": "../assets/scenes/f50.svg",
-        "duel": "../assets/scenes/f50.svg",
         "biomeId": "t4-volcano",
         "highRes": "../assets/scenes/f50.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp",
-        "fallbackSvg": "../assets/scenes/f50.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t4-volcano.webp"
       },
       "ecologyBand": "熔火圈",
       "origin": "融合补足",
@@ -10557,12 +10407,9 @@
       "floorName": "霜枝边境·初雪寒林",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f51.svg",
-        "duel": "../assets/scenes/f51.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f51.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f51.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -10765,12 +10612,9 @@
       "floorName": "银脉冻川·冰封水网",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f52.svg",
-        "duel": "../assets/scenes/f52.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f52.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f52.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -10973,12 +10817,9 @@
       "floorName": "苍蓝断冰·千隙冰川",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f53.svg",
-        "duel": "../assets/scenes/f53.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f53.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f53.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -11179,12 +11020,9 @@
       "floorName": "白息荒域·永风雪原",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f54.svg",
-        "duel": "../assets/scenes/f54.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f54.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f54.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -11387,12 +11225,9 @@
       "floorName": "晶眠深宫·万棱冰窟",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f55.svg",
-        "duel": "../assets/scenes/f55.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f55.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f55.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -11595,12 +11430,9 @@
       "floorName": "七辉极野·流光雪穹",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f56.svg",
-        "duel": "../assets/scenes/f56.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f56.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f56.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -11803,12 +11635,9 @@
       "floorName": "苍壁寒垒·千盾冻城",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f57.svg",
-        "duel": "../assets/scenes/f57.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f57.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f57.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -12011,12 +11840,9 @@
       "floorName": "无声镜湖·万年冻心",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f58.svg",
-        "duel": "../assets/scenes/f58.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f58.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f58.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -12219,12 +12045,9 @@
       "floorName": "潜霜暗脉·浮冰幽河",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f59.svg",
-        "duel": "../assets/scenes/f59.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f59.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f59.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -12427,12 +12250,9 @@
       "floorName": "霜碑终关·遗世冰门",
       "biomeId": "t5-glacier",
       "scene": {
-        "background": "../assets/scenes/f60.svg",
-        "duel": "../assets/scenes/f60.svg",
         "biomeId": "t5-glacier",
         "highRes": "../assets/scenes/f60.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp",
-        "fallbackSvg": "../assets/scenes/f60.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t5-glacier.webp"
       },
       "ecologyBand": "冰原圈",
       "origin": "融合补足",
@@ -12635,12 +12455,9 @@
       "floorName": "断冠王都·倾城残垣",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f61.svg",
-        "duel": "../assets/scenes/f61.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f61.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f61.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -12843,12 +12660,9 @@
       "floorName": "千页幽廊·无声书府",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f62.svg",
-        "duel": "../assets/scenes/f62.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f62.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f62.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -13051,12 +12865,9 @@
       "floorName": "沉渠旧域·暗水废城",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f63.svg",
-        "duel": "../assets/scenes/f63.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f63.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f63.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -13259,12 +13070,9 @@
       "floorName": "锈轮荒带·机械遗骸原",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f64.svg",
-        "duel": "../assets/scenes/f64.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f64.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f64.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -13467,12 +13275,9 @@
       "floorName": "残辉圣堂·破誓光庭",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f65.svg",
-        "duel": "../assets/scenes/f65.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f65.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f65.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -13675,12 +13480,9 @@
       "floorName": "烬钟残院·灰祷教堂",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f66.svg",
-        "duel": "../assets/scenes/f66.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f66.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f66.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -13883,12 +13685,9 @@
       "floorName": "断轴工域·失落铸坊",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f67.svg",
-        "duel": "../assets/scenes/f67.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f67.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f67.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -14091,12 +13890,9 @@
       "floorName": "玄寝王陵·千棺地宫",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f68.svg",
-        "duel": "../assets/scenes/f68.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f68.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f68.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -14299,12 +14095,9 @@
       "floorName": "断界祭坛·裂脉深庭",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f69.svg",
-        "duel": "../assets/scenes/f69.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f69.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f69.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -14507,12 +14300,9 @@
       "floorName": "天阶残门·云界古关",
       "biomeId": "t6-ruins",
       "scene": {
-        "background": "../assets/scenes/f70.svg",
-        "duel": "../assets/scenes/f70.svg",
         "biomeId": "t6-ruins",
         "highRes": "../assets/scenes/f70.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp",
-        "fallbackSvg": "../assets/scenes/f70.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t6-ruins.webp"
       },
       "ecologyBand": "遗迹圈",
       "origin": "融合补足",
@@ -14715,12 +14505,9 @@
       "floorName": "云断外廊·千仞崖庭",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f71.svg",
-        "duel": "../assets/scenes/f71.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f71.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f71.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -14923,12 +14710,9 @@
       "floorName": "鸣风天桥·逆流长道",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f72.svg",
-        "duel": "../assets/scenes/f72.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f72.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f72.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -15131,12 +14915,9 @@
       "floorName": "浮环天庭·悬空回廊",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f73.svg",
-        "duel": "../assets/scenes/f73.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f73.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f73.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -15339,12 +15120,9 @@
       "floorName": "苍瞳魔廊·青眼之厅",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f74.svg",
-        "duel": "../assets/scenes/f74.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f74.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f74.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "原作+融合补足",
@@ -15545,12 +15323,9 @@
       "floorName": "白骸死廊·猎骨之庭",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f75.svg",
-        "duel": "../assets/scenes/f75.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f75.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f75.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "原作+融合补足",
@@ -15751,12 +15526,9 @@
       "floorName": "群星浮屿·千岛云庭",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f76.svg",
-        "duel": "../assets/scenes/f76.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f76.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f76.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -15959,12 +15731,9 @@
       "floorName": "紫电云狱·鸣雷天层",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f77.svg",
-        "duel": "../assets/scenes/f77.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f77.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f77.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -16167,12 +15936,9 @@
       "floorName": "天蚀巨穹·万风石庭",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f78.svg",
-        "duel": "../assets/scenes/f78.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f78.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f78.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -16375,12 +16141,9 @@
       "floorName": "残虹天路·百折断桥",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f79.svg",
-        "duel": "../assets/scenes/f79.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f79.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f79.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -16583,12 +16346,9 @@
       "floorName": "坠云终关·深渊天门",
       "biomeId": "t7-sky",
       "scene": {
-        "background": "../assets/scenes/f80.svg",
-        "duel": "../assets/scenes/f80.svg",
         "biomeId": "t7-sky",
         "highRes": "../assets/scenes/f80.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp",
-        "fallbackSvg": "../assets/scenes/f80.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t7-sky.webp"
       },
       "ecologyBand": "云海圈",
       "origin": "融合补足",
@@ -16791,12 +16551,9 @@
       "floorName": "断层黑喉·塌陷裂口",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f81.svg",
-        "duel": "../assets/scenes/f81.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f81.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f81.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -17001,12 +16758,9 @@
       "floorName": "墨潮幽域·无光洞海",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f82.svg",
-        "duel": "../assets/scenes/f82.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f82.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f82.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -17211,12 +16965,9 @@
       "floorName": "蚀辉矿庭·腐化晶脉",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f83.svg",
-        "duel": "../assets/scenes/f83.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f83.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f83.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -17421,12 +17172,9 @@
       "floorName": "寂响深庭·回声深渊",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f84.svg",
-        "duel": "../assets/scenes/f84.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f84.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f84.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -17631,12 +17379,9 @@
       "floorName": "绝黯门庭·渊底封关",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f85.svg",
-        "duel": "../assets/scenes/f85.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f85.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f85.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -17841,12 +17586,9 @@
       "floorName": "沉碑幽林·溺石之域",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f86.svg",
-        "duel": "../assets/scenes/f86.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f86.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f86.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -18053,12 +17795,9 @@
       "floorName": "腐月暗湖·黑潮渊滨",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f87.svg",
-        "duel": "../assets/scenes/f87.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f87.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f87.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -18265,12 +18004,9 @@
       "floorName": "悬命锁域·断链天堑",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f88.svg",
-        "duel": "../assets/scenes/f88.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f88.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f88.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -18477,12 +18213,9 @@
       "floorName": "万籁鸣渊·深层共振井",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f89.svg",
-        "duel": "../assets/scenes/f89.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f89.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f89.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -18687,12 +18420,9 @@
       "floorName": "渊冠终阙·王城暗门",
       "biomeId": "t8-abyss",
       "scene": {
-        "background": "../assets/scenes/f90.svg",
-        "duel": "../assets/scenes/f90.svg",
         "biomeId": "t8-abyss",
         "highRes": "../assets/scenes/f90.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp",
-        "fallbackSvg": "../assets/scenes/f90.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t8-abyss.webp"
       },
       "ecologyBand": "深渊圈",
       "origin": "融合补足",
@@ -18897,12 +18627,9 @@
       "floorName": "绯晶御苑·红玉外庭",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f91.svg",
-        "duel": "../assets/scenes/f91.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f91.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f91.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -19107,12 +18834,9 @@
       "floorName": "万锻御道·钢铁回廊",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f92.svg",
-        "duel": "../assets/scenes/f92.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f92.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f92.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -19319,12 +19043,9 @@
       "floorName": "千阶映界·百层回廊",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f93.svg",
-        "duel": "../assets/scenes/f93.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f93.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f93.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -19529,12 +19250,9 @@
       "floorName": "御阶静厅·王座前殿",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f94.svg",
-        "duel": "../assets/scenes/f94.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f94.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f94.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -19739,12 +19457,9 @@
       "floorName": "绯曜天阙·红玉宫门",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f95.svg",
-        "duel": "../assets/scenes/f95.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f95.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f95.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -19949,12 +19664,9 @@
       "floorName": "九域绯庭·红玉宫前苑",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f96.svg",
-        "duel": "../assets/scenes/f96.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f96.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f96.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -20159,12 +19871,9 @@
       "floorName": "万象归途·百层终廊",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f97.svg",
-        "duel": "../assets/scenes/f97.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f97.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f97.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -20369,12 +20078,9 @@
       "floorName": "绯曜万光·红玉大厅",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f98.svg",
-        "duel": "../assets/scenes/f98.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f98.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f98.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -20579,12 +20285,9 @@
       "floorName": "静冠御座·王座间",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f99.svg",
-        "duel": "../assets/scenes/f99.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f99.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f99.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "融合补足",
@@ -20789,12 +20492,9 @@
       "floorName": "红玉宫·百层终庭",
       "biomeId": "t9-ruby-palace",
       "scene": {
-        "background": "../assets/scenes/f100.svg",
-        "duel": "../assets/scenes/f100.svg",
         "biomeId": "t9-ruby-palace",
         "highRes": "../assets/scenes/f100.webp",
-        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp",
-        "fallbackSvg": "../assets/scenes/f100.svg"
+        "biomeHighRes": "../assets/scenes/biomes/t9-ruby-palace.webp"
       },
       "ecologyBand": "王城圈",
       "origin": "原作+融合补足",
@@ -21000,8 +20700,7 @@
       "id": "training-grid",
       "columns": 8,
       "rows": 8,
-      "projection": "trapezoid",
-      "scene": "../../dev/assets/demo-scene.svg"
+      "projection": "trapezoid"
     }
   },
   "playableFloors": [

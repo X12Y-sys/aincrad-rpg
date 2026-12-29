@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AINCRAD · 星夜琉璃 | 八人测试战棋</title>
+<link rel="stylesheet" href="./battle-theme.css">
+<link rel="stylesheet" href="../aincrad/sao-theme.css">
+<style>
+  body {margin:0;background:#03102a;color:#d1e4ff;font-family:system-ui,sans-serif}
+  #root {width:100vw;height:100vh;height:100dvh}
+  #startup {position:absolute;inset:40% 8% auto;text-align:center;line-height:2}
+  a {color:#84d9ff}
+</style>
+<div id="root"><div id="startup" role="status">正在准备八人测试战棋…<br>请使用工程的本地服务进入测试战场。</div></div>
+<script type="module">
+  const root = document.getElementById('root')
+  const preset = new URL(location.href).searchParams.get('preset')
+  try {
+    const { mountTestBattle } = await import('../aincrad/test-battle.js')
+    await mountTestBattle(root, {preset: ['base', 'upgraded'].includes(preset) ? preset : 'prepared'})
+  } catch (error) {
+    const info=document.createElement('div')
+    info.id='startup'
+    info.textContent='载入失败，请检查工程是否完整，并通过 启动.py 开启本地服务。'+error.message
+    root.replaceChildren(info)
+  }
+</script>
+</html>

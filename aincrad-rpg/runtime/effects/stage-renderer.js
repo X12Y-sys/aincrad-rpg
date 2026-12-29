@@ -1,9 +1,10 @@
+import {roseOrder} from './rose-field.js';
+import {prepareScore,scoreFrame,stopScore} from './role-score.js';
 import { cropSvg } from '../portrait/svg-cropper.js';
-import { drawTacticalVfx } from './tactical-vfx-kit.js';
+import { drawBoardAccent, drawCastSeal, drawTacticalVfx, drawBoardTrail, drawFieldPulse, signatureFor, resolveVfxPalette, primeSignature } from './tactical-vfx-kit.js';
 
 /**
- * StageRenderer V2.0 — 2D Physics Particle Pool + SAO Sword Skill VFX + Console-Grade Duel Stage.
- * Preserves all engine/host contracts, DOM hooks, hitstop timelines, and deterministic seeding.
+ * Board-space animation clock. All poses and counters are presentation only.
  * Combat is committed by CombatEngine before any frame is drawn.
  */
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, Number(v) || 0));
@@ -13,8 +14,8 @@ const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
 const easeInOut = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 const hash = n => { const x = Math.sin((Number(n) || 1) * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-const hitFreezeMs = { 轻: 50, 中: 85, 重: 130, 极重: 200 };
-const hitAftermathMs = { 轻: 0, 中: 100, 重: 180, 极重: 260 };
+const hitFreezeMs = { 轻: 70, 中: 115, 重: 170, 极重: 250 };
+const hitAftermathMs = { 轻: 60, 中: 150, 重: 240, 极重: 340 };
 
 export function hitstopDurations(tier = '轻', { speed = 1, automatic = false, skip = false, reducedMotion = false, fire = false } = {}) {
   if (skip || reducedMotion) return { freeze: 0, aftermath: 0 };
@@ -103,7 +104,16 @@ export function parseSkillMetadata(skill = {}, actor = {}) {
   const damage = effects.find(e => e?.类型 === '造成伤害') || {};
   const statusEffects = effects.filter(e => e?.类型 === '施加状态' || e?.类型 === '状态');
   const segments = Math.max(1, Math.min(8, Math.floor(Number(damage.段数 ?? skill.段数 ?? skill.连击段数 ?? 1) || 1)));
-  const element = normalizeElement(damage.元素 ?? skill.元素 ?? skill.属性 ?? '');
+  const signatureElements = {
+    'char-oshi-ai':'light', 'char-akane':'spirit', 'char-oshi-kana':'light',
+    'char-oshi-ruby':'light', 'char-oshi-aqua':'water', 'char-oshi-mem':'lightning','char-oshi-miyako':'wind','char-oshi-frill':'spirit',
+    'char-ryo':'ice', 'char-ikuyo':'light', 'char-seika':'light', 'char-pa-san':'lightning',
+    'char-kikuri':'fire', 'char-hitori':'lightning', 'char-nijika':'light',
+    'char-eriri':'fire', 'char-utaha':'spirit', 'char-megumi':'wind', 'char-izumi':'light', 'char-michiru':'lightning'
+  };
+  const configuredElement = damage.元素 ?? skill.元素 ?? skill.属性;
+  const element = normalizeElement(configuredElement);
+  const ownerEffect = skill.id && skill.名称 !== '普通武器攻击' ? signatureElements[actor.akaneAnalysis?.active?actor.akaneAnalysis.role:actor.档案ID] : null;
   const weapon = weaponFamily(skill, actor);
   const rawCrit = skill.暴击 ?? damage.暴击;
   const critical = rawCrit === true || rawCrit === '是';
@@ -112,9 +122,10 @@ export function parseSkillMetadata(skill = {}, actor = {}) {
   const control = statusEffects.length > 0 || effects.some(e => /控制|眩晕|定身|冻结|沉默|束缚/.test(`${e?.类型 || ''}${e?.状态?.名称 || e?.状态名称 || ''}`));
   const shape = shapeFamily(skill);
   return {
-    name: String(skill.名称 || '技能'),
+    skillId:skill.id, name: String(skill.名称 || '技能'),
     weapon,
     element,
+    presentationElement: element === 'neutral' && ownerEffect ? ownerEffect : element,
     shape,
     segments,
     critical,
@@ -139,6 +150,8 @@ export function findMovePath(state, unit, destination) {
     return Array.from({ length: n * n }, (_, i) => ({ 列: p.列 + i % n, 行: p.行 + Math.floor(i / n) }));
   };
   const blocked = new Set(state.单位.filter(u => u.阵营 !== unit.阵营 && !u.退场 && !u.永久死亡 && !u.permanentDeath).flatMap(occupied).map(key));
+  for(const p of state.pillars||[])if(p.side!==unit.阵营)blocked.add(key({列:p.col,行:p.row}))
+  for(const p of [...(map.blockedCells||[]),...(map.阻挡格||[])])blocked.add(key({列:p.列??p.x,行:p.行??p.y}))
   const start = { ...unit.位置 }, queue = [start], paths = new Map([[key(start), [start]]]);
   for (let i = 0; i < queue.length; i++) {
     const p = queue[i], path = paths.get(key(p));
@@ -161,20 +174,23 @@ const GridCells = unit => {
 };
 const presentUnit = unit => !!unit && !unit.退场 && !unit.永久死亡 && !unit.permanentDeath;
 
-export function computeRangePreview(engine, actorName, skillName, point = null, state = null, selectedTarget = null) {
-  const aimCells = engine?.可选落点?.(actorName, skillName) || [];
+export function computeRangePreview(engine, actorName, skillName, point = null, state = null, selectedTarget = null, options = {}) {
+  const aimCells = engine?.可选落点?.(actorName, skillName,point??options) || [];
   const current = state || engine?.获取状态?.();
   const actor = current?.单位?.find(u => u.出场称呼 === actorName);
-  const skill = actor?.技能?.find(s => s.名称 === skillName);
+  let skill = actor?.技能?.find(s => s.名称 === skillName);
+  if(skill&&engine?._扩展准备)try{skill=engine._扩展准备(actor,skill,point??options)}catch{}
   const occupies = (unit, cell) => GridCells(unit).some(p => p.列 === cell?.列 && p.行 === cell?.行);
   const friendlyTarget = /^(友方|己方)/.test(String(skill?.目标 || ''));
   const clickedUnit = point ? current?.单位?.find(u => presentUnit(u) &&
     (!selectedTarget || u.出场称呼 === selectedTarget) &&
     (skill?.作用自身 !== '否' || u.出场称呼 !== actorName) &&
     (friendlyTarget ? u.阵营 === actor?.阵营 : u.阵营 !== actor?.阵营) && occupies(u, point)) : null;
-  const targetName = skill?.目标 === '自己' ? actorName : selectedTarget ?? clickedUnit?.出场称呼;
+  const targetName = skill?.目标==='指定位置'?undefined:skill?.目标 === '自己' ? actorName : selectedTarget ?? clickedUnit?.出场称呼;
   const impactCells = point ? (engine?.范围格?.(actorName, skillName, point) || []) : [];
-  const preview = point ? engine?.预览?.(actorName, skillName, point, targetName) || null : null;
+  let preview = point ? engine?.预览?.(actorName, skillName, point, targetName, true) || null : null
+  const recorded=preview?.预览事件
+  if(recorded){const {预览事件,...snapshot}=preview;preview=snapshot}
   const targets = (preview?.目标 || (clickedUnit ? [clickedUnit.出场称呼] : [])).map(name => current?.单位?.find(u => u.出场称呼 === name)).filter(Boolean);
   const targetCells = targets.flatMap(u => {
     const n = u.体型 === 2 ? 2 : 1, p = u.位置;
@@ -182,7 +198,9 @@ export function computeRangePreview(engine, actorName, skillName, point = null, 
   });
   const key = p => `${p.列},${p.行}`;
   const hitCells = [...new Map([...impactCells, ...targetCells].map(p => [key(p), p])).values()];
-  return { aimCells, impactCells, hitCells, targets, preview };
+  // Read the engine's isolated simulation. Never extrapolate damage from the UI.
+  const events=preview?.合法 ? recorded??engine.预测行动?.(actorName,skillName,point,targetName)?.事件??[] : []
+  return { aimCells, impactCells, hitCells, targets, preview, skill, events };
 }
 
 /**
@@ -328,11 +346,345 @@ class ParticlePool {
   }
 }
 
+export function combatLabels(events){
+  const out=[],hits=new Map(),delta=n=>n>0?'+'+n:String(n)
+  let pulse=0
+  for(const [eventIndex,e] of events.entries()){
+    const name=e.目标||e.行动者,t=e.类型,n=Math.round(e.数值??e.变化??e.回复量??e.护盾??e.伤害??0)
+    if(!name)continue
+    const row=hits.get(name)||{count:0,sum:0}
+    let delay=Math.max(0,row.count-1)*110
+    const add=(text,kind='status')=>out.push({name,text,kind,delay,eventIndex,point:t==='邻柱回响'?e.落点:null})
+    if(t==='伤害'){
+      const hp=Math.round(e.生命损失??e.实际损失??n),crit=e.暴击===true||e.暴击==='是'
+      delay=row.count++*110
+      row.sum+=hp
+      hits.set(name,row)
+      const tag=(e.克制?'克制 ':'')+(e.破防?'破防 ':'')+(crit?'暴击 ':'')
+      if(/补刀|追击|追震|雷闪穿行/.test(e.技能名称))add(e.技能名称.split('·').find(s=>/补刀|追击|追震|雷闪穿行/.test(s)),'status amber')
+      if(e.技能名称==='共鸣爆音')add('共鸣爆音!')
+      if(hp||!e.护盾损失)add(tag+'-'+hp+(crit?'!':''),crit?'crit':e.伤害类型==='魔法'?'magic':'physical')
+      if(e.护盾损失)add('吸收 -'+e.护盾损失,'shield')
+    }else if(t==='闪避')add('闪避')
+    else if((t==='恢复'||t==='治疗')&&n){
+      if(!e.资源||e.资源==='生命')add((e.来源==='吸血'?'吸血 ':'')+delta(n)+' HP','heal')
+      else add((e.资源==='专注值'?'专注':'MP')+' '+delta(n),'status resource')
+    }else if(t==='资源支付'){
+      const costs=Object.entries(e.支付||{}).filter(([,v])=>v).map(([k,v])=>({专注值:'专注',魔力:'MP'}[k]||k)+' -'+v)
+      if(costs.length)add(costs.join(' · '),'status resource')
+    }else if((t==='护盾'||t==='获得护盾')&&n)add('护盾 +'+n,'shield')
+    else if(t==='护盾消耗'&&n)add('护盾 -'+n,'shield')
+    else if(t==='生命代价'&&n)add('代价 -'+n+' HP','cost')
+    else if(t==='失衡增加'&&n)add('失衡 '+delta(n),'status amber')
+    else if(t==='失衡')add('失衡 BREAK!','status amber')
+    else if(t==='鬼神锁血')add('鬼神锁血 1 HP!','status amber')
+    else if(['门禁斥力','满推过载','太阳满溢','被虹夏敲了一下'].includes(t)||t==='撞障重拍'||t==='邻柱回响'){if(t==='邻柱回响')delay=pulse++*110;add(t+'!','status amber')}
+    else if(['BPM','醉意','临时AP','节奏结算'].includes(t)&&n)add(({临时AP:'临时 AP',节奏结算:'AP'}[t]||t)+' '+delta(n),'status resource')
+    else if(['完美对手戏','华丽谢幕','代为承伤','危机预案','应援接棒','逆风','破绽','风障保护','一击断影','持续营业中','抢占节奏','星光','演绎','置顶破碎','热搜置顶','奇迹舞台'].includes(t))add(t,'status amber')
+    else if(t==='状态施加'&&e.状态名称!=='醉意')add(e.状态名称||'状态')
+    else if(['濒死','永久死亡','濒死救援'].includes(t))add(t)
+  }
+  for(const [name,r] of hits)if(r.count>1)out.push({name,text:'合计 -'+r.sum,kind:'total',delay:r.count*110})
+  return out
+}
+
+const nameOf = unit => unit?.出场称呼;
+const same = (a,b) => a && b && a.列 === b.列 && a.行 === b.行;
+const validCell = p => p && Number.isFinite(p.列 + p.行) && p.行 > 0 && p.列 > 0;
+const distance = (a,b) => Math.hypot(a.列 - b.列, a.行 - b.行);
+const pigment = {red:'#ff506c',blue:'#48b4ff',yellow:'#ffcf49'};
+
+// Some actions (e.g. 擦肩步) commit the destination without a 位移 event.
+// Subdivide only the missing spans. Never pathfind or apply an action in the renderer.
+function movementPath(events, unit, start) {
+  if (!unit) return [];
+  const path = [];
+  const append = b => {
+    const a = path.at(-1);
+    if (!validCell(b) || same(a,b)) return;
+    const count = a ? Math.ceil(Math.max(Math.abs(a.列-b.列), Math.abs(a.行-b.行))) : 1;
+    for (let i=1; i<count; i++) path.push({列:Math.round(lerp(a.列,b.列,i/count)),行:Math.round(lerp(a.行,b.行,i/count))});
+    path.push(b);
+  };
+  for (const e of events) {
+    if (!['移动','位移'].includes(e.类型) || (e.目标 || e.行动者)!==nameOf(unit)) continue;
+    append(e.起点);
+    for (const p of e.路径 || []) append(p);
+    append(e.终点);
+  }
+  if (!path.length) append(start);
+  append(unit.位置);
+  return path;
+}
+
+function fieldSequence(events, before, state, at, cast,skill) {
+  const marks = [];
+  const cell = m => ({列:m.col, 行:m.row});
+  const add = (kind,pos,time,color,burst=false,from=null,phase=null) => {
+    if (validCell(pos)) marks.push({kind,pos,at:time,color,burst,from,phase});
+  };
+  const roses = state.roseMarks || [];
+  const old = before.roseMarks || [];
+  const removed = old.filter(a=>!roses.some(b=>b.id===a.id));
+  for (const a of roses) if(a.mature && old.some(b=>a.id===b.id&&!b.mature))
+    add('rose',cell(a),at,'#ff7595',false,null,a.standby?'watch':'bloom');
+  for(const p of state.pillars || []) if (p.anchor && !(before.pillars||[]).some(a=>a.id===p.id))
+    add('anchor',cell(p),at,'#fd9865');
+  let drum, wave=0;
+  for(const e of events){
+    if(e.类型==='召唤') add('spirit',e.位置,at,pigment[e.颜色]||'#f8d487',false,cast?.施术位置);
+    if(e.类型==='风障领域') add('wind',e.落点,at,'#84e9d5');
+    if(e.类型==='节拍音柱') add('drum',e.落点,at,'#ffce55');
+    if(e.类型==='埋设伏笔'){
+      add('rose',e.位置,at-90,e.熟成?'#f8456d':'#d48afa',false,cast?.施术位置,e.熟成?'bloom':'bud');
+      if(!roses.some(a=>same(cell(a),e.位置))||events.slice(events.indexOf(e)+1).some(next=>next.类型==='埋设伏笔'&&same(next.位置,e.位置))) removed.push({col:e.位置.列,row:e.位置.行,mature:e.熟成,ownerId:e.行动者});
+    }
+    if(e.类型==='主鼓浪'||e.类型==='邻柱回响'){
+      add('drum',e.落点,at+wave++*300,'#ffce55',true,drum);
+      drum=e.落点;
+    }
+  }
+  // Marks can also leave the board through expiry and defeat. A missing mark
+  // is not enough evidence to show damage. Keep the array in placement order.
+  const manual=skill.id==='skill-utaha-detonate-close'
+  const finale=skill.id==='ult-utaha-metronome-finale'
+  const detonations=events.filter(e=>e.类型==='伤害'&&/伏笔/.test(e.技能名称||e.技能))
+  const placed=events.some(e=>e.类型==='埋设伏笔')
+  const forced=manual||finale||placed
+  const hasTrigger=m=>detonations.some(e=>{
+    if(m.ownerId&&e.行动者!==m.ownerId)return false
+    const u=(state.单位||[]).find(u=>u.出场称呼===e.目标)
+    return !u?.位置||Math.max(Math.abs(m.col-u.位置.列),Math.abs(m.row-u.位置.行))<=1
+  })
+  const ordered=[],pending=removed.map(m=>finale?{...m,mature:true}:m)
+  if(manual)ordered.push(...roseOrder(pending,cast?.落点,skill.variant==='all'))
+  if(!forced&&detonations.length){
+    for(const m of pending)if(!ordered.includes(m)&&hasTrigger(m)){
+      const available=pending.filter(b=>!ordered.includes(b))
+      const start=m.standby||m.mature?m:{...m,mature:true}
+      const chain=roseOrder(available.map(b=>b===m?start:b),cell(m))
+      ordered.push(...chain.map(b=>b===start?m:b))
+    }
+  }
+  for(const m of roseOrder(pending,null,true)){
+    if(ordered.includes(m))continue
+    const unit=state.单位?.find(u=>u.出场称呼===m.ownerId)
+    if(!forced&&(m.standby||unit?.当前资源?.生命<=0)){
+      add('rose',cell(m),at,'#d99692',false,null,'fade')
+    }else ordered.push(m)
+  }
+  let prev=null
+  for(const [i,m] of ordered.entries()){
+    const pos=cell(m)
+    add('rose',pos,at+i*240,'#ff436d',true,prev,'fire')
+    const mark=marks.at(-1)
+    if(mark){
+      mark.mature=!!(m.mature||finale||!forced&&hasTrigger(m))
+      mark.written=manual
+    }
+    prev=pos
+  }
+
+
+  return marks;
+}
+
+// All times below are logical milliseconds. Every damage beat and label corresponds
+// to a committed event, even for off-turn follow-ups and a miss inside an AoE.
+export function planBoardAction({skill={},source,targets=[],damageEvents,events=damageEvents||[],
+  state={},before={},cells=[],tier='轻',movement=false}={}) {
+  const units=new Map([...(before.单位||[]),...(state?.单位||[]),...targets,source].filter(Boolean).map(u=>[nameOf(u),u]));
+  const cast=events.find(e=>e.类型==='技能');
+  damageEvents??=events;
+  const hits=damageEvents.filter(e=>e.类型==='伤害');
+  const meta=parseSkillMetadata(skill,source||{});
+  meta.onBoard=true;
+  meta.element=meta.presentationElement;
+  const gentle=['辅助','强化','治疗','领域','护盾','净化'].includes(skill.用途)||['char-haruno-place-mirror','skill-yui-sunflower-field','char-oshi-miyako-set-domain'].includes(skill.id)
+  const attack=hits.length>0 || !movement && (skill.用途==='攻击'||skill.效果?.some(e=>e.类型==='造成伤害'));
+  const heal=skill.用途==='治疗'||damageEvents.some(e=>e.类型==='治疗'||e.类型==='恢复'&&e.资源==='生命');
+  meta.kind=attack?'attack':heal?'healing':/减益|控制/.test(skill.用途)?'debuff':'support';
+  meta.shield=damageEvents.some(e=>['护盾','获得护盾'].includes(e.类型))||/盾|防护|风障/.test(meta.name+skill.用途);
+  meta.ultimate=/^ult-/.test(skill.id)||/必杀|终结/.test(skill.用途)||skill.资源消耗?.专注值>=100;
+  meta.signature=signatureFor(source,meta);
+  meta.ultimate ||= !!meta.signature?.ultimate;
+  const role=meta.signature?.role;
+  if(role==='shizuka')meta.weapon='impact';
+  if(role==='saki')meta.weapon='slash';
+  if(['haruno','iroha','yui','komachi','yumiko','yukino','hina-ebina'].includes(role))meta.weapon='ranged';
+  if(['megumi','michiru','aqua'].includes(role))meta.weapon='thrust';
+  else if(['ruby','kana','frill','kikuri'].includes(role))meta.weapon='slash';
+  const relevant = damageEvents.filter(e=>['伤害','治疗','恢复','护盾','获得护盾','状态施加','闪避'].includes(e.类型));
+  const names=new Set([...targets.map(nameOf),...relevant.map(e=>e.目标),...events.filter(e=>e.类型==='伤害').map(e=>e.目标)]);
+  // Some support actions write to the recipient without emitting a grant.
+  // Read the committed snapshot and never synthesize combat events.
+  const ensemble=[];
+  if(cast?.技能ID==='kana-active-08'&&source&&!source.leading&&validCell(source.位置)){
+    for(const u of state.单位||[]){
+      if(nameOf(u)===nameOf(source)||u.阵营!==source.阵营||!u.nextBoost?.encore||
+        !validCell(u.位置)||!(u.当前资源?.生命>0)||u.退场||u.濒死||u.downed||u.永久死亡||u.permanentDeath)continue;
+      const edge=ax=>Math.max(0,source.位置[ax]-u.位置[ax]-(u.体型===2?1:0),u.位置[ax]-source.位置[ax]-(source.体型===2?1:0));
+      if(edge('列')+edge('行')>2)continue;
+      ensemble.push(u);
+      names.add(nameOf(u));
+    }
+  }
+  const subjects=[...names].map(n=>units.get(n)).filter(u=>validCell(u?.位置));
+  const opponents=subjects.filter(u=>u!==source&&(!source||source.阵营!==u.阵营));
+  const score=u=>hits.filter(h=>h.目标===nameOf(u)).reduce((v,e)=>v+(e.生命损失??e.实际损失??e.伤害??e.数值??0)+(e.护盾损失||0),0);
+  const primary=attack&&!gentle?(opponents.find(u=>same(u.位置,cast?.落点))||[...opponents].sort((a,b)=>score(b)-score(a))[0]):null;
+  const declaration=attack&&source?(meta.ultimate?720:200):0;
+  const tracks=[];
+  for(const u of units.values()){
+    const old=before.单位?.find(a=>nameOf(a)===nameOf(u));
+    const path=movementPath(events,u,(source===u&&cast?.施术位置)||old?.位置);
+    if(path.length<2)continue;
+    const retreat=skill.id==='skill-michiru-spark-kick'||events.some(e=>e.来源==='错身'&&e.目标===nameOf(u));
+    const start=u===source&&!retreat?(movement?60:180):520;
+    tracks.push({unit:u,path,start,step:u===source?145:120,end:start+(path.length-1)*(u===source?145:120)});
+  }
+  const route=tracks.find(t=>t.unit===source&&t.start<400);
+  const quick=!!meta.signature&&!movement&&!tracks.length&&!meta.ultimate&&meta.signature.grade!=='mechanism'&&hits.length<=new Set(hits.map(h=>h.目标)).size
+  const impact=route?route.end:quick?240:attack?480:320;
+  const marks=fieldSequence(events,before,state||{},impact,cast,skill);
+  const strikes=[],counts=new Map(),timings=new Map();
+  const nextBeat=new Map();
+  let last=impact, drum=0;
+  const waves=marks.filter(m=>m.kind==='drum'&&m.burst);
+  const roses=marks.filter(m=>m.kind==='rose'&&m.burst);
+  let currentWave=null;
+  for(const e of events){
+    if(e.类型==='主鼓浪'||e.类型==='邻柱回响'){
+      currentWave=waves[drum++];timings.set(e,currentWave?.at??impact);
+    }
+    if(e.类型!=='伤害')continue;
+    const unit=units.get(e.目标);
+    if(!validCell(unit?.位置))continue;
+    const actor=units.get(e.行动者)||source;
+    const follow=actor!==source||/追击|补刀|追震|安可极雷/.test(e.技能名称);
+    const pass=route&&/穿身|穿行|电弧贯通/.test(e.技能名称);
+    let at=follow?Math.max(impact+260,last+185):currentWave?.at??impact;
+    if(pass){
+      let index=1;
+      for(let i=2;i<route.path.length;i++)if(distance(route.path[i],unit.位置)<distance(route.path[index],unit.位置))index=i;
+      at=route.start+index*route.step;
+    }
+    const rose=/伏笔/.test(e.技能名称)&&roses.find(m=>m.at>=(nextBeat.get(e.目标)||0)&&distance(m.pos,unit.位置)<=(m.mature?1.5:1));
+    if(rose)at=rose.at;
+    const index=counts.get(e.目标)||0;
+    // The frost finale reports one packet for five cuts and one for the finisher.
+    // Space the packets for the six visual accents. Keep both original labels.
+    if(skill.id==='ult-saki-frost-final-ledger'&&index===1)at=Math.max(at,impact+540)
+    if(!pass)at=Math.max(at,nextBeat.get(e.目标)||0);
+    nextBeat.set(e.目标,at+175);counts.set(e.目标,index+1);
+    timings.set(e,at);last=Math.max(last,at);
+    strikes.push({actor,unit,at,index,pass,follow,event:e,origin:rose?.pos||currentWave?.pos});
+  }
+  // Attack data may describe an empty target tile or an evaded attack.
+  if(attack)for(const unit of opponents){
+    const miss=damageEvents.find(e=>e.类型==='闪避'&&e.目标===nameOf(unit));
+    if(!counts.has(nameOf(unit))&&(miss||!hits.length))strikes.push({actor:source,unit,at:impact,index:0,miss:!!miss});
+  }
+  const buffs=subjects.filter(u=>!attack||relevant.some(e=>e.目标===nameOf(u)&&
+    (['治疗','护盾','获得护盾'].includes(e.类型)||e.类型==='恢复'&&e.资源==='生命')));
+  if(!attack&&!buffs.length&&source&&!movement&&!marks.length)buffs.push(source);
+  const areas=cells.map(p=>typeof p==='string'?p.split(',').map(Number):p)
+    .map(p=>Array.isArray(p)?{列:p[0],行:p[1]}:p).filter(validCell);
+  if(!areas.length&&cast?.落点&&validCell(cast.落点))areas.push(cast.落点);
+  const counted=new Set(damageEvents);
+  const extras=events.filter(e=>!counted.has(e)&&e.类型!=='技能'&&!['伤害','治疗','获得护盾','护盾','恢复'].includes(e.类型));
+  const labelEvents=[...damageEvents,...extras];
+  const labels=combatLabels(labelEvents);
+  const perUnit=new Map();
+  for(const l of labels){
+    const e=labelEvents[l.eventIndex];
+    if(e?.类型==='护盾'&&['风障薄盾','绯幕风城'].includes(e.名称)&&
+      !hits.some(h=>h.目标===l.name)&&relevant.filter(v=>v.目标===l.name&&['护盾','获得护盾'].includes(v.类型)).length===1){
+      const prior=before.单位?.find(u=>nameOf(u)===l.name)?.护盾;
+      const now=units.get(l.name)?.护盾;
+      if(prior!=null&&now>0&&now>=prior){
+        l.text=now===prior?'护盾刷新':'护盾 +'+Math.round(now-prior);
+        if(now===prior)l.kind='status renewal';
+      }
+    }
+    l.at=timings.get(e)??(l.kind==='total'?(nextBeat.get(l.name)||last):e?.类型==='资源支付'?60:perUnit.get(l.name)??impact);
+    if(cast?.技能ID==='char-oshi-miyako-tailwind-shift'&&['恢复','护盾'].includes(e?.类型)){
+      const route=tracks.find(t=>nameOf(t.unit)===l.name);
+      if(route)l.at=Math.max(l.at,route.end);
+    }
+    perUnit.set(l.name,l.at);
+  }
+  // On a wind shift the old resource lane can cross the next row's face.
+  // Merge only the same recipient's simultaneous renewal and focus gain.
+  if(cast?.技能ID==='char-oshi-miyako-tailwind-shift'){
+    const renewal=labels.find(l=>l.kind==='status renewal');
+    if(renewal){
+      const i=labels.findIndex(l=>l.name===renewal.name&&l.at===renewal.at&&l.kind==='status resource'&&l.text.startsWith('专注 +'));
+      if(i>=0)renewal.text+=' · '+labels.splice(i,1)[0].text;
+    }
+  }
+  for(const u of ensemble){
+    labels.push({name:nameOf(u),text:'合演 +'+Math.round(100*u.nextBoost.bonus)+'%',kind:'status amber encore',at:impact,delay:0});
+  }
+  if(!source?.leading&&['kana-active-02','kana-active-05'].includes(cast?.技能ID)){
+    const n=cast.目标?.[0],u=units.get(n);
+    if(cast.技能ID==='kana-active-05'&&u?.nextBoost?.partner)
+      labels.push({name:n,text:'搭档 +'+Math.round(100*u.nextBoost.bonus)+'%',kind:'status amber encore',at:impact,delay:0});
+    if(cast.技能ID==='kana-active-02'&&u?.hesitation&&source?.tearTarget?.name===n)
+      labels.push({name:n,text:'迟疑',kind:'status hesitation',at:impact,delay:0});
+  }
+  if(cast?.技能ID==='char-oshi-ai-false-love')for(const n of cast.目标||[]){
+    const prior=before.单位?.find(u=>nameOf(u)===n);
+    const gain=Math.round(units.get(n)?.护盾-prior?.护盾);
+    if(gain>0&&!relevant.some(e=>e.目标===n&&['护盾','获得护盾'].includes(e.类型))){
+      meta.shield=true;
+      labels.push({name:n,text:'护盾 +'+gain,kind:'shield',at:impact,delay:0});
+    }
+  }
+  // Multi-hit statuses can repeat once per damage packet. Display one badge
+  // per target and keep one numeric entry per hit plus its final total.
+  const badges=new Map();
+  const visible=labels.filter(l=>{
+    if(!l.kind.startsWith("status"))return true;
+    const stagger=l.text.startsWith("失衡 +");
+    const id=l.name+"|"+(stagger?"失衡":l.text);
+    const previous=badges.get(id);
+    if(!previous){badges.set(id,l);return true}
+    if(stagger){
+      previous.text="失衡 +"+(Number(previous.text.slice(4))+Number(l.text.slice(4)));
+      previous.at=l.at;
+    }
+    return false;
+  });
+  strikes.sort((a,b)=>a.at-b.at);
+  const first=strikes.find(h=>!h.miss)?.at;
+  const end=Math.max(last,...tracks.map(t=>t.end),...marks.map(m=>m.at),...labels.map(l=>l.at))+(attack?1260:980);
+  const hold=hitstopDurations(tier,{automatic:source?.操控!=='是',fire:meta.element==='fire'});
+  const mirrors=(before.harunoMirrors||state.harunoMirrors||[]).filter(m=>m.turns>0);
+  const startCell=cast?.施术位置||source?.位置
+  const aid=[]
+  for(const e of events){
+    const kind=({'立镜':'mirror','展开花田':'flower','暖光锁血':'rescue'})[e.类型]
+    if(kind)aid.push({kind,who:e.行动者,target:e.目标,pos:e.位置,at:kind==='rescue'?(strikes.filter(h=>nameOf(h.unit)===e.目标).at(-1)?.at??impact):35,span:kind==='rescue'?580:510})
+  }
+  if(['char-iroha-pact-dividend','skill-iroha-please-senpai','char-yui-sunflower-rescue'].includes(skill.id))
+    aid.push({kind:role==='iroha'?'pact':'rescue',who:nameOf(source),target:role==='iroha'?source?.irohaSenpai:cast?.目标?.[0],at:30,span:510})
+  for(const h of strikes)if(role==='saki'){
+    const old=before.单位?.find(t=>nameOf(t)===nameOf(h.unit))
+    h.shatter=(old?.sakiFrostStacks||0)>(h.unit.sakiFrostStacks||0)&&!strikes.some(t=>t.unit===h.unit&&t.at>h.at)
+  }
+  const short=!aid.length&&quick&&!marks.length&&strikes.every(h=>h.at===impact)
+  const holdTime=first==null||gentle?0:short?Math.min(72,hold.freeze):hold.freeze
+  return {source,primary,units,meta,tracks,marks,strikes,buffs,areas,short,gentle,aid,startCell,mirrors,aimCell:cast?.落点,labels:visible,tier,movement,impact,first,
+    freeze:holdTime,declaration,duration:short?(meta.signature.grade==="basic"?880:1020):end+(first==null?0:hold.aftermath*.65)};
+}
+
+
 export class StageRenderer {
   constructor(canvas, {
     mapCanvas = null, mapFloats = null, duelStage = null, board = null, boardWrap = null,
     atlasManager = null, reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches || false,
-    speed = 1, skip = false, getUnitElement = null, getGroundPoint = null, worldCanvas = false,
+    speed = 1, skip = false, getUnitElement = null, getGroundPoint = null, getCellCorners = null, worldCanvas = false,
     effectAtlas = null
   } = {}) {
     this.canvas = canvas;
@@ -347,16 +699,31 @@ export class StageRenderer {
     this.effectAtlas = effectAtlas;
     this.reducedMotion = !!reducedMotion;
     this.speed = speed === 2 ? 2 : 1;
+    this.soundEnabled=true;this.soundLevel=.68;
     this.skip = !!skip;
     this.getUnitElement = getUnitElement;
     this.getGroundPoint = getGroundPoint;
+    this.getCellCorners = getCellCorners;
     this.worldCanvas = !!worldCanvas || mapCanvas?.dataset?.worldCanvas === 'true';
     this.current = null;
     this.pool = new ParticlePool(280);
     this.shatterPool = new ParticlePool(180);
-    this._lastFrameMs = 0;
+    // Allocate the board surface while portraits and scene assets load.
     this._resize = () => this.resize();
     this.resize();
+    // Compile the paths and gradients used by the first impact while the
+    // scene is loading. Clear in the same task, before the first paint.
+    const c=this.mapCtx;
+    if(this.worldCanvas&&!this.reducedMotion&&!this.skip&&c?.createRadialGradient&&c?.setLineDash){
+      const origin={x:54,y:104},target={x:180,y:120};
+      c.save();
+      this._drawProjectile(c,54,104,180,120,.68,palette.neutral,'neutral');
+      drawTacticalVfx(c,.38,{origin,targets:[target],meta:{element:'neutral'},board:true});
+      c.globalCompositeOperation='lighter';
+      this._drawThrust(c,50,104,190,132,.61,palette.neutral);
+      c.restore();
+      c.clearRect(0,0,this.mapWidth,this.mapHeight);
+    }
     if (typeof ResizeObserver !== 'undefined' && (canvas || mapCanvas)) {
       this.ro = new ResizeObserver(this._resize);
       if (canvas) this.ro.observe(canvas.parentElement || canvas);
@@ -365,10 +732,10 @@ export class StageRenderer {
   }
 
   resize() {
-    const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
+    const dpr = Math.min(this.worldCanvas ? this.eco ? .56 : clamp((this.boardWrap?.clientWidth||1600)/1600,.68,1) : 1.5, globalThis.devicePixelRatio || 1);
     if (this.worldCanvas && this.mapCanvas) {
-      this.mapCanvas.width = Math.max(1, Math.round(2000 * dpr));
-      this.mapCanvas.height = Math.max(1, Math.round(1400 * dpr));
+      if(this.mapCanvas.width!==Math.round(2000*dpr))this.mapCanvas.width=Math.round(2000*dpr);
+      if(this.mapCanvas.height!==Math.round(1400*dpr))this.mapCanvas.height=Math.round(1400*dpr);
       this.mapCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
     } else if (this.mapCanvas) {
       const r = this.mapCanvas.getBoundingClientRect();
@@ -386,20 +753,30 @@ export class StageRenderer {
     if (this.worldCanvas) { this.mapWidth = 2000; this.mapHeight = 1400; }
   }
 
-  setSpeed(value) { this.speed = Number(value) >= 2 ? 2 : 1; return this.speed; }
-  setSkip(value) { this.skip = !!value; }
-  setReducedMotion(value) { this.reducedMotion = !!value; }
+  setSpeed(value) { this.speed = Number(value) >= 2 ? 2 : 1; if(this.voice)this.voice.playbackRate=this.speed;return this.speed; }
+  setSkip(value) { this.skip = !!value; if(this.skip)this.finishAction?.(); }
+  setReducedMotion(value) { this.reducedMotion = !!value; if (this.reducedMotion) this.finishAction?.(); }
   setCropper(cropper) { this._cropper = cropper; }
   colors(element = 'neutral') { return palette[normalizeElement(element)] || palette.neutral; }
 
   async playMove({ event = {}, unit = null, board = this.board, zoom = 1, getGroundPoint = this.getGroundPoint, onMoveFrame = null } = {}) {
     const path = Array.isArray(event.路径) ? event.路径 : [];
     const node = unit && this.getUnitElement?.(unit.出场称呼);
-    if (!node || path.length < 2 || this.reducedMotion || this.skip) return;
+    if (!node || path.length < 2) return;
+    if (this.reducedMotion || this.skip) { this._setFoot({node},getGroundPoint?.(path.at(-1),unit)); return; }
     if (typeof getGroundPoint === 'function') {
       node.style.willChange = 'left, top';
-      for (let i = 1; i < path.length; i++) {
+      const role=unit.akaneAnalysis?.active?unit.akaneAnalysis.role:unit.档案ID
+      const trail=role==='char-oshi-frill'||role==='char-oshi-ruby'&&unit.starlight100>=2500
+      for (let i = 1; i < path.length && !this.skip && !this.reducedMotion; i++) {
         const a = path[i - 1], b = path[i], start = performance.now(), duration = 140 / this.speed;
+        if(trail&&node.parentNode&&node.ownerDocument){
+          const ghost=node.ownerDocument.createElement('span'),pos=getGroundPoint(a,unit)
+          ghost.className='step-trail '+(role.endsWith('ruby')?'pink':'violet')
+          ghost.style.left=pos.x+'px';ghost.style.top=pos.y+'px'
+          this.mapFloats?.append(ghost)
+          setTimeout(()=>ghost.remove(),640)
+        }
         await new Promise(resolve => {
           const tick = now => {
             const t = clamp((now - start) / duration, 0, 1), e = easeOut(t);
@@ -413,11 +790,12 @@ export class StageRenderer {
               node.dataset.worldY = String(point.y - hop);
               onMoveFrame?.(cell);
             }
-            if (t < 1) requestAnimationFrame(tick); else resolve();
+            if (t < 1 && !this.skip && !this.reducedMotion) requestAnimationFrame(tick); else resolve();
           };
           requestAnimationFrame(tick);
         });
       }
+      this._setFoot({node},getGroundPoint(path.at(-1),unit));
       node.style.willChange = '';
       return;
     }
@@ -460,7 +838,7 @@ export class StageRenderer {
   }
 
   async playTransformation({ unit = null, element = 'light', kind = '形态变化' } = {}) {
-    if (this.reducedMotion || this.skip) return;
+    if (this.reducedMotion || this.skip || this.destroyed) return;
     const useWorld = this.worldCanvas && this.mapCtx && this.mapCanvas;
     const c = useWorld ? this.mapCtx : this.ctx;
     const canvas = useWorld ? this.mapCanvas : this.canvas;
@@ -480,7 +858,8 @@ export class StageRenderer {
         const dt = (now - last) / 1000; last = now;
         const p = clamp((now - start) / duration);
         c.clearRect(0, 0, width, height);
-        this._drawActivationRing(c, x, y, Math.min(width, height) * (0.14 + p * 0.12), p, colors, 1 - p * 0.85);
+        c.save();c.translate(x,y+60);c.scale(1,.43);
+        this._drawActivationRing(c,0,0,48+p*40,p,colors,1-p*.85);c.restore();
         pool.step(dt);
         pool.draw(c);
         c.save(); c.globalCompositeOperation = 'lighter';
@@ -491,10 +870,10 @@ export class StageRenderer {
         c.fillRect(x - beamW / 2, y - height * 0.24, beamW, height * 0.32);
         c.font = `700 ${useWorld ? 30 : 16}px "Noto Sans SC", Georgia, serif`;
         c.textAlign = 'center'; c.fillStyle = colors[0]; c.globalAlpha = Math.sin(p * Math.PI);
-        c.shadowColor = colors[1]; c.shadowBlur = 14;
+        c.shadowColor = colors[1]; c.shadowBlur = 0;
         c.fillText(kind, x, Math.max(32, y - 54 - p * 22));
         c.restore();
-        if (p < 1 && !this.skip) requestAnimationFrame(tick);
+        if (p < 1 && !this.skip && !this.reducedMotion && !this.destroyed) requestAnimationFrame(tick);
         else { c.clearRect(0, 0, width, height); resolve(); }
       };
       requestAnimationFrame(tick);
@@ -504,51 +883,56 @@ export class StageRenderer {
   /** SAO signature polygon shatter dissolution when a unit is fatally defeated. */
   async playPolygonShatter(unit = null) {
     if (!unit || this.reducedMotion || this.skip) return;
-    const node = this.getUnitElement?.(unit.出场称呼);
-    node?.classList.add('shattering');
+    const victims=Array.isArray(unit)?unit:[unit];
     const useWorld = this.worldCanvas && this.mapCtx && this.mapCanvas;
     const c = useWorld ? this.mapCtx : this.ctx;
     if (!c) return;
     const width = useWorld ? 2000 : this.width || 600, height = useWorld ? 1400 : this.height || 360;
-    const x = Number(node?.dataset?.worldX) || width / 2;
-    const y = (Number(node?.dataset?.worldY) || height / 2) - (useWorld ? 95 : 40);
-    const colors = unit.阵营 === '敌方' ? ['#fff2f5', '#ff6e8a', '#942240'] : ['#f0ffff', '#78ecff', '#2c82b8'];
     this.shatterPool.clear();
-    const shards = unit.体型 === 2 ? 78 : 48;
-    for (let i = 0; i < shards; i++) {
-      const r1 = hash(i * 19.1 + 7), r2 = hash(i * 31.7 + 3), r3 = hash(i * 53.3 + 11);
-      const ox = (r1 - 0.5) * (useWorld ? 110 : 60);
-      const oy = (r2 - 0.5) * (useWorld ? 160 : 80);
-      this.shatterPool.spawn({
-        x: x + ox, y: y + oy,
-        vx: (r1 - 0.5) * (useWorld ? 220 : 120),
-        vy: -lerp(80, 260, r3),
-        drag: 0.96, gravity: -45,
-        maxLife: lerp(0.42, 0.72, r2),
-        size0: lerp(useWorld ? 10 : 5, useWorld ? 24 : 12, r1),
-        size1: 0.5,
-        rot: r3 * Math.PI * 2,
-        vrot: (r2 - 0.5) * 9,
-        alpha: 0.95,
-        c0: i % 3 === 0 ? colors[0] : colors[1],
-        c1: colors[2],
-        shape: 'shard'
-      });
+    for(const unit of victims){
+      const node=this.getUnitElement?.(unit.出场称呼);
+      if(!node)continue;
+      node.classList.add('shattering');
+      const x = Number(node.dataset.worldX);
+      const y = (Number(node?.dataset?.worldY) || height / 2) - (useWorld ? 95 : 40);
+      const colors = unit.阵营 === '敌方' ? ['#fff2f5', '#ff6e8a', '#942240'] : ['#f0ffff', '#78ecff', '#2c82b8'];
+      const shards = unit.体型 === 2 ? 78 : 48;
+      for (let i = 0; i < shards; i++) {
+        const r1 = hash(i * 19.1 + 7), r2 = hash(i * 31.7 + 3), r3 = hash(i * 53.3 + 11);
+        const ox = (r1 - 0.5) * (useWorld ? 110 : 60);
+        const oy = (r2 - 0.5) * (useWorld ? 160 : 80);
+        this.shatterPool.spawn({
+          x: x + ox, y: y + oy,
+          vx: (r1 - 0.5) * (useWorld ? 220 : 120),
+          vy: -lerp(80, 260, r3),
+          drag: 0.96, gravity: -45,
+          maxLife: lerp(0.42, 0.72, r2),
+          size0: lerp(useWorld ? 10 : 5, useWorld ? 24 : 12, r1),
+          size1: 0.5,
+          rot: r3 * Math.PI * 2,
+          vrot: (r2 - 0.5) * 9,
+          alpha: 0.95,
+          c0: i % 3 === 0 ? colors[0] : colors[1],
+          c1: colors[2],
+          shape: 'shard'
+        });
+      }
     }
-    const start = performance.now(), duration = 680 / this.speed;
+    const start = performance.now(), duration = 520 / this.speed;
     let last = start;
     await new Promise(resolve => {
       const tick = now => {
         const dt = (now - last) / 1000; last = now;
         const p = clamp((now - start) / duration);
         c.clearRect(0, 0, width, height);
-        this.shatterPool.step(dt);
+        this.shatterPool.step(dt*this.speed);
         this.shatterPool.draw(c);
-        if (p < 1 && !this.skip) requestAnimationFrame(tick);
+        if (p < 1 && !this.skip && !this.reducedMotion && !this.destroyed) requestAnimationFrame(tick);
         else { c.clearRect(0, 0, width, height); resolve(); }
       };
       requestAnimationFrame(tick);
     });
+    for(const u of victims)this.getUnitElement?.(nameOf(u))?.classList.remove("shattering");
   }
 
   playReinforcements(arrivals, state) {
@@ -607,7 +991,7 @@ export class StageRenderer {
 
   /** Curved tapered Bezier Ribbon Arc + spatial tear bright line. */
   _drawSlash(c, x0, y0, x1, y1, p, colors, segment = 0, total = 1) {
-    const startP = 0.36 + segment * (0.24 / Math.max(1, total));
+    const startP = 0.36;
     const local = clamp((p - startP) / 0.24);
     if (local <= 0 || p > 0.88) return;
     const fade = 1 - clamp((p - (startP + 0.16)) / 0.22);
@@ -623,7 +1007,7 @@ export class StageRenderer {
     const headT = easeOut(local);
     const tailT = Math.max(0, headT - 0.58);
     const steps = 16;
-    const maxW = (this.width || 600) * (0.024 + 0.014 * Math.sin(local * Math.PI));
+    const maxW = (this.width || 600) * (0.036 + 0.022 * Math.sin(local * Math.PI));
 
     const ptAt = t => {
       const mt = 1 - t;
@@ -669,12 +1053,21 @@ export class StageRenderer {
     const tip = ptAt(headT);
     const tail = ptAt(tailT);
     c.strokeStyle = '#ffffff';
-    c.globalAlpha = 0.92 * fade;
-    c.lineWidth = 2.2;
+    c.globalAlpha = 0.96 * fade;
+    c.lineWidth = 3.2;
     c.beginPath();
     c.moveTo(tail.x, tail.y);
     c.quadraticCurveTo(cx, cy, tip.x, tip.y);
     c.stroke();
+    const flareR = (26 + 18 * Math.sin(local * Math.PI)) * fade;
+    c.fillStyle = '#ffffff';
+    c.globalAlpha = 0.92 * fade;
+    c.beginPath();
+    c.moveTo(tip.x - flareR, tip.y); c.lineTo(tip.x, tip.y - flareR * 0.24);
+    c.lineTo(tip.x + flareR, tip.y); c.lineTo(tip.x, tip.y + flareR * 0.24); c.closePath(); c.fill();
+    c.beginPath();
+    c.moveTo(tip.x, tip.y - flareR); c.lineTo(tip.x + flareR * 0.24, tip.y);
+    c.lineTo(tip.x, tip.y + flareR); c.lineTo(tip.x - flareR * 0.24, tip.y); c.closePath(); c.fill();
     c.restore();
   }
 
@@ -761,59 +1154,50 @@ export class StageRenderer {
   }
 
   /** Ranged / Arcane trajectory beam + unfolding impact magic circle + energy pillar. */
-  _drawProjectile(c, x0, y0, x1, y1, p, colors, element, segment = 0) {
-    const startP = 0.24 + segment * 0.07;
-    const t = clamp((p - startP) / 0.38);
-    if (t > 0 && p <= 0.74) {
-      const e = easeInOut(t);
-      const ctrlY = Math.min(y0, y1) - (segment % 2 === 0 ? 48 : -28);
-      const mt = 1 - e;
-      const x = mt * mt * x0 + 2 * mt * e * ((x0 + x1) * 0.5) + e * e * x1;
-      const y = mt * mt * y0 + 2 * mt * e * ctrlY + e * e * y1;
-      const tx = 2 * mt * ((x0 + x1) * 0.5 - x0) + 2 * e * (x1 - (x0 + x1) * 0.5);
-      const ty = 2 * mt * (ctrlY - y0) + 2 * e * (y1 - ctrlY);
-      const angle = Math.atan2(ty, tx);
-      const size = 8 + (this.width || 600) * 0.013;
-
-      c.save();
-      c.translate(x, y); c.rotate(angle);
-      c.globalCompositeOperation = 'lighter';
-      const grad = c.createLinearGradient(-size * 5.2, 0, size * 1.4, 0);
-      grad.addColorStop(0, `${colors[2]}00`);
-      grad.addColorStop(0.55, colors[1]);
-      grad.addColorStop(1, '#ffffff');
-      c.fillStyle = grad;
-      c.beginPath(); c.ellipse(-size * 1.6, 0, size * 4.2, size * 0.38, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#ffffff';
-      c.beginPath(); c.arc(0, 0, size * 0.62, 0, Math.PI * 2); c.fill();
-      c.restore();
-    }
-    if (p >= 0.54) {
-      const u = clamp((p - 0.54) / 0.42);
-      const fade = 1 - u;
-      const r = (this.width || 600) * (0.05 + 0.13 * easeOut(u));
-      c.save();
-      c.translate(x1, y1 + 32);
-      c.scale(1, 0.36);
-      this._drawActivationRing(c, 0, 0, r, u * 1.5, colors, fade);
-      c.restore();
-      if (element !== 'neutral') {
-        c.save();
-        c.globalCompositeOperation = 'lighter';
-        const pw = r * 0.62 * (1 - u * 0.45);
-        const pg = c.createLinearGradient(x1, y1 - r * 2.4, x1, y1 + 42);
-        pg.addColorStop(0, `${colors[0]}00`);
-        pg.addColorStop(0.45, `${colors[1]}aa`);
-        pg.addColorStop(1, `${colors[0]}ee`);
-        c.fillStyle = pg; c.globalAlpha = fade * 0.68;
-        c.fillRect(x1 - pw / 2, y1 - r * 2.4, pw, r * 2.4 + 42);
-        c.restore();
+  _drawProjectile(c,x0,y0,x1,y1,p,colors,element,segment=0,role='') {
+    if(p<=0||p>=1)return;
+    const dx=x1-x0,dy=y1-y0,dist=Math.hypot(dx,dy);
+    const arc=(role==='ryo'?8:Math.min(90,dist*.2))*(segment%2?-.55:1);
+    const point=t=>[x0+dx*t,y0+dy*t-arc*Math.sin(t*Math.PI)];
+    const [x,y]=point(p);
+    c.save();
+    c.lineCap='round';
+    const tail=Math.min(.66,158/Math.max(1,dist));
+    const [tx,ty]=point(Math.max(0,p-tail));
+    const gradient=c.createLinearGradient(tx,ty,x,y);
+    gradient.addColorStop(0,colors[1]+'00');gradient.addColorStop(.68,colors[1]);gradient.addColorStop(1,colors[0]);
+    const strings=role==='hitori'?3:1;
+    for(let i=0;i<strings;i++){
+      c.beginPath();
+      for(let j=0;j<=16;j++){
+        const t=Math.max(0,p-tail*j/16),[a,b]=point(t);
+        const offset=role==='hitori'?(i-1)*12*Math.sin(j*.65):element==='lightning'?6*Math.sin(j*26+p*14):0;
+        c.lineTo(a,b+(j?offset:0));
       }
+      c.save();c.globalCompositeOperation='lighter';c.strokeStyle=colors[2]||colors[1];c.globalAlpha=0.45;c.lineWidth=strings>1?9:18;c.stroke();c.restore();
+      c.strokeStyle=gradient;c.lineWidth=strings>1?4.5:9;c.stroke();
+      c.save();c.globalCompositeOperation='lighter';c.strokeStyle='#ffffff';c.globalAlpha=0.88;c.lineWidth=strings>1?1.8:3.2;c.stroke();c.restore();
     }
+    c.translate(x,y);c.rotate(Math.atan2(dy-arc*Math.PI*Math.cos(p*Math.PI),dx));
+    c.save();c.globalCompositeOperation='lighter';const headGlow=c.createRadialGradient(0,0,2,0,0,30);headGlow.addColorStop(0,'#ffffff');headGlow.addColorStop(0.45,colors[0]);headGlow.addColorStop(1,colors[1]+'00');c.fillStyle=headGlow;c.beginPath();c.arc(0,0,30,0,Math.PI*2);c.fill();c.restore();
+    c.strokeStyle=colors[1];c.fillStyle=colors[0];c.lineWidth=2;
+    if(role==='ryo'){
+      c.fillRect(-55,-1.7,54,3.4);
+      c.beginPath();c.moveTo(14,0);c.lineTo(-12,7);c.lineTo(-6,0);c.lineTo(-12,-7);c.closePath();c.fill();
+    }else if(role==='utaha'||role==='akane'){
+      c.rotate(p*4);c.fillRect(-9,-13,18,26);c.strokeRect(-9,-13,18,26);
+      c.fillStyle=colors[1];
+      for(let i=-1;i<2;i++)c.fillRect(-6,i*5,12,1.6);
+    }else{
+      c.beginPath();c.ellipse(0,0,14,8,0,0,2*Math.PI);c.fill();c.stroke();
+      c.beginPath();c.ellipse(0,0,6,15,p*4,0,2*Math.PI);c.stroke();
+    }
+    c.restore();
   }
 
+
   _drawElement(c, x, y, p, meta, seed = 1) {
-    const colors = this.colors(meta.element), t = clamp((p - .58) / .38);
+    const colors = resolveVfxPalette(meta), t = clamp((p - .58) / .38);
     if (t <= 0) return;
     const radius = (this.width || 600) * (.04 + .14 * easeOut(t)) * meta.intensity;
     const fade = 1 - t;
@@ -872,496 +1256,590 @@ export class StageRenderer {
     c.restore();
   }
 
-  drawMapEffect(p, { cells = [], board = this.board, source = null, targets = [], meta = {}, label = '' } = {}) {
-    const c = this.mapCtx, canvas = this.mapCanvas;
-    if (!c || !canvas || !board) return;
-    const color = this.colors(meta.element);
-    const mapCells = [];
-    for (const cell0 of cells || []) {
-      const point = typeof cell0 === 'string' ? cell0.split(',').map(Number) : [cell0.列, cell0.行];
-      const node = board.querySelector?.(`.tile[data-col="${point[0]}"][data-row="${point[1]}"]`);
-      if (!node) continue;
-      const raw = node.getAttribute?.('points');
-      if (raw) {
-        const points = raw.trim().split(/\s+/).map(pair => pair.split(',').map(Number)).filter(pair => pair.length === 2 && pair.every(Number.isFinite));
-        if (points.length >= 3) mapCells.push(points);
-      } else {
-        const box = node.getBoundingClientRect?.();
-        if (box) mapCells.push([[box.left, box.top], [box.right, box.top], [box.right, box.bottom], [box.left, box.bottom]]);
-      }
-    }
-    const alpha = clamp(Math.sin(Math.PI * p) * .72 + .14);
-    c.save();
-    c.globalCompositeOperation = 'lighter';
-    for (const points of mapCells) {
-      c.beginPath(); c.moveTo(points[0][0], points[0][1]);
-      for (let i = 1; i < points.length; i++) c.lineTo(points[i][0], points[i][1]);
-      c.closePath();
-      c.fillStyle = `${color[1]}${Math.round(alpha * 56).toString(16).padStart(2, '0')}`;
-      c.strokeStyle = `${color[0]}${Math.round(alpha * 220).toString(16).padStart(2, '0')}`;
-      c.lineWidth = 1.6 + p * 1.4; c.fill(); c.stroke();
-    }
-    const worldCenter = unitRef => {
-      const name = typeof unitRef === 'string' ? unitRef : (unitRef?.出场称呼 || unitRef?.name);
-      const node = name && this.getUnitElement?.(name);
-      if (!node) return null;
-      const x = Number(node.dataset.worldX), y = Number(node.dataset.worldY);
-      return Number.isFinite(x) && Number.isFinite(y) ? { x, y: y - 12 } : null;
+  // Project and cache the geometry before the first animation frame.
+  _prepareBoard(plan, board) {
+    const project=(p,u=null)=>{
+      if(!validCell(p))return null;
+      const pos=this.getGroundPoint?.(p,u);
+      if(!pos || !Number.isFinite(pos.x+pos.y))return null;
+      const width=this.getGroundPoint?.({...p,列:p.列+1},u)?.x-pos.x || 145;
+      const depth=this.getGroundPoint?.({...p,行:p.行+.5},u)?.y-pos.y || 44;
+      return {...pos,scale:clamp(width/145,.73,1.34),tilt:clamp(1.45*depth/width,.31,.51)};
     };
-    const a = worldCenter(source), t = targets.map(worldCenter).filter(Boolean);
-    if (a && t.length) {
-      c.strokeStyle = `${color[1]}${Math.round(alpha * 190).toString(16).padStart(2, '0')}`;
-      c.lineWidth = 4; c.setLineDash([14, 10]); c.beginPath(); c.moveTo(a.x, a.y);
-      for (const q of t) c.lineTo(q.x, q.y);
-      c.stroke(); c.setLineDash([]);
+    const models=new Map();
+    for(const u of plan.units.values()){
+      const node=this.getUnitElement?.(nameOf(u));
+      const foot=project(u.位置,u);
+      if(!foot)continue;
+      const art=node?.querySelector('.figure-art'),image=art?.querySelector('img');
+      const height=parseFloat(node?.style.height)||160*foot.scale;
+      models.set(u,{node,art,image,foot,point:foot,height,unit:u});
     }
-    if (label && p > .55) {
-      c.font = '700 30px "Noto Sans SC", Georgia, serif'; c.textAlign = 'center'; c.fillStyle = color[0];
-      c.shadowColor = color[1]; c.shadowBlur = 14; c.fillText(label, 1000, 220); c.shadowBlur = 0;
-    }
-    c.restore();
-
-    // Tactical VFX is decorative only: preserve the map highlights when motion is reduced or no canvas is available.
-    const prefersReducedMotion = this.reducedMotion || this.skip ||
-      globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-    if (!prefersReducedMotion && c && canvas) {
-      const centerOf = cell => {
-        if (typeof cell === 'string' && !/^\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*$/.test(cell)) {
-          return worldCenter(cell);
-        }
-        if (cell && typeof cell === 'object' && (cell.出场称呼 || cell.name)) {
-          const unitPoint = worldCenter(cell);
-          if (unitPoint) return unitPoint;
-        }
-        const pt = typeof cell === 'string'
-          ? cell.split(',').map(Number)
-          : [cell?.列 ?? cell?.col ?? cell?.位置?.列, cell?.行 ?? cell?.row ?? cell?.位置?.行];
-        if (!pt.every(Number.isFinite)) return null;
-        const el = board.querySelector?.(`.tile[data-col="${pt[0]}"][data-row="${pt[1]}"]`);
-        if (!el?.getBoundingClientRect || !canvas.getBoundingClientRect) return null;
-        const r = el.getBoundingClientRect(), br = canvas.getBoundingClientRect();
-        return { x: r.left - br.left + r.width / 2, y: r.top - br.top + r.height / 2 };
-      };
-      const vfxOrigin = source ? centerOf(source) : null;
-      const vfxTargets = (targets?.length ? targets : cells || []).map(centerOf).filter(Boolean);
-      const rawSkill = meta?.raw || {};
-      const rawEffects = Array.isArray(rawSkill.效果) ? rawSkill.效果 : [];
-      const effectText = rawEffects.map(effect => [
-        effect?.类型, effect?.伤害类型, effect?.元素, effect?.状态?.名称,
-        effect?.状态名称, effect?.效果, effect?.说明
-      ].filter(Boolean).join(' ')).join(' ');
-      const vfxMeta = {
-        ...meta,
-        // A neutral skill inherits a detectable character affinity when one is available.
-        element: meta?.element && meta.element !== 'neutral'
-          ? meta.element
-          : (rawSkill?.元素 || rawSkill?.属性 || source?.element || source?.属性 || source?.magicElement || ''),
-        label,
-        skillName: meta?.name || rawSkill?.名称 || '',
-        用途: rawSkill?.用途 || meta?.用途 || '',
-        effect: [meta?.effect || '', effectText].filter(Boolean).join(' '),
-        tags: [
-          ...(Array.isArray(rawSkill?.属性标签) ? rawSkill.属性标签 : []),
-          ...(Array.isArray(rawSkill?.tags) ? rawSkill.tags : []),
-          ...(Array.isArray(source?.属性标签) ? source.属性标签 : []),
-          ...(Array.isArray(source?.tags) ? source.tags : [])
-        ],
-        vfxKind: rawSkill?.vfxKind || rawSkill?.kind || meta?.vfxKind
-      };
-      drawTacticalVfx(c, p, { origin: vfxOrigin, targets: vfxTargets, meta: vfxMeta, source, atlas: this.effectAtlas });
-    }
-  }
-
-  drawDuel(p, opts = {}) {
-    const c = this.ctx; if (!c) return;
-    const w = this.width || 600, h = this.height || 360;
-    const meta = opts.meta || parseSkillMetadata(opts.skill || {}, opts.source || {});
-    const colors = this.colors(meta.element);
-    const x0 = w * .26, y0 = h * .56, x1 = w * .73, y1 = h * .48;
-    const now = typeof performance !== 'undefined' ? performance.now() : 0;
-    const dt = this._lastFrameMs ? clamp((now - this._lastFrameMs) / 1000, 0.004, 0.04) : 0.016;
-    this._lastFrameMs = now;
-
-    c.clearRect(0, 0, w, h);
-    if (meta.atlasGroup && this.atlas) {
-      const frame = Math.floor(clamp(p) * 12);
-      this.atlas.drawFrame(c, meta.atlasGroup, frame, (x0 + x1) / 2, (y0 + y1) / 2, Math.min(w, h) * .6, Math.min(w, h) * .6, { colors, alpha: clamp(1 - Math.abs(p - .62) * 1.4) });
-    }
-
-    const charge = clamp(p / .42), impact = clamp((p - .58) / .16), after = clamp((p - .72) / .28);
-
-    if (p < .56) {
-      const ringR = Math.min(w, h) * (0.08 + 0.12 * easeOut(charge));
-      const alpha = p < .42 ? charge : 1 - clamp((p - .42) / .14);
-      this._drawActivationRing(c, x0, y0, ringR, p, colors, alpha);
-    }
-
-    for (let i = 0; i < meta.segments; i++) {
-      if (meta.weapon === 'slash') this._drawSlash(c, x0, y0, x1, y1, p, colors, i, meta.segments);
-      else if (meta.weapon === 'thrust') this._drawThrust(c, x0, y0, x1, y1, p, colors, i);
-      else if (meta.weapon === 'impact') this._drawImpact(c, x0, y0, x1, y1, p, colors, meta, (opts.seed || 1) + i * 7);
-      else this._drawProjectile(c, x0, y0, x1, y1, p, colors, meta.element, i);
-    }
-
-    if (p >= .58) {
-      c.save(); c.globalCompositeOperation = 'lighter';
-      const radius = 16 + easeOut(impact) * Math.min(w, h) * (.26 + meta.intensity * .09);
-      c.strokeStyle = colors[0];
-      c.globalAlpha = clamp(1 - impact);
-      c.lineWidth = 2.5 + meta.intensity * 3.2;
-      c.beginPath(); c.arc(x1, y1, radius, 0, Math.PI * 2); c.stroke();
-      c.restore();
-      this._drawElement(c, x1, y1, p, meta, opts.seed || 1);
-    }
-
-    if (!this.reducedMotion && !this.skip) {
-      this.pool.step(dt * this.speed);
-      this.pool.draw(c);
-    }
-
-    if (p >= .6 && p < .71) {
-      c.save();
-      c.fillStyle = `rgba(255,255,255,${(1 - impact) * (meta.critical ? .32 : .20)})`;
-      c.fillRect(0, 0, w, h);
-      c.restore();
-    }
-
-    if (p >= .58 && p < .96) {
-      c.save();
-      c.font = `700 ${Math.max(16, Math.min(32, w * .044))}px "Noto Sans SC", Georgia, serif`;
-      c.textAlign = 'center'; c.fillStyle = colors[0]; c.shadowColor = colors[1]; c.shadowBlur = 18;
-      c.fillText(meta.name, w / 2, h * (.20 - after * .03));
-      c.shadowBlur = 0;
-      if (meta.critical) { c.font = '800 13px "JetBrains Mono", ui-monospace, monospace'; c.fillStyle = '#ffe394'; c.fillText('CRITICAL · 暴击', w / 2, h * .26); }
-      else if (meta.criticalRate > 0) { c.font = '700 11px "JetBrains Mono", ui-monospace, monospace'; c.fillText(`暴击率 ${Math.round(meta.criticalRate * 100)}%`, w / 2, h * .26); }
-      if (meta.control) { c.font = '700 11px system-ui'; c.fillText('控制', w / 2, h * .30); }
-      c.restore();
-    }
-    if (meta.segments > 1 && p > .46 && p < .88) {
-      c.save();
-      c.font = '700 13px "JetBrains Mono", ui-monospace, monospace'; c.fillStyle = colors[0]; c.textAlign = 'center';
-      c.fillText(`${Math.min(meta.segments, Math.floor((p - .46) / .36 * meta.segments) + 1)} / ${meta.segments} HIT`, w / 2, h * .86);
-      c.restore();
-    }
-  }
-
-  _buildEyeCrop(record, label) {
-    const width = Number(record?.width) || 1, height = Number(record?.height) || 1;
-    const holder = document.createElement('span'); holder.className = 'cutin-half';
-    if (record?.src) {
-      const region = record.eye || [.18, .22, .64, .12];
-      const crop = this._cropper?.cropSvg || this._cropper;
-      if (typeof crop === 'function') {
-        holder.innerHTML = crop({ src: record.src, sourceWidth: width, sourceHeight: height, region,
-          label: `${label}眼部 Cut-in`, className: 'portrait-crop', fit: 'meet' });
-      } else {
-        const img = document.createElement('img'); img.src = record.src; img.alt = `${label}眼部`; holder.append(img);
+    plan.models=models;
+    const aim=plan.aimCell||plan.areas[Math.floor(plan.areas.length/2)];
+    plan.aim=project(aim);
+    plan.colors=resolveVfxPalette(plan.meta,plan.source);
+    const start=plan.startCell
+    const skillKey=plan.meta.skillId
+    if(skillKey==='ult-shizuka-haymaker'&&start&&aim){
+      const dx=aim.列-start.列,dy=aim.行-start.行
+      const x=Math.abs(dx)>=Math.abs(dy)?(Math.sign(dx)||1):0,y=x?0:Math.sign(dy)
+      plan.axis=[]
+      for(let d=1;d<=3;d++){
+        const row=[-1,0,1].map(k=>({列:start.列+x*d-y*k,行:start.行+y*d+x*k}))
+        if(!validCell(row[1])||row[1].列>8||row[1].行>8)break
+        plan.axis.push(row.map(q=>validCell(q)&&q.列<=8&&q.行<=8?project(q):null))
+        for(const q of row)if(validCell(q)&&q.列<=8&&q.行<=8&&!plan.areas.some(p=>same(p,q)))plan.areas.push(q)
       }
     }
-    return holder;
+    for(const cue of plan.aid){
+      cue.from=models.get(plan.units.get(cue.who))?.point
+      cue.to=project(cue.pos)||models.get(plan.units.get(cue.target))?.point||plan.aim
+    }
+
+    plan.polygons=[];
+    for(const cell of plan.areas){
+      const corners=this.getCellCorners?.(cell);
+      if(corners)plan.polygons.push(corners);
+      else{
+        const points=board?.querySelector?.('.tile[data-col="'+cell.列+'"][data-row="'+cell.行+'"]')?.getAttribute('points');
+        if(points)plan.polygons.push(points.trim().split(/\s+/).map(t=>{const [x,y]=t.split(',').map(Number);return {x,y}}));
+      }
+    }
+    for(const t of plan.tracks){
+      t.model=models.get(t.unit);
+      t.points=t.path.map(p=>project(p,t.unit)).filter(Boolean);
+      if(t.model&&t.points.length)t.model.point=t.points[0];
+    }
+    for(const hit of plan.strikes){
+      const actor=hit.actor, target=models.get(hit.unit);
+      hit.attacker=models.get(actor);
+      hit.target=target;
+      const isOther=actor!==plan.source;
+      const meta={...plan.meta};
+      if(isOther){
+        meta.skillId='';meta.raw={};meta.ultimate=false;
+        meta.signature=signatureFor(actor,meta);
+        meta.weapon=actor?.eririColor?'ranged':'thrust';
+        meta.element=normalizeElement(hit.event?.元素);
+      }
+      const close=['slash','thrust','impact'].includes(meta.weapon)&&!(meta.ultimate&&meta.range>=3&&plan.areas.length>1);
+      hit.ranged=!plan.axis&&!hit.pass && (actor?.eririColor||!close||meta.weapon==='ranged'||/飞刃/.test(hit.event?.技能名称));
+      meta.vfxKind=hit.ranged?'ranged':'melee';
+      hit.meta=meta;
+      hit.lunge=hit.follow||hit.unit===plan.primary&&hit.index===0;
+      hit.colors=actor?.eririColor?['#fff5de',pigment[actor.eririColor]||'#54caff','#405891']:resolveVfxPalette(meta,actor);
+      hit.origin=project(hit.origin);
+      if(actor===plan.source&&hit.ranged&&plan.mirrors.length&&start){
+        const dest=hit.unit.位置,dx=dest.列-start.列,dy=dest.行-start.行,len=dx*dx+dy*dy
+        if(len&&(Math.abs(dx)+Math.abs(dy)>=2||meta.range>=2)){
+          hit.refracted=plan.mirrors.map(m=>{
+            const x=m.列-start.列,y=m.行-start.行,k=clamp((x*dx+y*dy)/len)
+            return {m,k,off:Math.hypot(x-k*dx,y-k*dy)}
+          }).filter(q=>q.off<=.58).sort((a,b)=>a.k-b.k).map(q=>project(q.m)).filter(Boolean)
+        }
+      }
+
+      hit.reach=plan.short?plan.impact:hit.follow?240:hit.ranged?420:280;
+    }
+    for(const mark of plan.marks){
+      mark.point=project(mark.pos);mark.previous=project(mark.from);
+    }
+    plan.buffs=plan.buffs.map(u=>models.get(u)).filter(Boolean);
+    plan.buffMeta={...plan.meta,kind:'support',vfxKind:'buff'};
+    plan.affected=[...new Set(plan.strikes.flatMap(h=>[h.attacker,h.target]).concat(plan.tracks.map(t=>t.model),models.get(plan.source)).filter(Boolean))];
+    for(const model of plan.affected)model.node?.classList.add('board-performing');
   }
 
-  showDuel({ source, target, targets = null, sourcePortrait = null, targetPortrait = null, targetPortraits = [], meta = {} } = {}) {
-    if (!this.duelStage || typeof document === 'undefined') return;
-    const root = this.duelStage;
-    root.hidden = false;
-    this.resize();
-    root.classList.remove('hit', 'shake', 'self', 'lifted', 'from-map', 'to-map', 'zoom-punch', 'hitstop-chroma');
-    root.classList.add('enter');
-    root.dataset.faction = source?.阵营 === '敌方' ? 'enemy' : 'ally';
-    const actorBox = root.querySelector('#duelActor');
-    const targetsBox = root.querySelector('#duelTargets');
-    const eyes = root.querySelector('#eyes');
-    const title = root.querySelector('#duelName');
-    const actorName = root.querySelector('#duelActorName');
-    const slash = root.querySelector('#slash');
-    const bg = root.querySelector('.duel-bg');
-    if (bg && this.sceneBackground && !bg.src) bg.src = this.sceneBackground;
+  _setFoot(model,point) {
+    const node=model?.node;
+    if(!model||!point)return;
+    model.point=point;
+    if(!node)return;
+    node.style.left=point.x+'px'; node.style.top=point.y+'px';
+    node.style.zIndex=String(Math.round(point.y));
+    node.dataset.worldX=point.x; node.dataset.worldY=point.y;
+  }
 
-    if (actorBox) {
-      actorBox.classList.remove('lunge');
-      actorBox.innerHTML = '';
-      const img = document.createElement('img');
-      img.alt = source?.出场称呼 || '发起方';
-      if (sourcePortrait?.src) img.src = sourcePortrait.src;
-      img.onerror = () => { img.style.visibility = 'hidden'; };
-      actorBox.append(img);
+  _movePieces(c,plan,time) {
+    for(const t of plan.tracks){
+      if(!t.model||t.points.length<2)continue;
+      const {points,model}=t;
+      const head=clamp((time-t.start)/t.step,0,points.length-1);
+      const i=Math.min(Math.floor(head),points.length-2), a=points[i], b=points[i+1], k=head-i;
+      const point={...b,x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k)};
+      this._setFoot(model,point);
+      const fade=1-clamp((time-t.end)/235);
+      if(t.unit===plan.source)drawBoardTrail(c,points,head,plan.meta.signature?.role,plan.colors,fade,model.image,model.height);
     }
+  }
 
-    const allTargets = Array.isArray(targets) && targets.length ? targets : target ? [target] : [];
-    if (targetsBox) {
-      targetsBox.classList.remove('hurt');
-      targetsBox.innerHTML = '';
-      targetsBox.classList.toggle('many', allTargets.length > 2);
-      allTargets.forEach((unit, i) => {
-        const rec = targetPortraits[i] || targetPortrait || null;
-        const box = document.createElement('div');
-        box.className = `duel-target-slot duel-unit ${unit?.阵营 === '己方' ? 'ally' : 'enemy'} ${livingUnit(unit) ? (meta.healing ? '' : 'damaged') : 'ko'}`;
-        const img = document.createElement('img');
-        img.alt = unit?.出场称呼 || '目标方';
-        if (rec?.src) img.src = rec.src;
-        img.onerror = () => { img.style.visibility = 'hidden'; };
-
-        const max = Math.max(1, Number(unit?.当前数值?.最大生命 || unit?.常态数值?.最大生命 || 1));
-        const cur = Math.max(0, Number(unit?.当前资源?.生命) || 0);
-        const pct = clamp(cur / max * 100, 0, 100);
-        const hp = document.createElement('div'); hp.className = 'duel-health';
-        const nameRow = document.createElement('div'); nameRow.className = 'duel-target-name';
-        nameRow.innerHTML = `<span>${unit?.出场称呼 || '目标'}</span><span>${Math.round(cur)} / ${Math.round(max)}</span>`;
-        const barWrap = document.createElement('div'); barWrap.className = 'gauge-bar';
-        const trail = document.createElement('span'); trail.className = 'gauge-trail'; trail.style.width = `${Math.min(100, pct + 18).toFixed(1)}%`;
-        const bar = document.createElement('i'); bar.style.width = `${pct.toFixed(1)}%`;
-        barWrap.append(trail, bar);
-        hp.append(nameRow, barWrap);
-        box.append(img, hp);
-        targetsBox.append(box);
-        globalThis.requestAnimationFrame?.(() => { trail.style.width = `${pct.toFixed(1)}%`; });
+  _weapon(c,h,time,plan) {
+    const dt=(time-h.at)*(plan.short&&time>h.at? (h.meta.signature.grade==="basic"?4.1:3.4):1), b=h.target.point, attacker=h.attacker;
+    const a=h.origin||attacker?.point||b;
+    const s=b.scale, dir=a.x<=b.x?1:-1;
+    const height=h.target.height*.38;
+    const tx=b.x, ty=b.y-height;
+    const u=clamp(1+dt/h.reach);
+    if(h.ranged&&attacker && !h.origin){
+      if(dt<0&&!h.refracted?.length){
+        this._drawProjectile(c,a.x+dir*attacker.height*.17,a.y-attacker.height*.53,
+          tx,ty,u,h.colors,h.meta.element,h.index,h.meta.signature?.role);
+      }
+    }else if(!h.origin){
+      const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+      const reach=Math.max(0,len-57*s);
+      const f=dt<0?easeInOut(u):1-easeInOut(dt/220);
+      const advance=reach*f;
+      if(attacker?.art&&!plan.axis&&h.lunge&&!h.pass&&!plan.tracks.some(t=>t.unit===h.actor)){
+        const x=advance*dx/len,y=advance*dy/len-Math.sin(f*Math.PI)*11;
+        attacker.art.style.transform='translate('+x+'px,'+y+'px) rotate('+(dir*f*8)+'deg)';
+      }
+      const x0=tx-dir*92*s, y0=ty+(h.index%2?-42:40)*s;
+      const p=.36+u*.22+Math.max(0,dt)/700;
+      c.save();c.translate(tx,ty);c.scale(dir*s,s);
+      if(h.meta.weapon==='thrust'){
+        this._drawThrust(c,-100,(h.index%2?36:-34),55,h.index%2?-20:20,p,h.colors);
+      }else if(h.meta.weapon==='impact'){
+        this._drawImpact(c,-80,-54,0,18,p,h.colors,h.meta,h.index+3);
+      }else{
+        this._drawSlash(c,(x0-tx)*dir/s,(y0-ty)/s,68,h.index%2?43:-43,p,h.colors,h.index%2,1);
+      }
+      c.restore();
+    }
+    if(dt<0||h.miss)return;
+    const phase=clamp((dt+36)/980);
+    if(!h.index||h.follow||h.pass||h.origin||h.meta.ultimate&&h===plan.strikes.at(-1)){
+      drawTacticalVfx(c,phase,{origin:a,targets:[b],source:h.actor,meta:h.meta,scale:s*1.25,board:true});
+      if(dt<880){
+        const sw=clamp(dt/880), swFade=1-sw;
+        c.save();c.globalCompositeOperation='lighter';
+        c.translate(b.x,b.y);c.scale(s,s*(b.tilt||0.42));
+        c.strokeStyle=h.colors[1];c.lineWidth=5*swFade+1.5;c.globalAlpha=0.85*swFade;
+        c.beginPath();c.arc(0,0,22+110*easeOut(sw),0,Math.PI*2);c.stroke();
+        c.strokeStyle='#ffffff';c.lineWidth=2.5*swFade;c.globalAlpha=0.75*swFade;
+        c.beginPath();c.arc(0,0,12+68*easeOut(sw),0,Math.PI*2);c.stroke();
+        c.restore();
+        if(dt<360&&!plan.gentle){
+          const fl=1-dt/360, fr=52*s*(0.5+0.7*fl);
+          c.save();c.globalCompositeOperation='lighter';c.translate(tx,ty);c.fillStyle='#ffffff';c.globalAlpha=0.9*fl;
+          c.beginPath();c.moveTo(-fr,0);c.lineTo(0,-fr*0.2);c.lineTo(fr,0);c.lineTo(0,fr*0.2);c.closePath();c.fill();
+          c.beginPath();c.moveTo(0,-fr);c.lineTo(fr*0.2,0);c.lineTo(0,fr);c.lineTo(-fr*0.2,0);c.closePath();c.fill();
+          c.restore();
+        }
+      }
+      if(h.meta.element!=='neutral'&&dt<860){
+        c.save();c.translate(tx,ty);c.scale(.95*s,.95*s);
+        this._drawElement(c,0,0,.58+dt/1650,h.meta,h.index+7);c.restore();
+      }
+    }
+    if(!h.fired){
+      h.fired=true;
+      this.pool.burst(tx,ty,plan.strikes.length>8?16:h.meta.critical?44:28,h.colors,{
+        speedMin:110,speedMax:430,sizeMin:3,sizeMax:8,gravity:120,lifeMin:0.52,lifeMax:1.12,
+        shape:h.meta.element==='ice'?'shard':'spark',seed:plan.seed+h.index*11+tx
       });
+      if(h.unit===plan.primary)this._showDuelFeedback(h,time);
     }
+    this._hitFeedback(dt,h,plan.tier,dir);
+  }
 
-    if (eyes) {
-      eyes.innerHTML = '';
-      eyes.classList.toggle('dual', !!target);
-      eyes.append(this._buildEyeCrop(sourcePortrait, source?.出场称呼 || '发起方'));
-      if (target) eyes.append(this._buildEyeCrop(targetPortrait || targetPortraits[0], target?.出场称呼 || '目标方'));
+  drawMapEffect(time, plan) {
+    const c=this.mapCtx;
+    if(!c)return;
+    c.clearRect(0,0,this.mapWidth||this.mapCanvas.width,this.mapHeight||this.mapCanvas.height);
+    const {meta,impact,colors}=plan;
+    const soft=meta.kind!=='attack';
+    const alpha=clamp((time-32)/185)*(1-clamp((time-impact-180)/540));
+    if(alpha>0&&plan.polygons.length){
+      c.save();c.lineWidth=2.2;c.strokeStyle=colors[1];c.fillStyle=colors[1];
+      c.beginPath();
+      for(const pts of plan.polygons){
+        c.moveTo(pts[0].x,pts[0].y);
+        for(let i=1;i<pts.length;i++)c.lineTo(pts[i].x,pts[i].y);
+        c.closePath();
+      }
+      c.globalAlpha=alpha*(soft?.085:time<impact?.1:.22);
+      c.fill();c.globalAlpha=alpha*.74;c.stroke();c.restore();
     }
-    if (title) title.textContent = meta.name || '交锋';
-    if (actorName) actorName.textContent = source?.出场称呼 || '发起方';
-    if (slash) {
-      slash.classList.remove('in');
-      void slash.offsetWidth;
-      slash.classList.add('in');
+    this._movePieces(c,plan,time);
+    drawCastSeal(c,plan,time);
+    drawBoardAccent(c,plan,time);
+    const caster=plan.models.get(plan.source)?.point;
+    if(caster&&!plan.movement&&time<impact){
+      const f=clamp(time/impact), glowA=Math.sin(f*Math.PI);
+      c.save();c.globalCompositeOperation='lighter';c.translate(caster.x,caster.y);c.scale(caster.scale,caster.scale*caster.tilt);
+      const grad=c.createRadialGradient(0,0,6,0,0,76);grad.addColorStop(0,colors[0]+'66');grad.addColorStop(0.55,colors[1]+'38');grad.addColorStop(1,colors[1]+'00');
+      c.fillStyle=grad;c.globalAlpha=glowA*0.9;c.beginPath();c.arc(0,0,76,0,Math.PI*2);c.fill();
+      c.lineWidth=4;c.strokeStyle=colors[1];c.globalAlpha=glowA*0.95;
+      for(let j=0;j<3;j++){c.beginPath();c.arc(0,0,72-f*14,j*2.094+f*3.2,j*2.094+f*3.2+1.65);c.stroke();}
+      c.lineWidth=2.4;c.strokeStyle=colors[0];c.globalAlpha=glowA*0.88;
+      for(let j=0;j<4;j++){c.beginPath();c.arc(0,0,46-f*8,j*1.57-f*4.2,j*1.57-f*4.2+1.1);c.stroke();}
+      c.restore();
     }
-    root.setAttribute('aria-label', `${source?.出场称呼 || '发起方'} 对 ${allTargets.map(u => u?.出场称呼).join('、') || '目标'}：${meta.name || '技能演出'}`);
-    const floats = root.querySelector('#duelFloats');
-    if (floats) floats.innerHTML = '';
-    const results = root.querySelector('#duelResults');
-    if (results) results.innerHTML = '';
-    globalThis.requestAnimationFrame?.(() => {
-      root.classList.remove('from-map');
-      actorBox?.classList.add('lunge');
-    });
+    if(caster && !soft && !plan.strikes.length && plan.aim){
+      // An empty but legal area still receives its cast. Do not invent a hit.
+      const t=plan.aim, phase=(time-impact+285)/285;
+      if(phase>0&&phase<1)this._drawProjectile(c,caster.x,caster.y-82,t.x,t.y,phase,colors,meta.element,0,meta.signature?.role);
+      if(phase>=1)drawTacticalVfx(c,(time-impact+16)/680,{origin:caster,targets:[t],source:plan.source,meta,scale:t.scale,board:true});
+    }
+    const aura=clamp(plan.short?time/plan.duration:(time-impact+220)/1180);
+    if(aura>0&&aura<1)for(const m of plan.buffs){
+      const b=m.point;
+      if(caster&&caster!==b){
+        c.save();c.globalAlpha=.64*Math.sin(Math.PI*aura);c.strokeStyle=colors[1];c.lineWidth=2.2;
+        c.beginPath();c.moveTo(caster.x,caster.y-54);
+        c.quadraticCurveTo((caster.x+b.x)/2,Math.min(caster.y,b.y)-135,b.x,b.y-16);c.stroke();c.restore();
+      }
+      drawTacticalVfx(c,aura,{origin:caster,targets:[b],source:plan.source,meta:plan.buffMeta,scale:b.scale,board:true});
+    }
+    for(const mark of plan.marks)if(mark.point)drawFieldPulse(c,mark,(time-mark.at+100)/980);
+    for(const h of plan.strikes){
+      if(!h.target||time<h.at-h.reach||time>h.at+1080)continue;
+      this._weapon(c,h,time,plan);
+    }
+    if(!soft&&time>=impact&&time<impact+960){
+      // Empty cells in a line, square or full-field blast receive a ground wave too.
+      const k=clamp((time-impact)/960);
+      c.save();c.strokeStyle=colors[1];c.lineWidth=2.6;c.globalAlpha=(1-k)*.91;
+      c.beginPath();
+      for(const pts of plan.polygons){
+        const x=(pts[0].x+pts[2].x)*.5,y=(pts[0].y+pts[2].y)*.5;
+        const r=(pts[1].x-pts[0].x)*(.14+.35*easeOut(k));
+        c.moveTo(x+r,y);c.ellipse(x,y,r,(pts[2].y-pts[0].y)*(.09+.27*easeOut(k)),0,0,2*Math.PI);
+      }
+      c.stroke();c.restore();
+    }
+    if(time>plan.lastTime)this.pool.step((time-plan.lastTime)/1000);
+    this.pool.draw(c);
+    plan.lastTime=time;
+  }
+
+  _hitFeedback(elapsed,hit,tier,dir) {
+    const {art,image,node}=hit.target;
+    if(!art)return;
+    const k=1-easeOut(elapsed/380),strength=({轻:8,中:12,重:16,极重:19}[tier]||10)*hit.meta.intensity;
+    art.style.transform=k?'translate('+dir*strength*k+'px,'+(-5*k)+'px) rotate('+dir*k*6+'deg)':'';
+    if(image)image.style.filter=elapsed<120?'brightness(1.85) saturate(.42)':'';
+    node.classList.toggle('hurt',k>.05);
+  }
+
+  _shake(plan,elapsed) {
+    if(!this.boardWrap || plan.first==null || elapsed<plan.first)return;
+    const t=(elapsed-plan.first)/155;
+    const size=(plan.tier==='轻'?1.7:3.1)*clamp(1-t);
+    this.boardWrap.style.translate=size?Math.sin(t*27)*size+'px '+Math.cos(t*19)*size*.58+'px':'';
+  }
+
+
+  showTemporaryAP(events, state) {
+    const grants = new Map();
+    for (const event of events) {
+      if (event.类型 !== '临时AP' && !(event.类型 === '节奏结算' && event.变化 > 0)) continue;
+      const prior = grants.get(event.目标) || {类型:'临时AP', 目标:event.目标, 数值:0};
+      prior.数值 += event.数值 ?? event.变化;
+      grants.set(event.目标, prior);
+    }
+    this._floatLabels({damageEvents:[...grants.values()], state});
+  }
+
+  _placeLabels(layer,events,state,targets,prepared=null,instant=this.skip||this.reducedMotion){
+    if(!layer||typeof document==='undefined')return
+    const labels=prepared||combatLabels(events),duel=layer!==this.mapFloats
+    const lanes=[...new Set(labels.map(l=>l.name))]
+    if(duel&&targets?.length){
+      const defenders=new Set(targets.map(t=>t.出场称呼))
+      lanes.sort((a,b)=>Number(defenders.has(a))-Number(defenders.has(b)))
+    }
+    const visibleArea=!duel&&labels.some(l=>l.compact)?this.cameraInfo?.():null
+    const stacks=duel?new Map():(this.floatStacks??=new Map())
+    const now=performance.now()
+    for(const [id,slots] of stacks)if(slots.every(end=>end<=now))stacks.delete(id)
+    const fragment=document.createDocumentFragment()
+    for(const {name,kind,text,point,delay:offset,ground:anchor,compact} of labels){
+      const delay=instant?0:offset
+      const unit=state?.单位.find(u=>u.出场称呼===name)
+      const ground=anchor||!duel&&(point||unit)&&this.getGroundPoint?.(point||unit.位置,point?null:unit)
+      if(!duel&&!ground)continue
+      const key=point&&!duel?point.列+','+point.行:prepared&&kind.includes('resource')?name+'-resource':name
+      const slots=stacks.get(key)||[]
+      let i=0
+      while(slots[i]>now+delay)i++
+      const ms=kind==='crit'?2800:kind.startsWith('status')?2200:2100
+      const speed=Math.max(0.5,Number(this.speed)||1)
+      const duration=instant?1200:compact?Math.max(900,(kind==="total"?2400:1850)/speed):Math.max(1050,ms/speed)
+      slots[i]=now+delay+duration
+      stacks.set(key,slots)
+      const col=Math.floor(i/4),row=i%4
+      let dx=compact?(row%2?16:-16)+col*44:((row%2?1:-1)*22)+col*56,dy=-(compact?40:46)*row
+      // Entries in a volley use shorter prefixes. Estimate a world-space box once
+      // per label instead of forcing layout on every animation frame.
+      const grouped=compact&&!!ground
+      const split=grouped&&!kind.startsWith('status')&&/^(.+? )([+-][0-9,]+!?)$/.exec(text)
+      if(grouped){
+        const boxes=this.labelBoxes=(this.labelBoxes||[]).filter(b=>b.until>now)
+        const tag=kind.startsWith('status')
+        const typeSize=tag?20:kind==='crit'?38:kind==='total'?32:34
+        const widthOf=(s,size)=>Array.from(s).reduce((v,ch)=>v+size*(ch.charCodeAt(0)>255?1.04:/[0-9]/.test(ch)?.64:ch===' '?.34:.59),0)
+        const ink=split?Math.max(widthOf(split[1],19),widthOf(split[2],typeSize)):widthOf(text,typeSize)
+        const rx=ink*.54+(tag?17:8),ry=split?37:tag?23:29
+        const cx=ground.x,cy=ground.y-126
+        const info=visibleArea,scale=info?.scale||1
+        const x1=info?(9-info.x)/scale+rx:rx,x2=info?(info.w-9-info.x)/scale-rx:2000-rx
+        const y1=info?(44-info.y)/scale+ry:ry,y2=info?(info.h-14-info.y)/scale-ry:1400-ry
+        const baseX=clamp(cx,x1,x2),baseY=clamp(cy,y1,y2)
+        let choice=null
+        // Candidate centers just above and below neighboring entries always
+        // include the nearest free vertical interval. Prefer the original column.
+        for(const offset of [0,-46,46,-92,92]){
+          if(choice&&choice.cost<Math.abs(offset)*1.4)break
+          const x=clamp(baseX+offset,x1,x2)
+          const near=boxes.filter(b=>Math.abs(b.x-x)<rx+b.rx)
+          const consider=y=>{
+            if(y<y1||y>y2||near.some(b=>Math.abs(y-b.y)<ry+b.ry-.01))return
+            const cost=Math.abs(y-baseY)*(y>baseY?1.29:1)+Math.abs(offset)*1.4
+            if(!choice||cost<choice.cost)choice={x,y,cost}
+          }
+          consider(baseY)
+          for(const b of near){consider(b.y-b.ry-ry);consider(b.y+b.ry+ry)}
+        }
+        const {x,y}=choice||{x:baseX,y:clamp(baseY-62*i,y1,y2)}
+        dx=x-cx;dy=y-cy
+        boxes.push({x,y,rx,ry,until:now+duration})
+      }
+
+
+      const lane=lanes.length===1?(targets?.some(t=>t.出场称呼===name)?70:30):100*(lanes.indexOf(name)+.5)/lanes.length
+      const node=document.createElement('span')
+      node.className='float-num '+(duel?'duel-number ':'map-float ')+kind
+      if(split){
+        const tag=document.createElement('span')
+        tag.className='hit-tag'
+        tag.textContent=split[1]
+        node.append(tag,split[2])
+      }else node.textContent=text
+      if(compact)node.className+=' compact'
+      if(instant)node.className+=" settled"
+      node.style.left=duel?'calc('+lane+'% + '+dx+'px)':ground.x+dx+'px'
+      node.style.top=duel?'calc(60% + '+dy+'px)':ground.y-126+dy+'px'
+      node.style.animationDuration=duration+'ms'
+      node.style.animationDelay=delay+'ms'
+      fragment.append(node)
+      setTimeout(()=>node.remove(),duration+delay+100)
+    }
+    layer.append(fragment)
+    if(duel)this.lastLabelDelay=Math.max(0,...labels.map(l=>l.delay))
+  }
+
+  _floatLabels({damageEvents=[],state,instant}={}){
+    this._placeLabels(this.mapFloats,damageEvents,state,null,null,instant)
+  }
+
+  _buildEyeCrop(record,label) {
+    const box=document.createElement('div');
+    box.className='duel-eye';
+    const fallback=()=>{
+      box.replaceChildren();
+      const monogram=document.createElement('b');
+      monogram.textContent=label.slice(0,2);
+      box.append(monogram);
+    };
+    if(!record?.src||record.crest){fallback();return box}
+    const region=record.eye||record.avatar||[.2,.03,.6,.24];
+    // A decoded portrait can be several megapixels. Rasterize its small eye
+    // region once, then only composite the strip while sliding and recoiling.
+    const image=record.image;
+    if(image?.naturalWidth&&Array.isArray(region)&&region.length===4&&region[2]&&region[3]&&region.every(v=>v>=0&&v<=1)){
+      const [x,y,w,h]=region;
+      const tile=document.createElement('canvas');
+      tile.width=580;tile.height=Math.max(1,Math.round(tile.width*h*image.naturalHeight/(w*image.naturalWidth)));
+      const ctx=tile.getContext('2d');
+      if(ctx){
+        ctx.drawImage(image,x*image.naturalWidth,y*image.naturalHeight,w*image.naturalWidth,h*image.naturalHeight,0,0,tile.width,tile.height);
+        tile.className='duel-portrait';
+        tile.setAttribute('aria-label',label+' · 特写');
+        box.append(tile);return box;
+      }
+    }
+    const crop=this._cropper?.cropSvg||this._cropper||cropSvg;
+    box.innerHTML=crop({src:record.src,sourceWidth:record.width||700,sourceHeight:record.height||1024,
+      region,label:label+' · 特写',className:'duel-portrait',fit:'meet'});
+    box.querySelector('svg')?.setAttribute('preserveAspectRatio','xMidYMid slice');
+    box.querySelector('image')?.addEventListener('error',fallback,{once:true});
+    return box;
+  }
+
+  showDuel({source,target,sourcePortrait,targetPortrait,meta}) {
+    if(!this.duelStage||!source||typeof document==='undefined')return;
+    const root=this.duelStage;
+    const mount=(id,unit,rec,caption,sub)=>{
+      const box=root.querySelector(id);
+      box.hidden=!unit;
+      box.replaceChildren();
+      if(!unit)return null;
+      box.dataset.side=unit.阵营==='敌方'?'enemy':'ally';
+      const header=document.createElement('div'),tag=document.createElement('small'),name=document.createElement('strong');
+      tag.textContent=caption; name.textContent=nameOf(unit);
+      header.append(tag,name);
+      const plate=document.createElement('span');
+      plate.textContent=sub;
+      const eye=this._buildEyeCrop(rec,nameOf(unit));
+      box.append(eye,header,plate);
+      return {box,eye,plate};
+    };
+    this.actorStrip=mount('#duelActor',source,sourcePortrait,target?'攻击':'施术',meta.name);
+    this.targetStrip=mount('#duelTargets',target,targetPortrait,'目标','锁定');
+    this.stripHit=null;
+    root.classList.toggle('ultimate',!!meta.ultimate&&!!target);
+    root.setAttribute('aria-label',[nameOf(source),meta.name,nameOf(target)].filter(Boolean).join(' · '));
+    root.hidden=false;
+  }
+
+  _showDuelFeedback(hit,time) {
+    if(!this.targetStrip)return;
+    this.stripHit=time;
+    this.targetStrip.plate.textContent=hit.event?.暴击===true||hit.event?.暴击==='是'?'暴击':hit.follow?'追击':hit.index?'连击 × '+(hit.index+1):'命中';
+  }
+
+  // No gameplay canvas or damage numbers in this layer. The same clock drives both strips.
+  drawDuel(time,plan) {
+    if(!this.actorStrip)return;
+    const {declaration,duration}=plan;
+    const lead=clamp(-time/Math.max(1,declaration));
+    const rise=easeOut((time+declaration)/(plan.short?140:210)), exit=easeInOut(1+(time-duration)/(plan.short?190:250));
+    const amount=rise*(1-exit);
+    const actor=this.actorStrip;
+    actor.box.style.opacity=amount;
+    actor.box.style.transform='translateX('+((amount-1)*107)+'%) scale('+(1+.34*easeInOut(lead))+')';
+    actor.eye.style.transform='scale('+(1.02+.14*easeOut((time+declaration)/360))+')';
+    if(this.targetStrip){
+      const {box,eye}=this.targetStrip;
+      const amount=easeOut((time+48)/(plan.short?155:210))*(1-exit);
+      const hit=this.stripHit==null?2:(time-this.stripHit)/320;
+      box.style.opacity=amount;
+      box.style.transform='translateX('+((1-amount)*107)+'%)';
+      eye.style.transform='translateX('+(Math.cos(hit*18)*clamp(1-hit)*5)+'px) scale(1.09)';
+      box.classList.toggle('hurt',hit<.66);
+      if(plan.strikes.some(h=>h.miss&&h.unit===plan.primary&&time>=h.at))this.targetStrip.plate.textContent='闪避';
+    }
   }
 
   hideDuel() {
-    if (!this.duelStage) return;
-    const root = this.duelStage;
-    root.hidden = true;
-    delete root.dataset.faction;
-    root.classList.remove('enter', 'hit', 'shake', 'self', 'lifted', 'lift-in', 'lift-out', 'from-map', 'to-map', 'zoom-punch', 'hitstop-chroma');
-    root.querySelector('#slash')?.classList.remove('in');
-    root.querySelector('#duelActor')?.classList.remove('lunge');
-    root.querySelector('#duelTargets')?.classList.remove('hurt');
-    for (const selector of ['#duelActor', '#duelTargets', '#eyes', '#duelFloats', '#duelResults']) {
-      const node = root.querySelector(selector);
-      if (node) node.innerHTML = '';
-    }
-    const canvas = root.querySelector('#effects');
-    const ctx = canvas?.getContext?.('2d');
-    ctx?.clearRect(0, 0, canvas.width, canvas.height);
-    this.pool.clear();
-  }
-
-  _hitFeedback(p, { target, source, targetNode, meta, intensity = 1, tier = '轻', healing = false } = {}) {
-    if (!targetNode) return;
-    const art = targetNode.querySelector('.figure-art');
-    const image = targetNode.querySelector('.figure-art img');
-    if (healing) {
-      if (art) art.style.transform = '';
-      if (image) image.style.filter = '';
-      targetNode.classList.remove('hurt');
-      return;
-    }
-    const hit = clamp((p - .6) / .28);
-    const tiers = { 轻: .035, 中: .06, 重: .095, 极重: .13 };
-    const amount = (tiers[tier] || tiers.轻) * intensity;
-    const direction = source?.位置?.列 <= target?.位置?.列 ? 1 : -1;
-    const displacement = amount * (1 - hit) * 115;
-    if (art) art.style.transform = `translateX(${direction * displacement}px) rotate(${direction * (1 - hit) * amount * 22}deg)`;
-    if (image) {
-      const flash = p >= .6 && p <= .69 ? 1 : 0;
-      image.style.filter = flash ? `brightness(0) invert(1) drop-shadow(0 0 8px ${this.colors(meta.element)[1]})` : '';
-    }
-    targetNode.classList.toggle('hurt', p >= .6 && p < .94);
-  }
-
-  _shake(tier = '轻', duration = 600) {
-    if (!this.boardWrap || tier === '无' || tier === '治疗') return;
-    const klass = tier === '极重' ? 'xfx-shake-extreme' : ['重', '中'].includes(tier) ? 'xfx-shake' : 'xfx-shake-lite';
-    this.boardWrap.classList.remove('xfx-shake-lite', 'xfx-shake', 'xfx-shake-extreme');
-    void this.boardWrap.offsetWidth;
-    this.boardWrap.classList.add(klass);
-    this.boardWrap.style.setProperty('--rpg-shake-duration', `${Math.max(120, duration)}ms`);
-    const done = () => this.boardWrap?.classList.remove(klass);
-    this._shakeDone = done;
-    setTimeout(done, Math.max(120, duration) + 40);
-  }
-
-  _floatLabels({ damageEvents = [], state = null } = {}) {
-    if (!this.mapFloats || typeof document === 'undefined') return;
-    for (const event of damageEvents) {
-      const unit = state?.单位?.find(u => u.出场称呼 === event.目标);
-      const node = unit && this.getUnitElement?.(unit.出场称呼);
-      const float = document.createElement('span');
-      const heal = event.类型 === '恢复';
-      const crit = event.暴击 === '是' || event.暴击 === true;
-      const isStatus = event.类型 === '状态施加';
-      float.className = `float-num map-float ${heal ? 'heal gain' : crit ? 'crit beat' : isStatus ? 'status' : ''}`.trim();
-      const amount = Math.round(Number(event.数值 ?? event.生命损失 ?? event.护盾损失 ?? 0));
-      float.textContent = isStatus ? (event.状态名称 || '状态') : `${heal ? '+' : '−'}${amount}`;
-      const worldX = Number(node?.dataset?.worldX);
-      const worldY = Number(node?.dataset?.worldY);
-      if (Number.isFinite(worldX) && Number.isFinite(worldY)) {
-        float.style.left = `${worldX}px`;
-        float.style.top = `${worldY - (node.offsetHeight || 180) * .72}px`;
-      } else {
-        const rect = node?.getBoundingClientRect?.(), box = this.mapFloats.getBoundingClientRect();
-        float.style.left = `${rect ? (rect.left - box.left) / Math.max(.1, this.cameraScale || 1) + rect.width / 2 : 1000}px`;
-        float.style.top = `${rect ? (rect.top - box.top) / Math.max(.1, this.cameraScale || 1) : 520}px`;
-      }
-      this.mapFloats.append(float);
-      setTimeout(() => float.remove(), 1250);
-    }
-  }
-
-  _showDuelFeedback(damageEvents = [], targets = []) {
-    if (!this.duelStage || typeof document === 'undefined') return;
-    const floats = this.duelStage.querySelector('#duelFloats');
-    const results = this.duelStage.querySelector('#duelResults');
-    if (!floats || !results) return;
-    const summaries = new Map();
-    for (const event of damageEvents) {
-      if (!event?.目标) continue;
-      const name = String(event.目标);
-      const row = summaries.get(name) || { name, hp: 0, shield: 0, healed: 0, damage: false, recovery: false, critical: false, notes: [] };
-      if (event.类型 === '伤害') {
-        row.damage = true;
-        row.hp += Number(event.生命损失 ?? event.数值) || 0;
-        row.shield += Number(event.护盾损失) || 0;
-        row.critical ||= event.暴击 === '是' || event.暴击 === true;
-      } else if (event.类型 === '恢复') {
-        row.recovery = true;
-        if (event.资源 && event.资源 !== '生命') row.notes.push(`${event.资源} +${Math.round(Number(event.数值) || 0)}`);
-        else row.healed += Number(event.数值 ?? event.实际恢复) || 0;
-      } else row.notes.push(event.状态名称 || event.类型);
-      summaries.set(name, row);
-    }
-    let index = 0;
-    for (const row of summaries.values()) {
-      const target = targets.find(t => t.出场称呼 === row.name);
-      const parts = [];
-      if (row.damage) parts.push(`生命 −${Math.round(row.hp)}`);
-      if (row.shield) parts.push(`护盾 −${Math.round(row.shield)}`);
-      if (row.healed) parts.push(`生命 +${Math.round(row.healed)}`);
-      if (row.critical) parts.push('暴击');
-      parts.push(...new Set(row.notes));
-      if (!parts.length) continue;
-      const chip = document.createElement('div');
-      chip.className = `result-chip${target?.阵营 === '己方' ? ' friendly' : ''}${row.critical ? ' critical' : ''}`;
-      const name = document.createElement('strong'); name.textContent = row.name;
-      const info = document.createElement('small'); info.className = 'result-value'; info.textContent = parts.join(' · ');
-      chip.append(name, info); results.append(chip);
-      if (index < 3 && (row.damage || row.healed)) {
-        const number = document.createElement('span');
-        number.className = `float-num duel-number${row.critical ? ' crit critical' : ''}${!row.damage && row.healed ? ' heal' : ''}`;
-        number.style.left = `${summaries.size === 1 ? 72 : 50 + index * 15}%`;
-        number.style.top = `${38 + index * 9}%`;
-        number.textContent = row.damage ? `−${Math.round(row.hp + row.shield)}` : `+${Math.round(row.healed)}`;
-        floats.append(number); index++;
+    const root=this.duelStage;
+    if(root){
+      root.hidden=true;
+      root.classList.remove('ultimate');
+      root.removeAttribute('aria-label');
+      for(const strip of [this.actorStrip,this.targetStrip])if(strip){
+        strip.box.classList.remove('hurt');strip.box.removeAttribute('style');strip.box.replaceChildren();
       }
     }
+    this.actorStrip=this.targetStrip=null;
   }
 
-  async playSkill({
-    skill = {}, source = null, targets = [], sourcePortrait = null, targetPortraits = [],
-    board = this.board, cells = [], damageEvents = [], state = null, tier = null, seed = 1,
-    transition = null
-  } = {}) {
-    const meta = parseSkillMetadata(skill, source || {});
-    const target = targets[0] || null;
-    const damage = damageEvents.find(e => e.类型 === '伤害');
-    const healing = damageEvents.some(e => e.类型 === '恢复');
-    meta.healing = healing;
-    const hitTier = tier || (meta.critical ? '重' : meta.intensity > 1.3 ? '中' : '轻');
-    const baseDuration = (meta.segments > 1 ? 920 : 780) / this.speed;
-    const automatic = !source || source.操控 !== '是';
-    const timelineOptions = { speed: this.speed, automatic, skip: this.skip, reducedMotion: this.reducedMotion, fire: meta.element === 'fire' };
-    const timelineTotal = hitTimeline(baseDuration + 10000, baseDuration, healing ? '轻' : hitTier, timelineOptions).total;
-
-    if (meta.atlasGroup && this.atlas?.ensureGroup) {
-      try { await this.atlas.ensureGroup(meta.atlasGroup); } catch { /* procedural fallback */ }
+  _emitLabels(plan,time,instant=false){
+    const due=[];
+    for(const label of plan.labels){
+      if(label.sent||label.at>time)continue;
+      label.sent=true;
+      const m=plan.models.get(plan.units.get(label.name));
+      const dense=plan.strikes.length+plan.buffs.length>=2||plan.labels.length>=5;
+      const landscape=m?.image?.naturalWidth>m?.image?.naturalHeight;
+      const offset=label.kind.includes('resource')?32:-(Math.max(103,(m?.height||156)*(landscape ? .65 : 1.04))+12);
+      const ground=m&&!label.point?{...m.point,y:m.point.y+offset+126}:null;
+      due.push({...label,delay:0,ground,dense,compact:dense});
     }
+    if(due.length)this._placeLabels(this.mapFloats,[],{单位:[...plan.units.values()]},null,due,instant);
+  }
+
+  _resetBoard(plan,flush=true) {
+    for(const t of plan.tracks)if(t.model)this._setFoot(t.model,t.model.foot);
+    if(flush)this._emitLabels(plan,Infinity,true);
+    for(const {node,art,image} of plan.affected){
+      if(art)art.style.transform='';
+      if(image)image.style.filter='';
+      node?.classList.remove('hurt','board-performing');
+    }
+    if(this.boardWrap)this.boardWrap.style.translate='';
+    this.mapCtx?.clearRect(0,0,this.mapWidth||this.mapCanvas.width,this.mapHeight||this.mapCanvas.height);
     this.pool.clear();
-    this._lastFrameMs = 0;
-    this.showDuel({ source, target, targets, sourcePortrait, targetPortrait: targetPortraits[0], targetPortraits, meta });
-    const opts = { meta, source, target, seed, label: damage ? `−${Math.round(damage.生命损失 || 0)}` : meta.name };
-
-    if (this.reducedMotion || this.skip || !this.ctx) {
-      this.drawDuel(1, opts);
-      this.drawMapEffect(1, { cells, board, source, targets, meta, label: opts.label });
-      this._hitFeedback(1, { target, source, targetNode: this.getUnitElement?.(target?.出场称呼), meta, intensity: meta.intensity, tier: hitTier, healing });
-      this._floatLabels({ damageEvents, state });
-      this.mapCtx?.clearRect(0, 0, this.width || 1, this.height || 1);
-      this.hideDuel();
-      return;
-    }
-
-    if (transition?.enter) await transition.enter();
-    const start = performance.now();
-    const game = this.board?.closest?.('.game');
-    const colors = this.colors(meta.element);
-    let shaken = false;
-
-    await new Promise(resolve => {
-      const tick = now => {
-        const timeline = hitTimeline(now - start, baseDuration, healing ? '轻' : hitTier, timelineOptions);
-        const p = timeline.p;
-        if (!shaken && p >= .6) {
-          shaken = true;
-          this._showDuelFeedback(damageEvents,targets);
-          this._shake(healing ? '治疗' : hitTier, Math.max(100, timelineTotal * .28));
-          const w = this.width || 600, h = this.height || 360;
-          this.pool.burst(w * .73, h * .48, meta.critical ? 58 : 34, colors, {
-            speedMin: 120, speedMax: meta.critical ? 520 : 380,
-            gravity: meta.element === 'fire' ? -120 : 220,
-            sizeMin: 3, sizeMax: meta.critical ? 10 : 7,
-            shape: meta.element === 'ice' ? 'shard' : 'spark',
-            seed: seed + 17
-          });
-          if (!healing) {
-            this.duelStage?.classList.add('zoom-punch');
-            this.duelStage?.querySelector('#duelTargets')?.classList.add('hurt');
-            if (meta.critical || hitTier === '重' || hitTier === '极重') {
-              game?.classList.add('hitstop-flash');
-              this.duelStage?.classList.add('hitstop-chroma');
-              setTimeout(() => {
-                game?.classList.remove('hitstop-flash');
-                this.duelStage?.classList.remove('hitstop-chroma');
-              }, 160);
-            }
-          }
-        }
-        this.duelStage?.classList.toggle('hit', p >= .6);
-        this.drawDuel(p, opts);
-        this.drawMapEffect(p, { cells, board, source, targets, meta, label: opts.label });
-        this._hitFeedback(p, { target, source, targetNode: this.getUnitElement?.(target?.出场称呼), meta, intensity: meta.intensity, tier: hitTier, healing, hold: timeline.hold });
-        if (p < 1 && !this.skip) requestAnimationFrame(tick);
-        else resolve();
-      };
-      requestAnimationFrame(tick);
-    });
-
-    this._floatLabels({ damageEvents, state });
-    if (transition?.exit) await transition.exit();
     this.hideDuel();
-    this.ctx?.clearRect(0, 0, this.width || 1, this.height || 1);
-    this.mapCtx?.clearRect(0, 0, this.mapCanvas?.width || 1, this.mapCanvas?.height || 1);
+  }
 
-    const defeated = targets.filter(u => u && !livingUnit(u));
-    if (defeated.length && !this.skip && !this.reducedMotion) {
-      await Promise.all(defeated.map(u => this.playPolygonShatter(u)));
+  async playSkill(options={}) {
+    this.finishAction?.();
+    const {source,targets=[],sourcePortrait,targetPortraits=[],board=this.board,seed=1}=options;
+    const plan=planBoardAction(options);
+    plan.seed=seed;plan.lastTime=0;
+    this._prepareBoard(plan,board);
+    if(this.reducedMotion||this.skip||!this.mapCtx||this.destroyed){
+      this._resetBoard(plan,!this.destroyed);
+      return;
+    }
+    options.onPrepare?.(plan);
+    const {meta,primary,declaration,duration,freeze,first}=plan;
+    const hitTime=first??Infinity;
+    try{plan.art=prepareScore(this,plan,options)}catch(e){console.warn("加载角色效果失败，保留基础演出",e)}
+    const lead=plan.art?.lead??declaration;
+    primeSignature(source,meta);
+    if(!plan.movement||plan.strikes.length){
+      const index=targets.findIndex(u=>nameOf(u)===nameOf(primary));
+      this.showDuel({source,target:primary,sourcePortrait,targetPortrait:targetPortraits[index],meta});
+    }
+    let finished=false;
+    await new Promise((resolve,reject)=>{
+      let frame,clock=-lead,previous=performance.now(),lastPaint=-Infinity;
+      const finish=(error=null)=>{
+        if(finished)return;
+        finished=true;
+        cancelAnimationFrame(frame);
+        this.finishAction=null;
+        stopScore(this);
+        this._resetBoard(plan,!this.destroyed);
+        if(error)reject(error);else resolve();
+      };
+      this.finishAction=finish;
+      const tick=now=>{
+        try{
+          if(this.skip||this.reducedMotion||this.destroyed)return finish();
+          if(this.eco&&plan.art&&plan.art.length/this.speed>=590&&now-lastPaint<30){frame=requestAnimationFrame(tick);return}
+          lastPaint=now;
+          const delta=clamp(now-previous,0,plan.art?.ult?240:64)*this.speed;
+          clock+=delta;
+          const audio=plan.art?.ult&&plan.art.player;
+          if(audio&&!audio.paused&&audio.currentTime>0&&audio.currentTime!==plan.art.lastAudio){
+            const drift=audio.currentTime*1000-clock-lead;
+            if(Math.abs(drift)<600){
+              const bias=plan.art.bias||0;
+              plan.art.bias=clamp(bias+clamp(drift*.32,-delta*.4,delta*.7),-160,160);
+              clock+=plan.art.bias-bias;
+            }
+            plan.art.lastAudio=audio.currentTime;
+          }previous=now;
+          const time=clock-clamp(clock-hitTime,0,freeze);
+          if(time>=0){
+            this.drawMapEffect(time,plan);
+            this._emitLabels(plan,time);
+            if(!plan.gentle&&plan.first!=null)this._shake(plan,clock);
+          }
+          if(time<0&&plan.art){
+            this.mapCtx.clearRect(0,0,this.mapWidth,this.mapHeight);
+            if(plan.art.rose)this._movePieces(this.mapCtx,plan,time);
+          }
+          if(plan.art)scoreFrame(this,plan,clock+lead);
+          this.drawDuel(Math.max(time,-declaration),plan);
+          if(time>=duration&&(!plan.art||clock+lead>=plan.art.length))finish();
+          else frame=requestAnimationFrame(tick);
+        }catch(error){finish(error)}
+      };
+      tick(previous);
+    });
+    if(!this.skip&&!this.reducedMotion&&!this.destroyed){
+      const defeated=[...new Set(plan.strikes.map(h=>h.unit).filter(u=>u?.当前资源&&!livingUnit(u)))];
+      if(defeated.length)await this.playPolygonShatter(defeated);
     }
   }
+
 
   play({ element = 'neutral', intensity = 1, seed = 1, label = '命中', group = null, base = '' } = {}) {
     const meta = { name: label, weapon: 'arcane', element: normalizeElement(element), shape: 'single', segments: 1, critical: false, control: false, intensity, atlasGroup: group };
@@ -1369,6 +1847,9 @@ export class StageRenderer {
   }
 
   destroy() {
+    this.destroyed=true;
+    this.finishAction?.();
+    stopScore(this);this.voice=null;this.artist?.clear();this.artist=null;
     this.ro?.disconnect?.();
     if (!this.ro) globalThis.removeEventListener?.('resize', this._resize);
     this._shakeDone?.();

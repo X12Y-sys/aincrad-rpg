@@ -15,6 +15,43 @@ export class HostBridge{
   getScope(){return this.adapter?.getScope?.()||{characterId:'local',branchId:'main',scopeId:'local::main'};}
   readVariables(){if(!this.adapter?.readVariables)throw new Error('Host adapter 未配置 readVariables');return this.adapter.readVariables();}
   patchVariables(patch){if(!this.adapter?.patchVariables)throw new Error('Host adapter 未配置 patchVariables');return this.adapter.patchVariables(patch);}
+  // 仅由宿主完成事务后的回调传入。事件来源不能来自正文解析器。
+  recordCharacterEvent(event,authority){
+    if(this.adapter?.host && (!authority||!this.adapter.consumeAuthority?.(authority,event)))return Promise.reject(Error('必须通过宿主已完成操作签发'))
+
+    return this.transactVariables(async()=>{
+      if(this.isGenerating?.())throw Error('等待正文生成完成')
+      const e=structuredClone(event),v=await this.readVariables()
+      const rel=v.relationship_records?.[e.characterId]
+      const kinds={'战斗胜利':'battle','训练':'training','技能领悟':'progression','任务剧情':'story','关系确认':'relationship'}
+      if(rel?.status==="permanent-death"||!rel||!Object.hasOwn(kinds,e.type)||e.source!==kinds[e.type]||e.confirmed!==true||
+        e.simulation||e.copied||e.cancelled||e.test||e.replay||typeof e.id!=='string'||!e.id.trim())throw Error('无效凭证')
+      const events=Array.isArray(v.player_events)?v.player_events:Object.values(v.player_events||{})
+      if(events.some(x=>x.characterId===e.characterId&&x.id===e.id))return false
+      const patch={player_events:[...events,e]}
+      if(e.type==='技能领悟'){
+        if(!e.skillId||!e.requirementsMet||!Number.isInteger(e.level)||!Number.isInteger(e.worldStage)||!e.evidenceIds?.length||
+          !e.evidenceIds.every(id=>events.some(x=>x.id===id&&x.characterId===e.characterId&&x.confirmed&&!x.test&&!x.copied)))throw Error('缺少可追溯领悟证据')
+      }
+      if(e.type==='任务剧情'||e.type==='关系确认'){
+        if(!Number.isFinite(Date.parse(e.at)))throw Error('缺少事件时间')
+        const next=structuredClone(rel)
+        if(e.type==='任务剧情'){
+          if(!v.player_quests?.some(q=>q.id===e.questId&&q.status==='accepted'&&Date.parse(e.at)>=Date.parse(q.acceptedAt)))throw Error('任务未接取')
+          ;(next.questEvents??={})[e.questId]={...e,eventId:e.id}
+        }else{
+          if(rel.status!=='lover'||!e.playerConfirmed||!e.partnerConfirmed||!e.ageCompatible)throw Error('未核实实际双方关系')
+          Object.assign(next,{consentAt:e.at,consentEventId:e.id,mutualConsent:true,ageCompatible:true})
+        }
+        patch.relationship_records={...v.relationship_records,[e.characterId]:next}
+      }
+      await this.patchVariables(patch)
+      const saved=await this.readVariables()
+      if(!saved.player_events.some(x=>x.id===e.id&&x.characterId===e.characterId))throw Error('事件写入失败')
+      this.adapter?.commitReceipt?.(e)
+      return true
+    })
+  }
   transactVariables(callback){
     const key=`${this.storage.namespace}:${this.getScope().scopeId}`;
     const previous=variableTransactions.get(key)||Promise.resolve();

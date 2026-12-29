@@ -3,10 +3,10 @@
   "note": "未绑定资产清单。文件名即帧ID，可直接用于 portraits.json 绑定或后续人工归类。",
   "cdnBase": "https://cdn.jsdelivr.net/gh/X12Y-sys/aincrad-rpg@main/aincrad-rpg/",
   "counts": {
-    "portraits": 470,
+    "portraits": 476,
     "scenes": 11,
     "effects": 34,
-    "bound": 90,
+    "bound": 96,
     "unbound": 380,
     "videos": 1
   },
@@ -852,6 +852,13 @@
       "fb53b3d6-7a5e-4ddb-ad19-660727bd7415.webp",
       "fe74e3e6-192f-40c2-b5e7-24d19451d728.webp",
       "guard-illfang-kobold.webp",
+      "placeholder-boss.svg",
+      "placeholder-character.svg",
+      "placeholder-default.svg",
+      "placeholder-enemy.svg",
+      "placeholder-player.svg",
+      "player-blue-adventurer.png",
+      "spirit-cobalt-guard.webp",
       "watermarked_img_10929176416893863611.webp",
       "watermarked_img_11796418177505771202.webp",
       "watermarked_img_13961709500864567618.webp",
@@ -862,8 +869,7 @@
       "watermarked_img_4181220508449818527.webp",
       "watermarked_img_5997529935583004865.webp",
       "watermarked_img_6486155563956513899.webp",
-      "watermarked_img_7176962608970022988.webp",
-      "player-blue-adventurer.png"
+      "watermarked_img_7176962608970022988.webp"
     ],
     "scenes": [
       "biomes/t0-meadow.webp",

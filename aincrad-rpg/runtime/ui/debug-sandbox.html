@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>AURORA · 战棋演练室</title>
+<link rel="stylesheet" href="./battle-theme.css">
+<link rel="stylesheet" href="../aincrad/sao-theme.css">
+<style>
+body{margin:0;background:#05132a;color:#daedff;font:14px system-ui}
+#root{height:100dvh;width:100%}
+#lab{position:fixed;z-index:10000;right:0;top:0;width:min(316px,90vw);height:100dvh;overflow:auto;background:#091a32;border-left:1px solid #315271;box-sizing:border-box;padding:14px;scrollbar-width:thin;font:13px/1.6 system-ui;accent-color:#61d6fa}
+#lab summary,#lab h2{color:#8ae6ff;font-weight:700;cursor:pointer;padding:8px 0}
+#lab h2{font-size:16px;margin:0}#lab section,#lab details{border-top:1px solid #244367;margin-top:10px;padding-top:7px}
+#lab button,#lab select,#toggleLab{font:inherit;color:#e4f4ff;background:#122f51;border:1px solid #365b7b;border-radius:6px;padding:5px 8px;margin:3px 2px;cursor:pointer}
+#lab button:hover,#lab button.on,#toggleLab:hover{background:#205d80;border-color:#79dbff}
+#lab select{max-width:100%}#lab label{display:inline-block;margin-right:7px}#lab input{vertical-align:middle}
+#lab output,#lab pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 system-ui;color:#b7d5ec}
+#lab pre{max-height:32vh;overflow:auto}#lab #note{color:#ffdb88}
+#toggleLab{position:fixed;top:8px;right:9px;z-index:10001;font:13px system-ui}
+body:has(#lab:not([hidden])) #root{width:calc(100% - 316px)}
+#root .game{width:100%;position:relative;height:100%}
+#root polygon.testwall{fill:#76506c!important;stroke:#ffcb83!important;stroke-width:5}
+#root polygon.quietzone{fill:#8043bb66}
+@media(max-width:760px){body:has(#lab:not([hidden])) #root{width:100%;height:55dvh}#lab{top:55dvh;height:45dvh;width:100%}}
+body:has(.game.board-action) #toggleLab{visibility:hidden}
+@media(min-width:710px){body:has(#lab[hidden]) #root .game .top{margin-right:83px;width:auto}}
+@media(max-width:709px){#root .game .top .place{max-width:calc(100cqw - 116px);overflow:hidden}}
+#lab .folio-controls{padding:8px;border:1px solid #b38c5d93;border-radius:7px;background:linear-gradient(120deg,#291729,#151726)}
+#lab .folio-controls select{color:#ffeaca;border-color:#b58f6757;background:#1d1724;max-width:calc(100% - 4px)}
+#lab #unit{max-width:calc(100% - 48px)}#lab #showSkill{display:block;width:calc(100% - 4px)}
+#lab #playScore{font-weight:600;color:#fff0df;border-color:#d4956e;background:#88294b}
+#lab #playScore:hover{background:#a63d60}#lab .folio-controls #note:not(:empty){margin-top:5px}
+#lab .folio-controls{padding:9px 10px}
+#lab #preset{max-width:calc(100% - 84px);min-width:54%}
+#lab #preset, #lab .folio-controls select{color-scheme:dark}
+#lab .folio-controls #roseSelect:not([hidden]){display:block;width:calc(100% - 4px)}
+#lab .folio-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 2px 0}
+#lab .folio-actions button{margin:0;font-weight:650;min-height:34px;padding:5px 4px}
+#lab #playTrial{color:#2b1520;background:linear-gradient(#ffe7b7,#d7a66e);border-color:#ffdc9b}
+#lab #playTrial:hover{background:linear-gradient(#fff4de,#f3c487)}
+#lab .folio-actions button:focus-visible{outline:2px solid #fff7d6;outline-offset:2px}
+#lab .folio-actions button:disabled{opacity:.56;cursor:default}
+#lab .trial-tip{display:block;font-size:11px;line-height:1.6;color:#e3c5a7;margin:6px 3px 0}
+#lab .folio-controls #note:not(:empty){border-top:1px solid #9d7b5466;padding:6px 2px 0}
+#root .game.solo-trial :is(#forecast,#abilityMenu,#unitMenu,.hover-ai){visibility:hidden!important}
+#root .game.solo-trial .world{pointer-events:none}
+@media(max-width:1000px){
+ body:has(#lab:not([hidden])) #root .game :is(.timeline,.top,.guide,.camera-tools,.right-dock){visibility:hidden}
+ body:has(#lab:not([hidden])) #root .game:not(.board-action) .right-dock{display:none!important}
+}
+@media(max-height:490px) and (min-width:761px){#lab .folio-controls{margin-top:5px;padding:6px 9px}#lab h2{padding:3px 0}#lab .trial-tip{font-size:11px}}
+
+
+body{background:#15111d;color:#f2dfc6}
+#lab{color:#f7ecd9;background:radial-gradient(ellipse at 0 3%,#41303e,transparent 49%),#19141f;border-color:#b88954;scrollbar-color:#846046 #150f18;accent-color:#ffce84;box-shadow:-8px 0 32px #0d0b1545}
+#lab :is(h2,summary,#lv,b){color:#f5d499}
+#lab h2{font:700 19px "SimSun",serif;border-bottom:1px solid #dcab6855;margin-bottom:10px}
+#lab :is(section,details,pre){border-color:#d5ab652f}
+#lab :is(button,select,input:not([type=range],[type=checkbox]),#rosterSearch),#toggleLab{background:#271e2bf7!important;color:#f6e5ce!important;border-color:#d5b07b7d!important;border-radius:4px}
+#lab :is(button,select):hover,#toggleLab:hover{border-color:#ffdf99!important}
+#lab .folio-controls{background:linear-gradient(115deg,#805e432c,#151019e0);border:1px solid #ba8a55a3;padding:10px;border-radius:6px}
+#lab :is(#playTrial,#playScore){background:linear-gradient(130deg,#f5dca9,#daae71)!important;color:#2a171d!important}
+#lab :is(.trial-tip,#note,#stats,#log){color:#dfccb8;background:transparent}
+#lab #roster label{color:#f8e4cf}
+#lab button.on{background:#96543a!important}
+@media(max-width:870px),(max-height:608px){body:has(#abilityMenu:not([hidden]),#detail:not([hidden]),#encounter:not([hidden])):not(:has(#lab:not([hidden]))) #toggleLab{display:none}}
+#lab h2{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-bottom:7px}
+#galleryLink{color:#ffdb9c;text-decoration:none;font:12px/1.8 "Microsoft YaHei",sans-serif;padding:2px 7px;background:#31242e;border:1px solid #bf955990;border-radius:4px}
+#galleryLink:hover{background:#51333d;color:#fff}
+</style>
+<div id="root">正在载入战棋字典…</div>
+<script type="module">
+import {mountDebugSandbox} from '../aincrad/debug-sandbox.js'
+const root=document.querySelector('#root')
+mountDebugSandbox(root,{preset:new URLSearchParams(location.search).get('preset')}).catch(e=>{root.textContent=e.message;console.error(e)})
+</script></html>

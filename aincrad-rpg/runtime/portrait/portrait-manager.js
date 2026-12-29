@@ -4,6 +4,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function formFromUnit(unit, record, override = null) {
   if (override) return override;
+  if (unit?.exp31State?.mode==='mortis' && record?.forms?.['墨提斯']) return '墨提斯';
   const rawForm = unit?.当前形态 || unit?.形态 || unit?.形态名称 || unit?.form;
   const direct = asText(typeof rawForm === 'object' ? (rawForm?.名称 || rawForm?.name || rawForm?.id) : rawForm);
   if (direct && record?.forms?.[direct]) return direct;
@@ -76,13 +77,13 @@ export class PortraitManager {
   }
 
   resolveUnit(unit, { form = null, overrides = {} } = {}) {
-    const name = asText(unit?.立绘ID || unit?.立绘名 || unit?.显示名称 || unit?.出场称呼 || unit?.name);
+    const name = unit?.eririColor === 'blue' ? 'spirit-cobalt-guard' : asText(unit?.立绘ID || unit?.立绘 || unit?.立绘名 || unit?.显示名称 || unit?.出场称呼 || unit?.档案ID || unit?.name);
     const identity = [
       unit?.身份, unit?.种族, ...(Array.isArray(unit?.属性标签) ? unit.属性标签 : []),
       unit?.阵营, unit?.等阶
     ].filter(Boolean).join(' ');
     const record = this._find(name, identity) || this.records.get('default') || this.fallbacks.default || {};
-    const selectedForm = formFromUnit(unit, record, form || overrides[name]);
+    const selectedForm = formFromUnit(unit, record, form || overrides[unit?.出场称呼] || overrides[name]);
     return this.resolve(name, { identity, form: selectedForm });
   }
 
@@ -148,7 +149,7 @@ export class PortraitManager {
     const worker = async () => {
       while (queue.length) {
         const unit = queue.shift();
-        const name = asText(unit?.立绘ID || unit?.立绘名 || unit?.显示名称 || unit?.出场称呼 || unit?.name);
+        const name = unit?.eririColor === 'blue' ? 'spirit-cobalt-guard' : asText(unit?.立绘ID || unit?.立绘名 || unit?.显示名称 || unit?.出场称呼 || unit?.name);
         const resolved = this.resolveUnit(unit, { overrides });
         results.push(await this.load(name, { identity: unit?.身份 || '', form: resolved.form }));
       }

@@ -19,15 +19,24 @@
     "./battlefield-size.js": "runtime/engine/battlefield-size.js",
     "./unit-builder.js": "runtime/engine/unit-builder.js",
     "./mental-statuses.js": "runtime/engine/mental-statuses.js",
-    "./akane.js": "runtime/engine/akane.js"
+    "./akane.js": "runtime/engine/akane.js",
+    "./bocchi.js": "runtime/engine/bocchi.js",
+    "./saekano.js": "runtime/engine/saekano.js",
+    "./oregairu.js": "runtime/engine/oregairu.js",
+    "./expansion31.js": "runtime/engine/expansion31.js",
+    "./repair.js": "runtime/engine/repair.js"
   },
   "runtime/engine/ai.js": {},
-  "runtime/engine/character-artifacts.js": {},
+  "runtime/engine/character-artifacts.js": {
+    "./rules-and-grid.js": "runtime/engine/rules-and-grid.js"
+  },
   "runtime/portrait/svg-cropper.js": {},
   "runtime/portrait/portrait-manager.js": {},
   "runtime/effects/stage-renderer.js": {
     "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
-    "./tactical-vfx-kit.js": "runtime/effects/tactical-vfx-kit.js"
+    "./tactical-vfx-kit.js": "runtime/effects/tactical-vfx-kit.js",
+    "./role-score.js": "runtime/effects/role-score.js",
+    "./rose-field.js": "runtime/effects/rose-field.js"
   },
   "runtime/effects/atlas-manager.js": {},
   "runtime/bridge/bridge.js": {},
@@ -50,7 +59,12 @@
     "./status-panel-core.js": "runtime/ui/status-panel-core.js",
     "./perspective-stage.js": "runtime/ui/perspective-stage.js",
     "../../assets/scenes/installed-webp.js": "assets/scenes/installed-webp.js",
-    "./entrance-cinematics.js": "runtime/ui/entrance-cinematics.js"
+    "./entrance-cinematics.js": "runtime/ui/entrance-cinematics.js",
+    "../../assets/effects/manifest.js": "assets/effects/manifest.js",
+    "../effects/effect-atlas.js": "runtime/effects/effect-atlas.js",
+    "./resource-hud.js": "runtime/ui/resource-hud.js",
+    "../effects/rose-field.js": "runtime/effects/rose-field.js",
+    "../aincrad/skill-forms.js": "runtime/aincrad/skill-forms.js"
   },
   "runtime/engine/reward-resolver.js": {},
   "runtime/bridge/rp-hub-adapter.js": {
@@ -65,7 +79,8 @@
     "../ui/battle-host.js": "runtime/ui/battle-host.js",
     "../engine/reward-resolver.js": "runtime/engine/reward-resolver.js",
     "../engine/repair.js": "runtime/engine/repair.js",
-    "./session.js": "runtime/aincrad/session.js"
+    "./session.js": "runtime/aincrad/session.js",
+    "../engine/unit-builder.js": "runtime/engine/unit-builder.js"
   },
   "runtime/ui/panel-host.js": {
     "../portrait/portrait-manager.js": "runtime/portrait/portrait-manager.js",
@@ -86,7 +101,33 @@
     "../ui/status-panel-core.js": "runtime/ui/status-panel-core.js",
     "./session.js": "runtime/aincrad/session.js"
   },
-  "runtime/effects/tactical-vfx-kit.js": {},
+  "runtime/effects/tactical-vfx-kit.js": {
+    "./rose-field.js": "runtime/effects/rose-field.js"
+  },
   "runtime/effects/effect-atlas.js": {},
-  "assets/effects/manifest.js": {}
+  "assets/effects/manifest.js": {},
+  "runtime/bridge/campaign.js": {
+    "./rp-hub-adapter.js": "runtime/bridge/rp-hub-adapter.js",
+    "../ui/character-sheet.js": "runtime/ui/character-sheet.js",
+    "../engine/character-artifacts.js": "runtime/engine/character-artifacts.js",
+    "../engine/rules-and-grid.js": "runtime/engine/rules-and-grid.js",
+    "../engine/unit-builder.js": "runtime/engine/unit-builder.js",
+    "../aincrad/static-battle.js": "runtime/aincrad/static-battle.js",
+    "../aincrad/test-battle.js": "runtime/aincrad/test-battle.js"
+  },
+  "runtime/aincrad/test-battle.js": {
+    "../bridge/bridge.js": "runtime/bridge/bridge.js",
+    "../engine/unit-builder.js": "runtime/engine/unit-builder.js",
+    "../engine/rules-and-grid.js": "runtime/engine/rules-and-grid.js",
+    "../ui/battle-host.js": "runtime/ui/battle-host.js",
+    "./session.js": "runtime/aincrad/session.js"
+  },
+  "runtime/engine/bocchi.js": {},
+  "runtime/engine/saekano.js": {},
+  "runtime/engine/oregairu.js": {},
+  "runtime/ui/resource-hud.js": {},
+  "runtime/effects/role-score.js": {},
+  "runtime/effects/rose-field.js": {},
+  "runtime/engine/expansion31.js": {},
+  "runtime/aincrad/skill-forms.js": {}
 }

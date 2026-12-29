@@ -9,7 +9,7 @@ export class RPHubAdapter{
     for(let i=0;i<8;i++){
       try{
         const app=w.__vue_app__||w.document?.querySelector('#app')?.__vue_app__;
-        const proxy=app?._instance?.proxy||app?._container?._vnode?.component?.proxy;
+        const proxy=w.document?.querySelector("#app")?.__vue_app__?.aincradProxy||app?._instance?.proxy||app?._container?._vnode?.component?.proxy;
         if(proxy){const character=unwrap(proxy.currentCharacter);const templates=unwrap(character?.uiTemplates)||unwrap(proxy.currentUiTemplates)||[];const template=templates.find(t=>t&&(!this.templateName||t.name===this.templateName)&&t.enabled!==false&&(t.variableState||t.initialVariableState));return {w,p:proxy,character,templates,template};}
         if(w.parent===w)break;w=w.parent;
       }catch{break;}
@@ -19,11 +19,19 @@ export class RPHubAdapter{
   getScope(){const h=this.host();if(!h)return {characterId:'unknown',branchId:'main',scopeId:'unknown::main'};const branch=unwrap(h.p.currentStoryBranch)?.id||'main';const scope=h.w.RPHubStoryBranches?.getStoryBranchScopeId?.(h.character?.uuid,branch)||`${h.character?.uuid||'character'}::${branch}`;return {characterId:h.character?.uuid||'character',branchId:branch,scopeId:scope};}
   isGenerating(){const h=this.host();if(!h)return false;const status=unwrap(h.p.uiTemplateUpdateStatus);return !!unwrap(h.p.isConversationBusy)||['running','pending'].includes(status?.state);}
   getDocument(){const h=this.host();return h?.w?.document||null;}
+  receiptKey(){return 'aincrad.receipts.v3.'+this.getScope().scopeId}
+  hasReceipt(e){
+    if(!e?.id)return false
+    const rows=JSON.parse((this.host()?.w||this.win).localStorage.getItem(this.receiptKey())||'[]')
+    return rows.some(x=>x.id===e.id&&x.characterId===e.characterId&&x.type===e.type&&x.skillId===e.skillId&&x.questId===e.questId&&x.level===e.level&&x.worldStage===e.worldStage)
+  }
   async readVariables(){const h=this.host();if(!h?.template)throw new Error('RP-Hub 变量模板尚未就绪');return clone(h.template.variableState||h.template.initialVariableState||{});}
   async patchVariables(patch){
     const h=this.host();if(!h)throw new Error('不在 RP-Hub 对话界面内');if(this.isGenerating())throw new Error('正文仍在生成，稍后再写入变量');
     const utils=h.w.RPHubUiTemplateUtils,t=h.template;if(!utils?.applyUiTemplateUpdateListToTemplate)throw new Error('RP-Hub UI Template 更新 API 不可用');
-    const updates=utils.normalizeUiTemplateUpdateList(utils.parseUiTemplateUpdates(JSON.stringify(patch),[t]),[t]);
+    // 角色档案是动态 ID 表。带既有档案的导入卡不能以某个旧成员冻结整个表的字段。
+    const shape={...t,initialVariableState:{...t.initialVariableState,relationship_records:{},legacy_artifact_receipts:{}}}
+    const updates=utils.normalizeUiTemplateUpdateList(utils.parseUiTemplateUpdates(JSON.stringify(patch),[shape]),[shape]);
     const turns=h.w.RPHubContextUtils?.buildConversationTurnSnapshot?.(unwrap(h.p.chatHistory)||[])?.turns?.length||0;
     utils.applyUiTemplateUpdateListToTemplate(t,updates,{turn:turns,source:'generic-rpg-ui'});
     // Keep a full baseline in the bounded host change log, matching the source bridge's rollback strategy.

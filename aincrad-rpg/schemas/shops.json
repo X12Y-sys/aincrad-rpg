@@ -14,7 +14,11 @@
         "starter-short-sword",
         "starter-cloth-tunic",
         "small-healing-potion",
-        "emergency-rescue-potion"
+        "emergency-rescue-potion",
+        "starter-apprentice-staff",
+        "starter-apprentice-robe",
+        "starter-hunting-bow",
+        "starter-scout-jerkin"
       ],
       "services": [
         {

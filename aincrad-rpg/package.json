@@ -1,0 +1,27 @@
+{
+  "name": "aincrad-tactical-engine",
+  "version": "1.2.0-rc.5-aurora.66.safe.2",
+  "private": true,
+  "type": "module",
+  "description": "第一声钟 · 完整开发安全节点 02",
+  "scripts": {
+    "check": "node scripts/check-project.mjs",
+    "test": "npm run check && node scripts/protocol.mjs && node scripts/mem.mjs && node scripts/evidence.mjs && node scripts/cross.mjs && node scripts/growth.mjs && node scripts/attacks.mjs && node scripts/branches.mjs && node scripts/routes.mjs && node scripts/test-battle.mjs && node scripts/wind-arc.mjs && node scripts/regressions-27.mjs",
+    "test:glass": "node scripts/glass.mjs",
+    "test:hud": "node scripts/regressions-hud29.mjs",
+    "test:art29": "node scripts/score29-browser.cjs",
+    "test:folio": "node scripts/regressions-folio.mjs && node scripts/regressions-folio-actions.mjs && node scripts/regressions-folio-pair.mjs",
+    "test:folio:browser": "node scripts/score29-browser.cjs && node scripts/folio-combat-browser.cjs && node scripts/folio-aim-browser.cjs && node scripts/folio-pair-browser.cjs && node scripts/folio-trial-browser.cjs",
+    "test:board": "npm run check && node scripts/regressions-oregairu2.mjs && node scripts/regressions-oregairu5.mjs && node scripts/regressions-board.mjs && node scripts/regressions-saekano5.mjs && node scripts/regressions-saekano3.mjs && node scripts/regressions-bocchi7.mjs && node scripts/regressions-bocchi.mjs && node scripts/regressions-27.mjs",
+    "test:aurora": "node scripts/check-project.mjs && node scripts/regressions-aurora-rules.mjs && node scripts/regressions-aurora-forms.mjs && node scripts/regressions-aurora-equipment.mjs && node scripts/regressions-aurora-pacts.mjs && node scripts/regressions-aurora-audit.mjs && node scripts/regressions-aurora-trials.mjs && node scripts/regressions-folio-actions.mjs",
+    "test:aurora:browser": "node scripts/aurora-input-browser.cjs && node scripts/aurora-gallery-browser.cjs && node scripts/aurora-campaign-browser.cjs",
+    "test:aurora:frames": "node scripts/board-canvas.mjs",
+    "test:links": "node scripts/regressions-aurora-links.mjs",
+    "test:links:browser": "node scripts/aurora-links-browser.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6",
+    "playwright": "1.62.1"
+  }
+}

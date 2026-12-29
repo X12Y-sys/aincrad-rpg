@@ -1,3 +1,100 @@
+import { repairSkillList } from './repair.js';
+import {sevenRules} from './seven.js'
+import {bandRules} from './bocchi.js'
+import {saekanoRules} from './saekano.js'
+import {oregairuRules} from './oregairu.js'
+import {expansion31Rules} from './expansion31.js'
+const actingAs=(u,id)=>u?.档案ID===id||!!(u?.akaneAnalysis?.active&&u.akaneAnalysis.role===id)
+const MI='char-oshi-miyako',FR='char-oshi-frill'
+function criticalStats(u,acc,rate=0,bonus=0){
+ rate+=u.常态数值?.critRateBonus||0;bonus+=u.常态数值?.critDamageBonus||0
+ const edge=actingAs(u,FR)
+ for(const a of u.状态||[])if(a.生效){
+   rate+=a.暴击率修正||0;bonus+=a.暴击伤害修正||0
+   for(const e of a.效果||[]){
+     if(e.属性==='暴击率')rate+=e.数值||0
+     if(e.属性==='暴击伤害')bonus+=e.数值||0
+   }
+ }
+ const raw=.05+(acc||0)*.0035+rate+(edge?(u.edgePlus?.2:.15)+(u.sharp?.2:0):0)
+ return {暴击率:Math.min(1,Math.max(0,raw)),暴击伤害:Math.min(2.2,1.35+(acc||0)*.0035)+bonus+(edge?(u.edgePlus?.25:.15)+Math.max(0,raw-1)*.5:0)}
+}
+const actorFields={
+ [MI]:['domain','windPlus','windBond','windLove'],
+ [FR]:['opening','markTurns','edgePlus','keen','calm','sharp','kills','slideRound'],
+ 'char-oshi-mem':['memLedger','memBreakout','memTempo','memTurn'],
+ 'char-oshi-ruby':['starlight100','starSteps','starAttacked','afterglow','stageMove','stepDodge','rubyGrowth'],
+ 'char-oshi-aqua':['plans','aquaGrowth','planEntry','planRound','crisisRound','interveneRound'],
+ 'char-oshi-kana':['leading','follow','chain','realAttacks','kanaGrowth','kanaRange','kanaRangeRound','kanaSupport','supportRound','stageActed','stageSwitchRound','tearTarget'],
+ 'char-oshi-ai':['stageStars','topFan','everlasting']
+}
+function saveAct(u){
+ const a=u.akaneAnalysis
+ if(!a?.active||!actorFields[a.role])return
+ const ledger=(u.actingLedger??={})[a.role]={}
+ for(const k of actorFields[a.role]){
+   if(Object.hasOwn(u,k))ledger[k]=structuredClone(u[k])
+   delete u[k]
+ }
+}
+function restoreAct(u,a,round){
+ const saved=u.actingLedger?.[a.role]
+ if(saved)Object.assign(u,structuredClone(saved))
+ else if(a.role==='char-oshi-aqua')Object.assign(u,{plans:1,planEntry:true,planRound:round})
+ else if(a.role==='char-oshi-ruby')Object.assign(u,{starlight100:0,starSteps:0})
+ for(const key of ['memBreakout','everlasting','kanaGrowth','rubyGrowth','aquaGrowth'])
+   if(actorFields[a.role]?.includes(key))u[key]=a.growth?.[key]===true
+}
+const cleanseable=a=>a.生效&&a.可解除!==false&&a.可净化!==false&&!a.memMark&&!/黑星|精神崩溃|濒死|失衡/.test(a.名称)&&!['被动','形态','领域'].includes(a.来源用途)&&(a.负面===true||a.效果?.some(e=>delta(e)<0))
+const badCount=t=>new Set([...t.状态.filter(a=>a.生效&&(a.负面===true||a.效果.some(e=>delta(e)<0))).map(a=>a.id||a.名称),...['tacticalGap','illusion','hesitation','slowNext'].filter(k=>t[k]),...(Object.values(t.insight||{}).some(Boolean)?['看穿']:[])]).size
+const fixedStar=(u,n)=>gainStar(u,n,100)
+const familyActive=(f,u)=>['char-oshi-ai','char-oshi-aqua','char-oshi-ruby'].every(id=>f.单位.some(t=>t.阵营===u.阵营&&actingAs(t,id)&&!t.濒死&&!t.永久死亡&&t.当前资源.生命>0&&t.召唤兽!=='是'))
+// 由战斗界面注册，预测副本不会继承回调。
+const reactionPorts=new WeakMap()
+export function configureProtection(engine,rule,choose){
+ if(rule==null){reactionPorts.delete(engine);return}
+ if(!['专注值','魔力','行动点','危机预案'].includes(rule.resource)||!Number.isSafeInteger(rule.cost)||rule.cost<=0||typeof choose!=='function')throw Error('保护支付配置无效')
+ reactionPorts.set(engine,{...rule,choose})
+}
+export function connectProtection(engine,rule){
+ configureProtection(engine,rule,()=>false)
+}
+const rubyUnit=u=>actingAs(u,'char-oshi-ruby')
+const starTier=u=>rubyUnit(u)?(u.afterglow>u._回合?4:Math.min(4,Math.floor((u.starlight100||0)/2500))):0
+function starRate(u){
+ const focus=u.当前资源.专注值/Math.max(1,u.常态数值.最大专注值)
+ return 100+(focus>=.9?30:focus>=.6?20:focus>=.3?10:0)+([0,20,35,50][u.fanStage]||0)
+}
+function gainStar(u,base,rate=starRate(u)){
+ u.starlight100=Math.min(u.rubyGrowth?30000:20000,(u.starlight100||0)+base*rate)
+}
+// 数值永远从状态原值派生。方向按持有者收益判断。
+const memIds=['full-cheer','prank','viral-spread','sustain','reverse-edit','pin-trend','tempo-control','all-trending']
+const memIndex=s=>memIds.findIndex(id=>'char-oshi-mem-'+id===s?.id)+1
+function delta(e) {
+ if(e.叠加类别 && e.叠加类别!=='常规属性变化'||e.伤害乘区&&e.伤害乘区!=='加算区')return 0
+ if(e.类型==='属性修正'&&!['攻击','魔攻','防御','抗性','速度','命中','闪避','暴击率','暴击伤害'].includes(e.属性))return 0
+ if(e.类型==='属性修正')return e.数值-(e.计算方式==='乘算'?1:0)
+ if(e.类型==='改变伤害')return ((e.倍率??1)-1)*(e.伤害方向==='造成'?1:-1)
+ if(e.类型==='获得护盾')return Math.max(0,e.比例??e.数值??1)
+ if(e.类型==='恢复资源'&&e.资源==='生命')return Math.max(0,e.比例??e.数值??1)
+ if(e.类型==='造成伤害')return -Math.max(0,e.比例??e.威力??e.数值??1)
+ return ['穿透','抵抗','闪避'].includes(e.类型)?e.比例:0
+}
+const memEffects=a=>[...(a?.效果||[]),...(a?.触发规则||[]).flatMap(r=>r.执行效果||[])];
+function scaleEffect(e,f) {
+ if(!delta(e))return e
+ if(e.类型==='改变伤害')return {...e,倍率:1+(e.倍率-1)*f}
+ if(['获得护盾','恢复资源','造成伤害'].includes(e.类型))return {...e,...(e.比例!=null?{比例:e.比例*f}:{}),...(e.数值!=null?{数值:e.数值*f}:{}),...(e.威力!=null?{威力:e.威力*f}:{})}
+ if(e.类型!=='属性修正')return {...e,比例:e.比例*f}
+ const base=e.计算方式==='乘算'?1:0
+ return {...e,数值:base+(e.数值-base)*f}
+}
+function markedEffect(u,e){
+ if(e.amplifiable===false)return e
+ const name=delta(e)>0?'应援':'捣乱'
+ return u.状态.some(s=>s.生效&&s.memMark&&s.名称===name)?scaleEffect(e,1.3):e
+}
 import { normalizeAincradWire } from './aincrad-wire.js';
 import { BATTLEFIELD_SIZE, isBattlefieldSize } from './battlefield-size.js';
 import { UnitBuilder, weightedSpecies } from './unit-builder.js';
@@ -92,7 +189,7 @@ const 比较表 = ['自身生命比例', '自身魔力比例', '自身专注值�
 const 常驻类型 = ['属性修正', '改变伤害', '改变伤害类型', '限制生命损失', '限制行动', '限制移动', '限制技能', '开放技能', '切换形态', '穿透', '抵抗', '侵蚀抗性', '效果抵抗', '闪避', '四维加成', '反击', '架势', '失衡增加', '召唤延长', '控制延长'];
 /** 按行动点放大威力（用户定）：主动出招的攻击招，2 点 ×1.4、3 点 ×1.8，每多 1 点再 +0.4；1 点和 0 点不变；普通武器攻击是基本功，不放大。招式数据里写的是原始威力，结算与 AI 估算时乘上。
  *  显示工具.mjs 里有同样的一份（世界图的规则包只收 数值.mjs 与显示工具，不能从引擎导入）。 */
-const 行动点威力倍率 = s => { const ap = Math.max(0, Number(s?.行动消耗) || 0); return ap <= 1 || s?.名称 === '普通武器攻击' ? 1 : 1 + 0.4 * (ap - 1); };
+const 行动点威力倍率 = s => { if(s?.手动倍率)return 1; if(/^(char|basic|skill|ult)-(kikuri|nijika|ryo|ikuyo|seika|pa-san|hitori)-/.test(s?.id))return 1; const ap = Math.max(0, Number(s?.基础威力评级AP ?? s?.行动消耗) || 0); return ap <= 1 || s?.名称 === '普通武器攻击' ? 1 : 1 + 0.4 * (ap - 1); };
 /** 伤害保底（用户定 35%）：按攻击、魔攻算的伤害，减去防御或抗性后至少留下攻击、魔攻的这一成，越阶打高防御、高魔抗的对手不至于打不动。 */
 const 保底伤害 = 0.35;
 /** 闪避：总闪避率封顶五成；范围招（非单体）的闪避率再减半。 */
@@ -315,7 +412,7 @@ function 校验效果(xs, 场景, depth = 0) {
     }
     if (e.类型 === '属性修正') {
       要求(场景 === '常驻', '属性修正必须写入状态的效果，不可作为即时动作');
-      枚举(e.属性, mimickedStats, '属性（本版不派生四维）');
+      枚举(e.属性, [...mimickedStats,'暴击率','暴击伤害'], '属性（本版不派生四维）');
       枚举(e.计算方式, ['增加比例', '乘算', '加值'], '计算方式');
       数字(e.数值, '属性修正数值', e.计算方式 === '乘算' ? 0 : -Number.MAX_VALUE);
       枚举(e.叠加类别 ?? '常规属性变化', ['常规属性变化', '独立增益', '技能代价'], '叠加类别');
@@ -435,6 +532,8 @@ function 规范技能(raw, depth = 0) {
     if (k === '生命比例') 要求(Number.isFinite(s.资源消耗[k]) && s.资源消耗[k] >= 0 && s.资源消耗[k] < 1, '生命比例必须在 0 到 1 之间');
     else 数字(s.资源消耗[k], `${k}消耗`, 0, true);
   }
+  if(s.costCurrentHpPct!==undefined)要求(Number.isFinite(s.costCurrentHpPct)&&s.costCurrentHpPct>0&&s.costCurrentHpPct<=1,'现血代价越界')
+  if(s.targetType==='own_pillar')要求(s.目标==='指定位置','音柱必须按坐标选择')
   数组(s.使用条件, '使用条件'); s.使用条件.forEach(c => 校验条件(c)); 校验次数(s.次数限制);
   要求(s.次数限制?.统计周期 !== '状态存续期', '技能次数限制不能使用状态存续期，请在状态触发规则中指定');
   数组(s.标签, '技能标签'); s.标签.forEach(t => 文本(t, '技能标签')); 枚举(s.误伤友方, ['是', '否'], '误伤友方');
@@ -455,13 +554,13 @@ function 规范技能(raw, depth = 0) {
   if (r.形状 === '全体') 要求(['敌方全体', '己方全体'].includes(s.目标), '全体范围必须使用全体目标');
   if (s.目标.endsWith('全体')) 要求(r.形状 === '全体', '全体目标必须使用全体范围');
   if (r.形状 === '自身') 要求(s.目标 === '自己', '自身范围必须使用自己目标');
-  s.效果 = 校验效果(s.效果, '技能', depth + 1); 要求(s.效果.length > 0, '技能效果不得为空');
+  s.效果 = 校验效果(s.效果, '技能', depth + 1); 要求(s.效果.length > 0 || /^(char|passive|skill|ult)-(kikuri|nijika|ryo|ikuyo|seika|pa-san|hitori|eriri|utaha|megumi|izumi|michiru|shizuka|haruno|saki|iroha|yui|komachi|yumiko|yukino|ebina|tomori|soyo|taki|rana|anon|sakiko|mutsumi|mortis|nyamu|uika|umiri|nina|momoka|subaru|tomo|rupa|kirito|klein|agil|diabel|kibaou|heathcliff|keita|tetsuo|sasamaru|ducker|tomoya|iori|hachiman|saika|zaimokuza|hayato|asuna|argo|sachi|lisbeth|silica|mana)-/.test(s.id) || ['char-oshi-miyako-wind-veil','char-oshi-miyako-risk-rebalance','char-oshi-miyako-tailwind-shift','char-oshi-frill-mark-step','char-oshi-frill-calm-stance'].includes(s.id) || memIndex(s)>=3||['kana-stage-switch','kana-active-02', 'kana-active-05', 'kana-active-08', 'oshi-aqua-tactical-order', 'oshi-aqua-basic-care', 'oshi-aqua-symptomatic-care', 'oshi-aqua-emergency-care', 'oshi-ruby-star-step', 'char-akane-behavior-rehearsal', 'char-akane-improvisation', 'char-akane-dual-role', 'char-akane-empathic-sketch', 'char-akane-self-interpretation','char-akane-psychological-sketch','char-oshi-ai-encore','char-oshi-ai-true-love','char-oshi-ai-false-love'].includes(s.id), '技能效果不得为空');
   // 架势招：同一系列在架势里按招序接着打，连段效果在本招效果之后追加结算。
   if (s.架势 !== undefined) 文本(s.架势, '架势系列');
   if (s.招序 !== undefined) { 要求(s.架势 !== undefined, '招序需要架势系列'); 数字(s.招序, '招序', 1, true); }
   if (s.连段效果 !== undefined) { 要求(s.招序 > 1, '连段效果需要招序 2 以上'); s.连段效果 = 校验效果(s.连段效果, '技能', depth + 1); }
   // 首项跃步尚未改变目标占格；纯敌方单体落点必有活敌，与自身跃步约束矛盾。
-  const first = s.效果[0];
+  const first = s.效果[0]??{};
   要求(!(s.目标 === '敌方单体' && s.误伤友方 === '否' && first.类型 === '位移' && first.方向 === '选定位置' && (first.作用对象 === undefined || first.作用对象 === '自己')), '选定位置的自身位移不能以存活敌方单体为落点，请使用指定位置或自己目标');
   s.作用自身 ??= s.目标 === '自己' || !含伤害(s.效果) && ['友方单体', '己方全体', '任意单体'].includes(s.目标) ? '是' : '否';
   枚举(s.作用自身, ['是', '否'], '作用自身');
@@ -568,7 +667,8 @@ class 续行与设置部分 {
           if (!u.状态.includes(s)) continue;
           // 正文已越过一次自身开始；只启用待生效机制，不重放周期触发。
           if (!s.生效) this._启用状态(u, s, { 目标: [u] });
-          if (u.状态.includes(s) && s.计时节点 === '自身回合结束' && s.剩余回合 !== null) {
+          if(s.pin<=u._回合)delete s.pin
+          if (u.状态.includes(s) && s.计时节点 === '自身回合结束' && s.剩余回合 !== null&&(!s.untilTurn||u._回合>=s.untilTurn)) {
             s.剩余回合--; if (s.剩余回合 <= 0) this._解除(u, s, { 目标: [u] });
           }
         }
@@ -593,6 +693,7 @@ class 续行与设置部分 {
             this._mentalCheck(u, '战斗续行首次濒死');
           }
           u.当前资源[k] = nextValue;
+          if(!存活(u)){delete u.domain;delete u.opening}
         }
       }
       for (const [u, v] of 更新) if (v.位置 !== undefined || 存活(u) && before.单位.find(old => old.出场称呼 === u.出场称呼).当前资源.生命 === 0) u.位置 = this._续行落点(u, u.位置);
@@ -600,7 +701,7 @@ class 续行与设置部分 {
         u.位置 = this._续行落点(u, u.位置, 自动位置); f.单位.push(u);
       }
       for (const { u } of 援军) {
-        this._入场效果(u);
+        this._入场效果(u);this._风弧入场(u);
       }
       if (继续) for (const u of f.单位) {
         for (const k of Object.keys(u.冷却)) u.冷却[k] = Math.max(0, u.冷却[k] - 1);
@@ -635,8 +736,9 @@ class 续行与设置部分 {
       if (结果) { f.结束 = true; this._完成战斗结束(!继续 || 结果 === '己方失败' ? 结果 : undefined); }
       else {
         f.当前行动者 = actor.出场称呼; f.索引 = f.顺序.indexOf(actor.出场称呼); f.阶段 = '行动中';
-        f.回合序号++; actor._回合++; actor.当前行动点 = this._起手行动点(actor); actor.当前移动额度 = this._移动额度上限(actor); actor.零点次数 = 0; actor._AI次数 = {}; actor._AI步数 = 0;
-        this._重置(actor, '自身回合开始');
+        f.回合序号++; actor._回合++; actor.当前行动点 = this._起手行动点(actor); this._节奏预约(actor); actor.当前移动额度 = this._移动额度上限(actor); actor.零点次数 = 0; delete actor.stageActed; delete actor.stageSwitchRound; actor._AI次数 = {}; actor._AI步数 = 0;
+        this._bandStart(actor); this._saekanoStart(actor); this._oregairuStart(actor); this._exp31Start(actor);
+    this._风弧回合(actor);this._重置(actor, '自身回合开始');
         this._事件({ 类型: '行动开始', 行动者: actor.出场称呼 });
       }
       const 变化 = [], 状态摘要 = u => u.状态.map(s => ({ 名称: s.名称, 剩余回合: s.剩余回合, 层数: s.层数, 生效: s.生效, 施加者: s.施加者, 来源: s.来源 ?? null }));
@@ -654,7 +756,9 @@ class 续行与设置部分 {
     });
   }
   _事务(fn) {
-    const backup = 复制(this._场), start = this._场.事件.length;
+    // Events are append-only. A rollback only needs the pre-action list.
+    const backup=复制({...this._场,事件:[]}),start=this._场.事件.length
+    backup.事件=this._场.事件.slice()
     this._预算 = 0; this._触发链 = new Set(); this._阶段 = ''; this._追加深度 = 0;
     try { fn(); return { 成功: true, 错误: '', 事件: 复制(this._场.事件.slice(start)), 状态: this.获取状态() }; }
     catch (e) { this._场 = backup; return { 成功: false, 错误: `结算失败：${e.message}`, 事件: [], 状态: this.获取状态() }; }
@@ -680,7 +784,9 @@ class 续行与设置部分 {
     });
   }
   设置操控(称呼, 操控) {
-    return this._事务(() => {
+    return this._事务(()=>this._切换操控(称呼,操控))
+  }
+  _切换操控(称呼,操控) {
       const u = this._单位(称呼), f = this._场;
       要求(是队友(u), '仅己方单位可以设置操控'); 枚举(操控, ['是', '否'], '操控');
       if (u.操控 === 操控) return;
@@ -690,11 +796,14 @@ class 续行与设置部分 {
         if (this._叙事()) f.等待正文 = 操控 !== '是';
       }
       this._事件({ 类型: '操控变更', 目标: 称呼, 操控 });
-    });
+  }
+  批量操控(names,mode){
+    const allies=this._场.单位.filter(u=>是队友(u)&&names.has(u.出场称呼))
+    for(const u of allies)this._切换操控(u.出场称呼,mode)
   }
   切换验收行动者(称呼, 重置额度 = false) {
     return this._事务(() => {
-      const f = this._场, unit = this._单位(称呼);
+      const f = this._场, unit = this._单位(称呼);f.test=true
       要求(!f.结束 && 是队友(unit) && 存活(unit), '只能在进行中的战斗切换至可行动己方单位');
       const index = f.顺序.indexOf(称呼);
       if (index < 0) f.顺序.push(称呼);
@@ -718,27 +827,28 @@ return {续行与设置部分};
 
 const 模块5=(()=>{
 // 移动、几何与施放：可达格、方向与范围、预览与预测、技能落地和操作记录。
-const { 生命代价, 自身范围伤害, 复制, 要求, 距离, 格键, 在场, 濒死, 存活, 体型, 重叠, 占格, 占有, 占格键, 点距, 单位距, 界内, 原点, 属性表, 朝向表, 方向名称, 实际行动消耗 , 变身封招, 实际半径, 含伤害 }=模块3;
+const { 同格, 规范技能, 生命代价, 自身范围伤害, 复制, 要求, 距离, 格键, 在场, 濒死, 存活, 体型, 重叠, 占格, 占有, 占格键, 点距, 单位距, 界内, 原点, 属性表, 朝向表, 方向名称, 实际行动消耗 , 变身封招, 实际半径, 含伤害 }=模块3;
 /** 回报里挡下的非状态效果怎么称呼。 */
 const 抵抗称呼 = { 驱散增益: '驱散', 移除状态: '解除状态', 位移: '位移', 强制位移: '推拉', 恢复资源: '恢复', 获得护盾: '护盾', 即死: '即死' };
 
 class 移动与施放部分 {
-  _行动者(name, 结束 = false) {
+  _行动者(name, 结束 = false, 解控 = false) {
     要求(!this._场.结束, '战斗已经结束'); const u = this._单位(name);
     要求(this._场.当前行动者 === name, '仅当前行动者可以操作');
     要求(this._场.阶段 === '行动中' && !this._场.等待正文, '当前阶段不可行动，等待正文接续或自动推进');
     if (this._叙事()) 要求(u.阵营 === '己方' && u.操控 === '是', '叙事模式仅当前操控人物可以行动');
-    if (!结束) { 要求(存活(u), '行动者已失去战斗能力'); 要求(!this._常驻(u, '限制行动').some(e => e.限制项目 === '正常行动'), '状态限制正常行动'); }
+    if (!结束) { 要求(存活(u), '行动者已失去战斗能力'); 要求(解控||!this._常驻(u, '限制行动').some(e => e.限制项目 === '正常行动'), '状态限制正常行动'); }
     return u;
   }
   _路径表(u) {
+    if(this._arRoot(u))return new Map([[格键(u.位置), [复制(u.位置)]]]);
     const map = new Map([[格键(u.位置), [复制(u.位置)]]]), queue = [u.位置];
-    const 阻挡 = new Set(this._场.单位.filter(v => 在场(v) && v.阵营 !== u.阵营).flatMap(v => 占格键(v)));
+    const 阻挡 = (this._saekanoPassThrough?.(u)||u.档案ID==='char-rana') ? new Set() : new Set(this._场.单位.filter(v => 在场(v) && v.阵营 !== u.阵营).flatMap(v => 占格键(v)));
     for (let i = 0; i < queue.length; i++) {
       const p = queue[i], path = map.get(格键(p)); if (path.length - 1 >= Math.max(0, Number(u.当前移动额度 ?? u.移动额度上限 ?? 4))) continue;
       for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
         const q = { 列: p.列 + dx, 行: p.行 + dy }, key = 格键(q);
-        if (!界内(u, q, this._地图()) || map.has(key) || 占格键(u, q).some(k => 阻挡.has(k))) continue;
+        if (!界内(u, q, this._地图()) || this._blocked(u,q) || map.has(key) || 占格键(u, q).some(k => 阻挡.has(k))) continue;
         map.set(key, [...path, q]); queue.push(q);
       }
     }
@@ -747,21 +857,374 @@ class 移动与施放部分 {
   可移动格(name) {
     try {
       const u = this._行动者(name); if ((u.当前移动额度 ?? u.移动额度上限 ?? 0) < 1 || this._常驻(u, '限制移动').length) return [];
-      return 复制([...this._路径表(u).values()].filter(p => p.length > 1).map(p => p.at(-1)));
+      const occ = new Set(this._场.单位.filter(v => 在场(v) && v.阵营 !== u.阵营).flatMap(v => 占格键(v)));
+      return 复制([...this._路径表(u).values()].filter(p => p.length > 1 && !occ.has(格键(p.at(-1)))).map(p => p.at(-1)));
     } catch { return []; }
   }
+  _保护选择(u,ctx){
+    const port=reactionPorts.get(this)
+    if(!port||this._预测||this._试算保护)return
+    const f=this._场,seq=ctx.技能序号
+    for(const ally of new Set(ctx.目标)){
+      if(!存活(ally)||ally.阵营===u.阵营||ally.召唤兽==='是')continue
+      for(const g of f.单位){
+        if(g===ally||g.阵营!==ally.阵营||!存活(g)||g.召唤兽==='是'||g.guardPaidSequence===seq)continue
+        if(!actingAs(g,'char-oshi-aqua')||(g.plans??0)<1)continue
+        if(port.side&&g.阵营!==port.side||this._常驻(g,'限制行动').some(e=>['正常行动','反应行动'].includes(e.限制项目)))continue
+        const ap=port.resource==='行动点',plan=port.resource==='危机预案',wallet=ap||plan?g:g.当前资源,key=ap?'当前行动点':plan?'plans':port.resource
+        if(!(wallet[key]>=port.cost))continue
+        const eventId=[f.combatId,seq,ally.出场称呼,g.出场称呼].join('/')
+        const option={eventId,sequence:seq,ally:ally.出场称呼,guard:g.出场称呼,skill:ctx.技能.名称,cost:plan?g.plans:port.cost,resource:port.resource}
+        if(port.choose(Object.freeze(option))!==true)continue
+        要求(g.guardPaidSequence!==seq&&wallet[key]>=port.cost,'保护已支付或余额不足')
+        const plansBefore=g.plans||0
+        wallet[key]-=port.cost
+        g.guardPaidSequence=seq
+        const receipt={...option,plans:plansBefore}
+        g.lastProtection=receipt
+        ctx.transfers.push(receipt)
+        this._事件({类型:'代为承伤',行动者:option.guard,目标:option.ally,预案:receipt.plans,反应凭证:eventId,资源:port.resource,消耗:option.cost})
+        break
+      }
+    }
+  }
+  _扩展准备(u,s,p){
+    s=this._arQuote(u,this._oregairuQuote(u,this._saekanoQuote(u,this._sevenQuote(u,s,p))),p)
+    if(/^(char|basic)-(kikuri|hitori|nijika)-/.test(s.id))s=this._bandPrepare(u,s,p)
+    if(s.行动消耗===3)s={...s,基础威力评级AP:3}
+    if(s.id===MI+'-risk-rebalance')要求(u.domain,'需要风障领域')
+    if(s.id===FR+'-execution-arc'&&u.opening){
+      const t=this._场.单位.find(v=>v.出场称呼===u.opening&&存活(v))
+      if(t&&p?.列===t.位置.列&&p?.行===t.位置.行)s={...s,射程:3}
+    }
+    if(s.id===FR+'-cross-slash'&&p?.列)要求(p.列===u.位置.列||p.行===u.位置.行,'需要直线目标')
+    if(u.stall&&(/mark-step|cross-slash|execution-arc|amethyst-finale/.test(s.id)||s.效果.some(e=>e.类型==='位移')))要求(false,'滞风限制位移')
+    if((s.id===MI+'-crimson-bastion'&&u.windPlus)||(s.id===FR+'-amethyst-finale'&&u.edgePlus))
+      s={...s,行动消耗:2,冷却回合:3,资源消耗:{...s.资源消耗,专注值:u.windPlus?30:45},基础威力评级AP:3}
+    const hit=(威力,段数=1,magic=false)=>({类型:'造成伤害',伤害类型:magic?'魔法':'物理',数值来源:magic?'魔攻':'攻击',威力,元素:'无',段数,失衡增加:0})
+    if(['kana-active-02','kana-active-05','kana-active-08'].includes(s.id)){
+      const dual={'kana-active-02':u.leading?'主角「聚光蓄势」':'配角「迟疑」','kana-active-05':u.leading?'主角「独角戏」':'配角「最佳搭档」','kana-active-08':u.leading?'主角「唯一主演」':'配角「华彩合演」'}
+      s={...s,显示名称:dual[s.id]}
+    }
+    if(s.id==='kana-active-08'&&u.kanaGrowth)s={...s,行动消耗:2,冷却回合:3,资源消耗:{魔力:30,专注值:30}}
+    if(s.id==='oshi-ruby-supernova'&&u.rubyGrowth)s={...s,行动消耗:2,冷却回合:2,资源消耗:{魔力:0,专注值:30}}
+    if(s.id==='oshi-aqua-vow-of-return'&&u.aquaGrowth)s={...s,行动消耗:2,冷却回合:3,资源消耗:{魔力:30,专注值:30}}
+    if(s.id==='oshi-aqua-tactical-order'&&u.aquaGrowth)s={...s,资源消耗:{魔力:0,专注值:10}}
+    if(s.starCost)要求((u.starlight100||0)>=100*s.starCost,'星光不足')
+    if(s.id==='oshi-ruby-supernova'&&p?.variant==='zenith')
+      return {...s,目标:'敌方单体',射程:1,范围:{形状:'单体'},效果:[{...hit(1.2,4),元素:'光'}]}
+    if(s.id==='oshi-ruby-star-step'){
+      const path=this._路径表({...u,当前移动额度:2}).get(格键(p))
+      要求(path?.length>1&&!this._常驻(u,'限制移动').length,'星舞步缺少可达路径')
+    }
+    if(u.leading){
+      if(s.id==='kana-active-02')return {...s,目标:'自己',作用自身:'是',范围:{形状:'自身'},射程:0,用途:'强化'}
+      if(['kana-active-05','kana-active-08'].includes(s.id))
+        return {...s,目标:'敌方单体',射程:1,范围:{形状:'单体'},用途:'攻击',效果:s.id.endsWith('05')?[hit(1.7)]:[hit(1.1,4)]}
+    }
+    if(s.id==='char-akane-self-interpretation')要求(immersed(u)&&!u.selfForm,'需要完全沉浸且不在本色')
+    if(s.id==='char-akane-solo-finale')要求(u.selfForm,'需要本色演绎')
+    if(['char-akane-dual-role','char-akane-improvisation'].includes(s.id))要求(u.akaneAnalysis?.active&&!u.selfForm,'需要普通演绎')
+    if(s.id==='char-oshi-ai-idol'&&u.everlasting)return {...s,行动消耗:2,冷却回合:3,范围:{形状:'周围',半径:5}}
+    return s
+  }
+  _扩展结算(u,s,ctx,p,before){
+    const t=ctx.目标[0],hits=[...new Set(ctx.命中单位)],f=this._场
+    if(u.档案ID==='player'&&s.用途==='攻击'&&!s.演绎来源){
+      const enemy=hits.find(x=>x.阵营!==u.阵营)
+      const a=f.单位.find(x=>x.sincere&&存活(x)&&x.阵营===u.阵营)
+      if(enemy&&a&&a.heartRound!==f.轮次){
+        a.heartRound=f.轮次
+        const map=enemy.insight??={}
+        map[a.出场称呼]=Math.min(5,(map[a.出场称呼]||0)+1)
+        a.heartMark={name:enemy.出场称呼,end:a._回合+1}
+      }
+    }
+    const allies=f.单位.filter(v=>存活(v)&&v.阵营===u.阵营&&单位距(u,v)<=2)
+    const care=(v,h,m,stabilize)=>{
+      const initial=v.当前资源.生命,hp=this._数值(v).最大生命,ratio=before.get(v)
+      this._恢复(v,'生命',(h*hp+m*this._数值(u).魔攻)*(ratio<=.2?1.5:ratio<=.4?1.25:1),{...ctx,目标:[v]})
+      if(initial<v.当前资源.生命&&u!==v)this._事件({类型:'有效治疗',行动者:u.出场称呼,目标:v.出场称呼,演绎来源:s.演绎来源})
+      if(stabilize&&ratio<=.2){v.stableUntil=v._回合+1;v.stableRate=u.aquaGrowth?.4:.3}
+    }
+    switch(s.id){
+      case 'oshi-aqua-basic-care':care(t,.15,.5);break
+      case 'oshi-aqua-emergency-care':care(t,.25,.8,true);break
+      case 'oshi-aqua-symptomatic-care':{
+        const state=t.状态.find(a=>cleanseable(a)&&(!p?.instanceId||a.instanceId===p.instanceId))
+        if(state)this._解除(t,state)
+        care(t,.1,.5)
+        break
+      }
+      case 'oshi-aqua-vow-of-return':for(const v of allies)care(v,.15,.5,true);break
+      case 'oshi-aqua-tactical-order':t.order={mode:p?.mode||'attack',end:t._回合+1,source:u.出场称呼,bonus:(u.aquaGrowth?.3:.25)+(u.mutualWatch&&t.档案ID==='player'?.1:0),steps:(u.aquaGrowth?3:2)+(u.mutualWatch&&t.档案ID==='player'?1:0)};break
+      case 'oshi-aqua-tactical-response':for(const v of hits)if(ctx.debuffs?.[v.出场称呼]>0)v.slowNext=true;break
+      case 'oshi-ruby-star-step':{
+        const path=this._路径表({...u,当前移动额度:2}).get(格键(p))
+        const steps=Math.min(4-(u.starSteps||0),path.length-1)
+        u.starSteps=(u.starSteps||0)+steps
+        gainStar(u,steps)
+        u.位置=复制(path.at(-1));u.stepDodge=true
+        this._事件({类型:'移动',行动者:u.出场称呼,路径:path,起点:path[0],终点:u.位置,行动消耗:0})
+        break
+      }
+      case 'oshi-ruby-own-the-stage':u.stageMove=Math.min(3,hits.length);break
+      case 'oshi-ruby-supernova':u.afterglow=u._回合+2;break
+      case 'kana-active-02':
+        if(u.leading){
+          this._恢复(u,'专注值',20,ctx);u.chain=Math.min(3,(u.chain||0)+1)
+          u.nextBoost={bonus:.3,end:u._回合+1}
+        }else if(t){t.hesitation=t._回合+1;u.tearTarget={name:t.出场称呼,end:u._回合+1}}
+        break
+      case 'kana-active-05':if(!u.leading)t.nextBoost={bonus:.25,partner:true,end:t._回合+1};break
+      case 'kana-active-08':if(!u.leading)for(const v of allies)if(v!==u)v.nextBoost={bonus:.3,encore:true,end:v._回合+1};break
+      case 'char-akane-behavior-rehearsal':if(t)t.rehearsal=u.出场称呼;break
+      case 'char-akane-empathic-sketch':
+        for(const v of f.单位)if(v.resonance?.owner===u.出场称呼)delete v.resonance
+        t.resonance={owner:u.出场称呼,end:t._回合+2}
+        break
+      case 'char-akane-improvisation':u.improv=u._回合+1;break
+      case 'char-akane-dual-role':{
+        const raw=this._借角技能(u,t,p)
+        u.技能.push(规范技能({...raw,演绎来源:t.出场称呼,dualBorrow:true}))
+        u.冷却[raw.名称]??=0
+        break
+      }
+      case 'char-akane-self-interpretation':{
+        const snapshot=u.akaneAnalysis
+        this._清理演绎(u,false)
+        if(snapshot)u.akaneAnalysis={...snapshot,active:false}
+        u.selfForm=true
+        const skill=规范技能({...s,id:'char-akane-solo-finale',作用自身:'否',名称:'独幕·星夜璀璨',用途:'攻击',目标:'指定位置',射程:5,范围:{形状:'区域',半径:2},行动消耗:2,基础威力评级AP:2,资源消耗:{魔力:30,专注值:0},冷却回合:immersed(u)?2:3,效果:[{类型:'造成伤害',伤害类型:'魔法',数值来源:'魔攻',威力:1.8,元素:'无',段数:1,失衡增加:0}]})
+        u.技能=u.技能.map(k=>k.id===s.id?skill:k);u.selfSkill=s;u.冷却[skill.名称]??=0
+        break
+      }
+    }
+    if(s.dualBorrow){u.技能=u.技能.filter(k=>!k.dualBorrow);delete u.冷却[s.名称];delete u._次数[s.名称]}
+    if(s.演绎来源&&s.效果.some(e=>['造成伤害','恢复资源','获得护盾'].includes(e.类型)))delete u.improv
+    for(const v of hits){
+      
+      if(v.order?.mode==='defend')delete v.order
+      delete v.stableUntil
+    }
+    if(hits.length){
+      if(hits.some(v=>v.出场称呼===u.rehearsal))delete u.rehearsal
+      if(u.order?.mode==='attack'){this._事件({类型:'有效指令',行动者:u.order.source,目标:u.出场称呼});delete u.order}
+      delete u.hesitation
+    }
+    for(const r of ctx.transfers||[]){
+      const guard=this._单位(r.guard)
+      if(!actingAs(guard,'char-oshi-aqua'))continue
+      guard.plans=0
+      if(guard.interveneRound!==f.轮次&&存活(guard)){
+        const boost=guard.aquaGrowth&&familyActive(f,guard)&&(actingAs(this._单位(r.ally),'char-oshi-ai')||actingAs(this._单位(r.ally),'char-oshi-ruby'))
+        this._恢复(guard,'专注值',boost?20:10,{目标:[guard]})
+        guard.interveneRound=f.轮次
+      }
+    }
+    for(const a of f.单位.filter(v=>存活(v)&&actingAs(v,'char-oshi-aqua'))){
+      if(ctx.transfers?.some(r=>r.guard===a.出场称呼)){a.plans=0;continue}
+      if(a.crisisRound===f.轮次)continue
+      const choices=f.单位.filter(v=>v!==a&&v.阵营===a.阵营&&v.召唤兽!=='是'&&before.get(v)>.4&&v.当前资源.生命/this._数值(v).最大生命<=.4)
+      const ratio=v=>v.当前资源.生命/this._数值(v).最大生命
+      const crisis=choices.sort((x,y)=>ratio(x)-ratio(y))[0]
+      if(crisis){
+        const amount=a.aquaGrowth&&familyActive(f,a)&&(actingAs(crisis,'char-oshi-ai')||actingAs(crisis,'char-oshi-ruby'))?2:1
+        a.crisisRound=f.轮次;a.plans=Math.min(4,(a.plans||0)+amount)
+        this._事件({类型:'危机预案',行动者:a.出场称呼,目标:crisis.出场称呼,层数:a.plans})
+      }
+    }
+  }
+  _借角技能(u,t,p){
+    return t?.技能.find(k=>k.用途!=='被动'&&!k.演绎来源&&!['普通武器攻击','处决','防御架势'].includes(k.名称)&&!u.技能.some(x=>x.名称===k.名称)&&!k.id?.startsWith('char-akane-')&&(!(p?.borrowId||p?.instanceId)||(p.borrowId||p.instanceId)===k.id))
+  }
+  _明星轮初(){
+    this._风弧轮初()
+    const f=this._场
+    for(const a of f.单位.filter(存活)){
+      if(rubyUnit(a)&&!a.starEntry&&f.轮次===1){
+        const present=id=>f.单位.some(v=>存活(v)&&v.阵营===a.阵营&&v.档案ID===id)
+        a.starEntry=true
+        fixedStar(a,(present('char-oshi-ai')?20:0)+(present('char-oshi-aqua')?10:0))
+      }
+      if(actingAs(a,'char-oshi-aqua')&&a.planRound!==f.轮次){
+        if(!a.planEntry){
+          a.plans=1+['char-oshi-ai','char-oshi-ruby'].filter(id=>f.单位.some(v=>存活(v)&&v.阵营===a.阵营&&v.档案ID===id)).length
+          a.planEntry=true
+        }else a.plans=Math.min(4,a.plans+1)
+        a.planRound=f.轮次
+      }
+      if(a.档案ID!=='char-akane'||a.insightRound===f.轮次)continue
+      a.insightRound=f.轮次
+      for(const t of f.单位.filter(存活))if(t.阵营!==a.阵营){
+        const map=t.insight??={}
+        const previous=map[a.出场称呼]||0
+        map[a.出场称呼]=Math.min(5,previous+1)
+        if(previous<5){
+          const chain=t.naturalInsight??={}
+          chain[a.出场称呼]=(chain[a.出场称呼]||0)+1
+          if(chain[a.出场称呼]===5)this._事件({类型:'自然看穿满层',行动者:a.出场称呼,目标:t.出场称呼})
+        }
+      }
+    }
+    this._舞台刷新()
+  }
+  _舞台刷新(){
+    const f=this._场, sources=f.单位.filter(v=>actingAs(v,'char-oshi-ai'))
+    for(const v of f.单位)if(v.fanStage)v.fanStage=0
+    if(!sources.length)return
+    for(const a of sources){
+      const previous=a.stageStars||0
+      a.stageStars=0
+      a.topFan=0
+      for(const t of f.单位){
+        if(a===t||t.阵营!==a.阵营||t.召唤兽==='是')continue
+        const special=a.onlyStar&&t.档案ID==='player'
+        const family=special||actingAs(a,'char-oshi-ai')&&['char-oshi-ruby','char-oshi-aqua','char-oshi-miyako'].some(id=>actingAs(t,id))
+        const key=a.出场称呼
+        const history=t.fanProgress??={}
+        const state=history[key]??={rounds:Math.max(0,f.轮次-(t.fanSince?.[key]??f.轮次))}
+        if(!存活(a)||!存活(t)){
+          state.inside=false;delete state.until;continue
+        }
+        const inside=family||单位距(a,t)<=(a.everlasting?5:4)
+        if(!inside){
+          if(state.inside&&a.everlasting)state.until=(t._回合||0)+1
+          state.inside=false
+          if(!state.until||state.until<(t._回合||0))continue
+        }else{
+          if(state.inside&&state.round<f.轮次)state.rounds++
+          state.inside=true;state.round=f.轮次;delete state.until
+        }
+        const rounds=state.rounds
+        const rank=family||rounds>=(a.everlasting?3:4)?3:rounds>=(a.everlasting?1:2)?2:1
+        t.fanStage=Math.max(t.fanStage||0,rank)
+        a.stageStars+=special?5:rank
+        a.topFan=Math.max(a.topFan,rank)
+      }
+      if(a.stageStars>=9&&previous<9)this._事件({类型:'奇迹舞台',行动者:a.出场称呼})
+    }
+  }
+  _明星行动初(u){
+    this._舞台刷新()
+    const grants = [
+      ['星光舞台', u.fanStage ? 1 : 0],
+      ['奇迹舞台', u.stageStars >= 9 ? 1 : 0],
+      ['安可', u.pendingEncore || 0],
+      ['双星同耀', u.twinAP || 0]
+    ]
+    for (const [来源, 数值] of grants) {
+      if (!数值) continue
+      u.当前行动点 += 数值
+      this._事件({类型:'临时AP', 目标:u.出场称呼, 来源, 数值})
+    }
+    delete u.twinAP
+    delete u.pendingEncore
+    if(u.fanStage===3){
+      const hp=this._数值(u).最大生命
+      this._恢复(u,'生命',hp*.1,{目标:[u]})
+      this._明星盾(u,'粉丝',hp*.15,this._场.单位.find(v=>v.档案ID==='char-oshi-ai'&&v.阵营===u.阵营))
+    }
+    if(u.trueLove?.ticks>0){
+      this._恢复(u,'生命',u.trueLove.heal,{目标:[u]})
+      u.trueLove.ticks--
+    }
+    if(u.miracle?.ticks>0){
+      this._恢复(u,'生命',u.miracle.heal,{目标:[u]})
+      this._恢复(u,'专注值',u.miracle.focus,{目标:[u]})
+      u.miracle.ticks--
+    }
+  }
+  _明星盾(t,key,n,source=null){
+    t._护盾=t._护盾.filter(sh=>sh.stageKey!==key)
+    t._护盾.push({stageKey:key,施加者:source?.出场称呼,来源角色ID:source?.档案ID,_状态:null,_持有者:null,数值:Math.floor(n),承伤类型:'全部',结束条件:[],技能序号:this._场.技能序号})
+  }
+  _明星施法(u,s,ctx){
+    const t=ctx.目标[0],rank=t?.fanStage||0,top=u.topFan||0
+    const m=this._数值(u).魔攻,stars=u.stageStars||0
+    const lover=v=>u.onlyStar&&v?.档案ID==='player'
+    const heal=m*(stars>=9?1.3:stars>=6?1.2:stars>=3?1.1:1)
+    switch(s.id){
+      case 'char-akane-psychological-sketch':
+        if(t)(t.insight??={})[u.出场称呼]=5
+        break
+      case 'char-oshi-ai-encore':
+        t.pendingEncore=Math.max(t.pendingEncore||0,1,(t===u?top:rank)+(lover(t)?1:0))
+        break
+      case 'char-oshi-ai-false-love':
+        this._明星盾(t,'爱的谎言',m*(lover(t)?1.25:1)*[1.2,1.5,1.8,2.2][rank]*(stars>=9?1.3:stars>=6?1.2:1),u)
+        t.loveShield={end:t._回合+2,reduce:[0,.1,.15,.2][rank]}
+        break
+      case 'char-oshi-ai-true-love':
+        t.trueLove={ticks:2,heal:heal*(lover(t)?1.25:1)*[.6,.75,.9,1][rank],boost:rank===3?1.2:1,end:t._回合+3}
+        for(const a of t.状态.filter(cleanseable).slice(0,Math.max(0,rank-1)))this._解除(t,a,ctx)
+        const oldHP=t.当前资源.生命
+        this._恢复(t,'生命',t.trueLove.heal,ctx)
+        if(oldHP<t.当前资源.生命&&t!==u)this._事件({类型:'有效治疗',行动者:u.出场称呼,目标:t.出场称呼,演绎来源:s.演绎来源})
+        break
+      case 'char-oshi-ai-lie':
+        if(t&&top)t.illusion={rate:[0,.05,.1,.15][top],end:t._回合+1}
+        break
+      case 'char-oshi-ai-idol':
+        for(const v of this._场.单位.filter(存活)){
+          if(v.阵营!==u.阵营||单位距(u,v)>s.范围.半径)continue
+          const r=v.fanStage||0
+          v.miracle={ticks:lover(v)?4:3,heal:heal*(lover(v)?1.25:1)*[.35,.5,.7,.85][r],focus:[10,15,20,30][r],bonus:[.15,.2,.25,.3][r]}
+        }
+        break
+    }
+  }
+  后续落点(name){
+    const u=this._单位(name)
+    if(!u.followMove||u.followMove.turn!==u._回合||u.followMove.seq!==this._场.技能序号||this._场.结束||this._场.当前行动者!==name||!存活(u)||this._常驻(u,'限制移动').length)return []
+    if(u.stall)return []
+    return [...this._路径表({...u,当前移动额度:2}).values()].filter(path=>path.length>1&&(!u.followMove.slides||!path.some(p=>this._墙(p))&&!this._场.单位.some(v=>在场(v)&&占有(v,path.at(-1))))).map(path=>复制(path.at(-1)))
+  }
+  后续移动(name,p){
+    return this._事务(()=>{
+      const u=this._行动者(name)
+      要求(u.followMove?.turn===u._回合&&u.followMove.seq===this._场.技能序号,'无后续位移')
+      if(!p){delete u.followMove;return}
+      要求(this.后续落点(name).some(x=>距离(x,p)===0),'非法后续落点')
+      if(u.followMove.slides){
+        const start={...u.位置}
+        u.位置={列:p.列,行:p.行}
+        if(!--u.followMove.slides)delete u.followMove
+        this._事件({类型:'位移',目标:name,起点:start,终点:u.位置,来源:'错身'})
+        this._舞台刷新()
+        return
+      }
+      const remaining=u.当前移动额度
+      u.当前移动额度=2
+      this._移动(name,p)
+      u.当前移动额度=remaining
+    })
+  }
   _移动(name, p) {
+    delete this._单位(name).followMove
     const u = this._行动者(name); this._校验格(p, 体型(u));
     要求((u.当前移动额度 ?? 0) >= 1, '移动额度不足'); 要求(!this._常驻(u, '限制移动').length, '状态限制主动移动');
-    const path = this._路径表(u).get(格键(p)); 要求(path && path.length > 1, '目标格不可到达或没有发生移动');
+    要求(!this._arRoot(u),'咏唱或定身期间无法主动移动')
+    要求(!this._异营占格(u,p),'不能停在敌方占据的格子')
+    let path = this._路径表(u).get(格键(p)); 要求(path && path.length > 1, '目标格不可到达或没有发生移动');
+    const stop=path.findIndex((q,i)=>i>0&&this._arStopAt(u,q))
+    if(stop>=0){path=path.slice(0,stop+1);p=path.at(-1)}
     const 起点 = 复制(u.位置), cost = path.length - 1; u.面向 = 方向名称(path.at(-2), path.at(-1)); u.位置 = 复制(p); u.当前移动额度 = Math.max(0, (u.当前移动额度 ?? 0) - cost);
-    this._事件({ 类型: '移动', 行动者: name, 起点, 终点: p, 路径: path, 移动额度消耗: cost, 行动消耗: 0 });
+    this._舞台刷新()
+    for(const q of path.slice(1)){this._crossBeat(u,q);if(!存活(u)){u.位置=q;break}}
+    this._bandFocus(u)
+    if(rubyUnit(u)){
+      const steps=Math.min(cost,4-(u.starSteps||0))
+      u.starSteps=(u.starSteps||0)+steps
+      gainStar(u,steps*2)
+    }
+    this._事件({ 类型: '移动', 行动者: name, 起点, 终点: p, 路径: path, 移动额度消耗: cost, 行动消耗: 0 }); this._saekanoOnMove?.(u, path); this._arWalk(u,path.slice(1));
     if (this._叙事() || u.操控 === '是') this._场.接管操作.push({ 类型: '移动', 行动者: name, 起点, 终点: 复制(p) });
     const 沉 = u.状态.filter(s => s.名称 === '沉默');
     this._触发(u, '移动完成后', { 目标: [u], 本次移动距离: path.length - 1 });
     for (const s of 沉) this._解除(u, s, {});   // 主动移动算做完一件事，沉默解除（移动途中新挂上的不算）
     this._判定结束();
-    this._检查叙事倒下(u);
+    this._舞台刷新();this._检查叙事倒下(u);
   }
   移动(name, p) { return this._事务(() => this._移动(name, p)); }
   _拖离(name, targetName) {
@@ -778,10 +1241,10 @@ class 移动与施放部分 {
     const targetTo = actorFrom;
     const occupied = (unit, pos, ignore) => this._场.单位.some(other => other !== unit && other !== ignore && 在场(other) && 重叠(unit, other, pos));
     this._校验格(actorTo, 1); this._校验格(targetTo, 1);
-    要求(!occupied(actor, actorTo, target), '拖离方向后方没有可移动空格');
+    要求(!this._blocked(actor,actorTo)&&!occupied(actor, actorTo, target), '拖离方向后方没有可移动空格');
     要求(!occupied(target, targetTo, actor), '救援者原位置无法安置濒死同伴');
     actor.位置 = actorTo;
-    target.位置 = targetTo;
+    target.位置 = targetTo;this._crossBeat(actor,actorTo);this._support(actor,target)
     if (this._场.怪物盛宴配置) target.拖离者 = actor.出场称呼;
     actor.面向 = 方向名称(actorFrom, targetFrom);
     actor.当前行动点 -= 1;
@@ -793,6 +1256,7 @@ class 移动与施放部分 {
   }
   拖离(name, targetName) { return this._事务(() => this._拖离(name, targetName)); }
   _方向(u, s, p) {
+    if (s.id === 'skill-ebina-dual-storyboard') return null;
     if (!s.范围.方向) return null;
     if (s.范围.方向 === '自身面向' && u.面向) return u.面向;
     const o = 原点(u, p), dx = p.列 - o.列, dy = p.行 - o.行;
@@ -802,6 +1266,11 @@ class 移动与施放部分 {
   _几何(u, s, p) {
     p ??= s.目标 === '自己' || s.范围.形状 === '全体' || s.范围.方向 === '自身面向' && u.面向 ? u.位置 : null;
     this._校验格(p);
+    if (s.id === 'skill-ebina-dual-storyboard') {
+      const pair = this._分镜搭档(u);
+      要求(pair.length === 2, '需要两名在场且存活的主笔搭档');
+      要求(pair.some(v => 占有(v, p)), '请选择射程内的一名主笔搭档');
+    }
     if (s.范围.形状 === '位移') {
       要求(界内(u, p, this._地图()), '位移落点超出战场');
       要求(距离(u.位置, p) <= s.范围.距离, '位移落点超出距离');
@@ -816,26 +1285,92 @@ class 移动与施放部分 {
           ? Math.max(tactical.minimumRangedRange, Number(s.射程) + tactical.rangedRangeDelta)
           : Number(s.射程);
         要求((占 ? 单位距(u, 占) : 点距(p, u)) <= range, '目标位置超出射程');
+        if(range>1&&(s.名称==='普通武器攻击'||memIndex(s))){
+          const a=原点(u,p),dx=p.列-a.列,dy=p.行-a.行
+          for(const wall of [...(this._场.地图.blockedCells||[]),...(this._场.地图.阻挡格||[])]){
+            const x=(wall.列??wall.x)-a.列,y=(wall.行??wall.y)-a.行
+            const t=(x*dx+y*dy)/(dx*dx+dy*dy)
+            要求(!(t>0&&t<1&&Math.max(Math.abs(x-t*dx),Math.abs(y-t*dy))<.5),'视线被阻挡')
+          }
+        }
       }
     }
     return { p, 格子: this._范围(u, s, p), 面向: this._方向(u, s, p) };
   }
-  可选落点(name, skill) {
+  // 用隔离副本展示变体，资源不足仍可查看覆盖范围。合法性在原始余额上验证。
+  能力快照(name,base,options={},leading){
+    const view=Object.create(this)
+    view._预测=true
+    view._场={...this._场,单位:this._场.单位.map(v=>v.出场称呼===name?复制(v):v)}
+    const u=view._单位(name),stars=u.starlight100
+    if(leading!==undefined)u.leading=leading
+    if(base.starCost)u.starlight100=Math.max(stars||0,base.starCost*100)
+    const aim=view.可选落点(name,base.名称,options)
+    let skill=base,reason=''
+    try{skill=view._扩展准备(u,base,{...(aim[0]||u.位置),...options})}catch(e){reason=e.message}
+    const candidates=view._场.单位.filter(v=>在场(v)&&
+      (skill.目标==='自己'?v===u:skill.目标==='友方单体'?v.阵营===u.阵营:skill.目标==='任意单体'?v!==u:v.阵营!==u.阵营)&&
+      (v!==u||skill.作用自身!=='否'||skill.目标==='自己'))
+    const points=aim.map(q=>({...q,...options}))
+    const ordered=points.sort((a,b)=>Number(candidates.some(v=>占有(v,b)))-Number(candidates.some(v=>占有(v,a))))
+    let point=ordered[0]||u.位置
+    if(base.starCost)u.starlight100=stars
+    for(const q of ordered.length?ordered:[u.位置]){
+      try{
+        const target=candidates.find(v=>占有(v,q))
+        const result=view._准备(name,base.名称,q,skill.范围.形状==='单体'?target?.出场称呼:undefined)
+        point=q;skill=result.s;reason='';break
+      }catch(e){reason||=e.message}
+    }
+    if(base.starCost)u.starlight100=Math.max(stars||0,base.starCost*100)
+    const impact=view.范围格(name,skill.名称,point)
+    const cost=k=>Math.ceil((skill.资源消耗?.[k]||0)*view._精神倍率(u,k+'消耗倍率',1))
+    return {skill:复制(skill),reason,aim,impact,ap:实际行动消耗(u,skill),mp:cost('魔力'),focus:cost('专注值')}
+  }
+  可选落点(name, skill, options={}) {
     try {
       const u = this._借用(name, skill) ?? this._单位(name), s = u.技能.find(s => s.名称 === skill); 要求(s, `未持有技能：${skill}`);
       if (s.用途 === '被动') return [];
       // 召唤招只列能落下的空格（2026-11-19 修：原先列出有人的格，界面默认瞄到那里就召不出来）
       const 召 = s.效果.filter(e => e.类型 === '召唤').map(e => 体型(e.召唤兽));
       const 空 = p => 召.every(n => { this._校验格(p, n); return !this._场.单位.some(v => 在场(v) && 占格键(v).some(k => Array.from({ length: n * n }, (_, i) => 格键({ 列: p.列 + i % n, 行: p.行 + Math.floor(i / n) })).includes(k))); });
-      return this._所有格().filter(p => { try { this._几何(u, s, p); return 空(p); } catch { return false; } });
+      return this._所有格().filter(p => { try { this._几何(u, this._扩展准备(u,s,{...options,...p}), p); if(['char-eriri-summon-spirit','skill-megumi-quiet-slip','skill-megumi-passing-blade'].includes(s.id))this._arCheck(u,s,{...options,...p},[]);return 空(p); } catch { return false; } });
     } catch { return []; }
   }
   /** 这一招落在 p 时盖到哪些格，只算几何不校验资源。方向不成立时返回空。 */
   范围格(name, skill, p) {
-    try { const u = this._借用(name, skill) ?? this._单位(name), s = u.技能.find(s => s.名称 === skill); return s ? 复制(this._范围(u, s, p)) : []; } catch { return []; }
+    try { const u = this._借用(name, skill) ?? this._单位(name), s = u.技能.find(s => s.名称 === skill); return s ? 复制(this._范围(u, this._扩展准备(u,s,p), p)) : []; } catch { return []; }
+  }
+  _分镜搭档(u) {
+    const names = new Set(u.ebinaPair || []);
+    return this._场.单位.filter(v => v !== u && v.阵营 === u.阵营 && 存活(v) && names.has(v.出场称呼));
+  }
+  _分镜连线(u) {
+    const pair = this._分镜搭档(u);
+    if (pair.length !== 2) return [];
+    // Project the same two endpoints regardless of which partner was clicked.
+    // One cell per step of the long axis, like the existing beat-line projection.
+    const [a, b] = pair.map(v => v.位置);
+    const dx = b.列 - a.列, dy = b.行 - a.行;
+    const steps = Math.max(Math.abs(dx), Math.abs(dy));
+    if (!steps) return [复制(a)];
+    return Array.from({ length: steps + 1 }, (_, i) => ({
+      列: Math.round(a.列 + dx * i / steps), 行: Math.round(a.行 + dy * i / steps)
+    }));
   }
   _范围(u, s, p) {
+    if(s.id==='skill-megumi-passing-blade'&&p)return this._michiruBuildDashPath(u.位置,p).slice(1)
+    if(s.横列&&p){
+      const horizontal=Math.abs(p.列-u.位置.列)>=Math.abs(p.行-u.位置.行)
+      return this._所有格().filter(q=>horizontal?q.列===p.列&&Math.abs(q.行-p.行)<=1:q.行===p.行&&Math.abs(q.列-p.列)<=1)
+    }
+    if(s.id==='skill-tomo-ice-lock'&&this._arOwned(u,'frost').length)
+      return this._所有格().filter(q=>this._arOwned(u,'frost').some(o=>距离(q,o.pos)<=o.radius))
+    if (s.id === 'skill-ebina-dual-storyboard') return this._分镜连线(u);
+    if(s.id==='ult-ryo-silent-bassline')return this._所有格().filter(q=>q.行===p.行)
+    if(s.id==='skill-ryo-dual-pierce')return this._所有格().filter(q=>q.列===u.位置.列?q.行!==u.位置.行&&(q.行-u.位置.行)*(p.行-u.位置.行)>0&&Math.abs(q.行-u.位置.行)<=4:q.行===u.位置.行&&(q.列-u.位置.列)*(p.列-u.位置.列)>0&&Math.abs(q.列-u.位置.列)<=4)
     const r = s.范围;
+    if(s.id===MI+'-risk-rebalance'&&u.domain)return this._所有格().filter(q=>距离(q,u.domain)<=u.domain.radius)
     if (r.形状 === '自身') return 占格(u);
     if (['单体', '位移'].includes(r.形状)) return [复制(p)];
     const dir = this._方向(u, s, p), [dx, dy] = dir ? 朝向表[dir] : [0, -1];
@@ -850,19 +1385,22 @@ class 移动与施放部分 {
       if (['周围', '区域'].includes(r.形状)) return (r.形状 === '周围' ? 点距(q, u) : 距离(q, p)) <= 实际半径(r.半径);
       const x = q.列 - o.列, y = q.行 - o.行;
       const along = dx ? x * Math.sign(dx) : y * Math.sign(dy), side = dx ? Math.abs(y) : Math.abs(x);
-      return along >= 1 && along <= r.长度 && (r.形状 === '直线' ? side === 0 : side <= along - 1);
+      return along >= 1 && along <= r.长度 && (r.形状 === '直线' ? side <= (s.id==='ult-yumiko-solar-cannon'?1:0) : side <= along - 1);
     });
   }
   _准备(name, 技能名, p, targetName, 追加 = null) {
-    const u = 追加 ? this._单位(name) : this._行动者(name), s = u.技能.find(s => s.名称 === 技能名); 要求(s, `未持有技能：${技能名}`);
+    const actor=this._单位(name),base=actor.技能.find(s=>s.名称===技能名)
+    const breakControl=base?.id==='char-kikuri-oni-awakening'&&actingAs(actor,'char-kikuri')
+    const u=追加?actor:this._行动者(name,false,breakControl);let s=base&&this._扩展准备(u,base,p); 要求(s, `未持有技能：${技能名}`);
     if (追加?.借用) 要求(u.召唤者 === 追加.借用 && 存活(u), '只能借用自己在场的召唤兽');
     if (追加) {
       要求(存活(u), '追加行动者已失去战斗能力');
       要求(!this._常驻(u, '限制行动').some(e => e.限制项目 === '反应行动'), '状态限制反应行动');
     }
+    if(s.id==='kana-stage-switch')要求(actingAs(u,'char-oshi-kana')&&u.stageActed!==u._回合&&u.stageSwitchRound!==u._回合&&!追加,'切换只限加奈回合开始且每回合一次')
     要求(s.用途 !== '被动', '被动技能入战自动挂载，不能主动使用');
     if (!追加) 要求(u.当前行动点 >= 实际行动消耗(u, s), '行动点不足');
-    if (!追加 && s.行动消耗 === 0) 要求((u.零点次数 ?? 0) < this.constructor.零点上限, `0 行动点的招每回合最多用${this.constructor.零点上限}次`);
+    
     if (追加?.计入行动次数 !== '否') 要求(!u.冷却[s.名称], '技能仍在冷却');
     if (追加?.资源支付 !== '免费') for (const k of ['魔力', '专注值']) {
       const multiplier = this._精神倍率(u, k === '魔力' ? '魔力消耗倍率' : '专注值消耗倍率', 1);
@@ -870,20 +1408,30 @@ class 移动与施放部分 {
       要求(u.当前资源[k] >= cost, `${k}不足`);
     }
     if (追加?.资源支付 !== '免费' && 生命代价(u, s)) 要求(u.当前资源.生命 > 生命代价(u, s), '生命不足');
-    要求(!this._常驻(u, '限制技能').some(e => e.技能名称列表?.includes(s.名称) || e.技能标签列表?.some(t => s.标签.includes(t))), '状态限制该技能');
+    要求(breakControl||!this._常驻(u, '限制技能').some(e => e.技能名称列表?.includes(s.名称) || e.技能标签列表?.some(t => s.标签.includes(t))), '状态限制该技能');
     要求(!变身封招(u, s), '变身期间只能用变身后的招');
     // 带自身位移的技能在定身时不能发动（与普通移动一致），以免结算到一半才失败。
     if (this._常驻(u, '限制移动').some(x => x.限制项目 === '主动移动') && s.效果.some(e => e.类型 === '位移' && [undefined, '自己'].includes(e.作用对象))) 要求(false, '状态限制主动位移');
-    if (追加?.计入行动次数 !== '否') 要求(!s.次数限制 || s.次数限制.统计周期 === '本次技能' || (u._次数[s.名称] ?? 0) < s.次数限制.最多次数, '技能使用次数已耗尽');
+    if (追加?.计入行动次数 !== '否' && 实际行动消耗(u,s)>0) 要求(!s.次数限制 || s.次数限制.统计周期 === '本次技能' || (u._次数[s.名称] ?? 0) < s.次数限制.最多次数, '技能使用次数已耗尽');
     const 几何 = this._几何(u, s, p), 格子 = 几何.格子, keys = new Set(格子.map(格键)); p = 几何.p;
     // 召唤要落在空格上（预览与 AI 也照这条筛）
-    for (const e of s.效果.filter(e => e.类型 === '召唤')) { const n = 体型(e.召唤兽), 落 = p ?? u.位置; this._校验格(落, n); 要求(!this._场.单位.some(v => 在场(v) && 占格键(v).some(k => Array.from({ length: n * n }, (_, i) => 格键({ 列: 落.列 + i % n, 行: 落.行 + Math.floor(i / n) })).includes(k))), '召唤落点已经有人'); }
+    for (const e of s.效果.filter(e => e.类型 === '召唤')) { const n = 体型(e.召唤兽), 落 = p ?? u.位置; this._校验格(落, n); 要求(!this._blocked({阵营:u.阵营,体型:n},落),'召唤落点受阻'); 要求(!this._场.单位.some(v => 在场(v) && 占格键(v).some(k => Array.from({ length: n * n }, (_, i) => 格键({ 列: 落.列 + i % n, 行: 落.行 + Math.floor(i / n) })).includes(k))), '召唤落点已经有人'); }
     const 圈心 = 自身范围伤害(s);
     const 合阵营 = v => 圈心 ? v.阵营 !== u.阵营 || (v !== u && s.误伤友方 === '是') : v === u ? s.作用自身 === '是' : s.目标 === '自己' ? false : s.目标.startsWith('敌方') ? (v.阵营 !== u.阵营 || s.误伤友方 === '是') : (s.目标.startsWith('友方') || s.目标.startsWith('己方')) ? v.阵营 === u.阵营 : s.目标 === '指定位置' ? v.阵营 !== u.阵营 || s.误伤友方 === '是' : true;
     let 目标 = this._场.单位.filter(v => 在场(v) && 占格键(v).some(k => keys.has(k)) && 合阵营(v));
+    // A partner selects the line. Only hostile occupants receive its damage packet.
+    const 分镜 = s.id === 'skill-ebina-dual-storyboard';
+    if (分镜) {
+      const anchor = this._分镜搭档(u).find(v => 占有(v, p));
+      要求(anchor && (targetName == null || targetName === anchor.出场称呼), '目标必须是选中格内的主笔搭档');
+      目标 = this._场.单位.filter(v => v.阵营 !== u.阵营 && 存活(v) && 占格键(v).some(k => keys.has(k)));
+      targetName = null;
+    }
     if (s.范围.形状 === '位移' && s.目标 === '自己') 目标 = [u];
     if (s.效果.some(e => e.类型 === '处决')) 要求(目标.length > 0 && 目标.every(v => v.状态.some(x => x.名称 === '失衡') && !v.处决过), '只能处决失衡的目标，一次失衡只能处决一次');
     // 以自己为中心铺开的伤害招，界面会把施放者自己当作“目标：自己”传进来；落点就是自己，按范围内的敌人结算。
+    if(s.id===MI+'-risk-rebalance')目标=[u]
+    if(s.id==='skill-ryo-dual-pierce')目标=目标.sort((a,b)=>单位距(u,a)-单位距(u,b)).slice(0,3)
     if (圈心 && targetName === u.出场称呼) targetName = null;
     if (targetName != null) { const v = this._单位(targetName); 要求(目标.includes(v), '指定目标不在合法范围或阵营内'); }
     if (['单体', '自身', '位移'].includes(s.范围.形状)) {
@@ -891,12 +1439,36 @@ class 移动与施放部分 {
       else if (targetName != null) 目标 = [this._单位(targetName)];
       else { 要求(目标.length <= 1, '同格存在多个可选单位，请指定目标称呼'); 目标 = 目标.slice(0, 1); }
     }
-    要求(目标.length > 0 || s.目标 === '指定位置', '目标格没有合法单位');
+    if(!目标.length&&s.目标==='敌方单体'&&s.名称==='普通武器攻击'){
+      const x=this._场.arFields?.find(o=>o.kind==='puppet'&&o.side!==u.阵营&&o.hp>0&&同格(o.pos,p))
+      if(x)s={...s,arDoll:x.id}
+    }
+    const obstacle=!目标.length&&s.目标==='敌方单体'&&s.名称==='普通武器攻击'&&this._pillar(p)
+    if(obstacle&&obstacle.side!==u.阵营&&obstacle.hp>0)s={...s,pillarTarget:obstacle.id}
+    要求(分镜 || 目标.length > 0 || s.arDoll || s.pillarTarget || s.目标 === '指定位置', '目标格没有合法单位');
+    if(s.id===FR+'-execution-arc'&&目标[0]&&单位距(u,目标[0])>1)要求(目标[0].出场称呼===u.opening,'仅能突进至破绽目标')
+    if(actingAs(u,FR)&&s.用途==='攻击'&&s.目标==='敌方单体')要求(目标.every(存活),'不能攻击倒地目标')
+    if(s.id==='char-akane-behavior-rehearsal')要求(目标[0]?.insight?.[name]>0,'未看穿')
+    if(s.id==='char-akane-dual-role')要求(目标[0]?.出场称呼!==u.akaneAnalysis.targetId&&this._借角技能(u,目标[0],p),'无合法第二角色技能')
+    if(s.id==='oshi-aqua-symptomatic-care'&&p?.instanceId)要求(目标[0].状态.some(a=>a.instanceId===p.instanceId&&cleanseable(a)),'指定状态不可净化')
+    if(s.id==='oshi-aqua-tactical-order')要求(['attack','defend','move'].includes(p?.mode||'attack'),'无效指令')
+    if(s.ownerId==='char-oshi-aqua'&&s.id!=='oshi-aqua-emergency-care'&&s.目标==='友方单体')要求(存活(目标[0]),'目标必须存活')
+    if(s.id==='char-akane-psychological-sketch')要求((目标[0]?.insight?.[u.出场称呼]||0)<5,'看穿已满')
+    if(s.id==='char-oshi-ai-idol')要求(u.stageStars>=9,'未达到奇迹舞台')
     if (s.id === analyzeId) 要求(isAkane(u) && 目标.length === 1 && 目标[0] !== u && 目标[0].阵营 === u.阵营, '分析仅可选择己方其他在场单位');
     if (s.id === enactId) 要求(isAkane(u) && u.akaneAnalysis, '必须先成功分析');
     const ctx = { 目标, 技能: s, 攻击者: u, 来源类别: '主动技能' };
     const 条件上下文 = 目标.length > 1 ? 目标.map(t => ({ ...ctx, 目标: [t] })) : [ctx];
     要求(条件上下文.every(c => s.使用条件.every(rule => this._条件(rule, u, c))), '不满足技能使用条件');
+    if(memIndex(s))要求(u.档案ID==='char-oshi-mem'||isAkane(u)&&u.akaneAnalysis?.active&&(s.dualBorrow||s.演绎来源===u.akaneAnalysis.targetId),'无有效运营能力')
+    if(memIndex(s)>=3)要求(this._运营计划(u,s,目标[0],p?.instanceId,p?.receiverNames).length,'没有合法运营目标')
+    if(s.id==='ult-ikuyo-solar-encore'||s.id==='char-ryo-beg-ap')要求(存活(目标[0]),'请选择存活的友方')
+    if(s.id==='char-nijika-warm-cue')要求(存活(目标[0]),'需要存活队友')
+    if(s.dash&&目标[0]&&单位距(u,目标[0])>1){
+      s.landing=this._所有格().filter(q=>!this._异营占格(u,q)&&单位距(u,目标[0],q)===1).sort((a,b)=>距离(a,u.位置)-距离(b,u.位置))[0]
+      要求(s.landing,'没有突进落点')
+    }
+    this._arCheck(u,s,p,目标);
     this._检查友伤(s.效果, u, ctx, 目标);
     return { u, s, p, 格子, 目标, 面向: 几何.面向 };
   }
@@ -914,14 +1486,15 @@ class 移动与施放部分 {
       }
     }
   }
-  预览(name, skill, p, target) {
+  预览(name, skill, p, target, includeEvents = false) {
     let 格子 = [];
     const 兽 = this._借用(name, skill), 施 = 兽 ? 兽.出场称呼 : name, 追 = 兽 ? { 借用: name } : null;
     try { const u = this._单位(施), s = u.技能.find(s => s.名称 === skill); if (s) 格子 = this._范围(u, s, p ?? u.位置); } catch { /* 无法确定方向时不伪造范围。 */ }
     try {
       const x = this._准备(施, skill, p, target, 追);
       const result = this.预测行动(name, skill, p, target);
-      return { 合法: result.成功, 原因: result.成功 ? '' : result.错误, 格子: 复制(x.格子), 目标: x.目标.map(u => u.出场称呼), ...this._位移显示(result, name, x.格子) };
+      const 主目标 = x.s.id === 'skill-ebina-dual-storyboard' ? this._分镜搭档(x.u).find(v => 占有(v, x.p))?.出场称呼 : x.目标[0]?.出场称呼;
+      return { 主目标,...(includeEvents&&result.成功?{预览事件:result.事件}:{}),合法: result.成功, 原因: result.成功 ? '' : result.错误, 格子: 复制(x.格子), 目标: memIndex(x.s)>=3?this._运营计划(x.u,x.s,x.目标[0],p?.instanceId,p?.receiverNames).map(r=>r.x.出场称呼):x.目标.map(u => u.出场称呼), ...this._位移显示(result, name, x.格子) };
     }
     catch (e) { return { 合法: false, 原因: `无法施放：${e.message}`, 格子: 复制(格子), 目标: [] }; }
   }
@@ -930,17 +1503,24 @@ class 移动与施放部分 {
     const 借用者 = 追加?.借用 ? this._单位(追加.借用) : null, 主动 = !追加 || !!借用者;
     const before = 主动 && (this._叙事() || (借用者 ?? u).操控 === '是') ? this.获取状态() : null;
     if (面向) u.面向 = 面向;
+    const hpBefore=new Map(this._场.单位.map(v=>[v,v.当前资源.生命/this._数值(v).最大生命]))
+    const starSnapshot=rubyUnit(u)?starRate(u):0
     const seq = ++this._场.技能序号;
+    const priorAP=u.当前行动点,支付={}
     if (!追加) u.当前行动点 -= 实际行动消耗(u, s);
-    if (!追加 && s.行动消耗 === 0) u.零点次数 = (u.零点次数 ?? 0) + 1;
+    支付.AP=priorAP-u.当前行动点
+
     // 每场第一次展开领域不占行动点（用户定），展开过就照常扣
     if (!追加 && s.用途 === '领域') u.领域已展开 = true;
     if (追加?.资源支付 !== '免费') {
       for (const k of ['魔力', '专注值']) {
         const multiplier = this._精神倍率(u, k === '魔力' ? '魔力消耗倍率' : '专注值消耗倍率', 1);
+        const old=u.当前资源[k]
         u.当前资源[k] -= Math.ceil((s.资源消耗[k] ?? 0) * multiplier);
+        支付[k]=old-u.当前资源[k]
       }
-      const 血 = 生命代价(u, s);
+      this._bandCost(u,s)
+    const 血 = 生命代价(u, s);
       if (血) { u.当前资源.生命 -= 血; this._事件({ 类型: '生命代价', 目标: name, 技能名称: s.名称, 数值: 血 }); }
     }
     const 计数 = 追加?.计入行动次数 !== '否';
@@ -948,24 +1528,120 @@ class 移动与施放部分 {
     for (const v of this._场.单位) this._重置(v, '技能开始', 计数);
     if (计数) u._次数[s.名称] = (u._次数[s.名称] ?? 0) + 1;
     const damage = s.效果.find(e => e.类型 === '造成伤害');
-    this._事件({ 类型: '技能', 行动者: name, 技能名称: s.名称, ...(s.演绎来源 ? {演绎来源:s.演绎来源}:{}), 目标: 目标.map(v => v.出场称呼), 元素: damage?.元素 ?? '无', 伤害类型: damage?.伤害类型 ?? null,
+    this._事件({ 类型: '技能', 支付,技能ID:s.id,行动者: name, 技能名称: s.显示名称??s.名称, ...(s.演绎来源 ? {演绎来源:s.演绎来源}:{}), 目标: 目标.map(v => v.出场称呼), 元素: damage?.元素 ?? '无', 伤害类型: damage?.伤害类型 ?? null,
+      演出段数: damage?.段数 ?? 1, 演出范围:复制(s.范围),
       // 界面演范围招要照着真实打击范围画：这一招盖到的格、落点、朝向与出手时站的位置（只供演出读）
       格子: 复制(格子), 落点: 落点 ? 复制(落点) : null, 面向: 面向 ?? null, 施术位置: 复制(u.位置) });
     // 闪避：对手的主动出手按目标逐个判定，闪开的人这一招对他落空（追加行动属于反击、追击一类，不判）。
+    if(目标[0]&&[FR+'-amethyst-finale',FR+'-execution-arc',FR+'-cross-slash'].includes(s.id)){
+      const victim=目标[0]
+      if(s.id.endsWith('finale'))this._标隙(u,victim)
+      this._安全步(u,victim.位置,3)
+      if(s.id.endsWith('slash')){
+        const dx=Math.sign(victim.位置.列-u.位置.列),dy=Math.sign(victim.位置.行-u.位置.行)
+        const q={列:victim.位置.列+dx,行:victim.位置.行+dy}
+        if(!this._blocked(u,q)&&!u.stall&&!this._常驻(u,'限制移动').length&&this._所有格().some(p=>同格(p,q))&&!this._场.单位.some(v=>在场(v)&&同格(v.位置,q))){u.位置=q;this._crossBeat(u,q)}
+      }
+    }
+    const rateBefore=starSnapshot
     const 沉 = 追加 ? [] : u.状态.filter(x => x.名称 === '沉默');   // 本人主动出招做完就解除出招前已有的沉默；追加招不算
-    const start = this._场.事件.length, 闪避者 = !主动 ? [] : 目标.filter(t => this._闪避(t, u, s, seq)).map(t => t.出场称呼);
+    const operation=memIndex(s)>=3?this._运营计划(u,s,目标[0],p?.instanceId,p?.receiverNames):null
+    if(s.landing)this._bandMove(u,s.landing,{技能:s})
+    const start = this._场.事件.length, 闪避者 = !主动 ? [] : (operation?.map(r=>r.x)??目标).filter(t => this._闪避(t, u, s, seq)).map(t => t.出场称呼);
+    if(主动&&含伤害(s.效果))for(const n of new Set(闪避者)){
+      const v=this._单位(n)
+      if(rubyUnit(v)&&v.阵营!==u.阵营)gainStar(v,10)
+    }
+    for(const n of 闪避者)this._arDodged(this._单位(n),u,s)
     for (const n of 闪避者) this._事件({ 类型: '闪避', 行动者: name, 目标: n, 技能名称: s.名称 });
     for (const n of 闪避者) this._反击(this._单位(n), u, '闪避', 0, { 技能: s, 技能序号: seq });
     const ctx = { 目标: 目标.filter(t => !闪避者.includes(t.出场称呼)), 技能: s, 技能序号: seq, 落点: 复制(落点), 施术位置: 复制(u.位置), 攻击者: u, 来源类别: '主动技能', 闪避者 };
+    this._arBefore(u,s,ctx,落点);
     // The main and combo effects share one attack packet, including the imitation budget.
     const combo = !追加 && s.架势 && this._常驻(u, '架势').some(e => e.系列 === s.架势) && u.架势序?.系列 === s.架势 && u.架势序?.序 === s.招序 - 1;
-    if (s.演绎来源) {
+    if ((s.演绎来源||u.selfForm&&s.id!=='char-akane-solo-finale')&&s.名称!=='普通武器攻击') {
       ctx.攻击包 = { id: `${this._场.战斗名称}:${seq}:演绎`, 初始濒死: new Set(this._场.单位.filter(濒死).map(v=>v.出场称呼)), 魔力融入: this._演绎段数([...s.效果,...(combo?s.连段效果??[]:[])],u,ctx,目标), 已融入:{}, 融入余数:{} };
     }
     this._触发(u, '技能开始', ctx);
     // 攻击包开始：每次含伤害的技能行动只触发一次，先于所有命中段结算；多段/多目标仍属于同一攻击包。
     if (含伤害(s.效果) || 含伤害(s.连段效果 ?? [])) this._触发(u, '攻击包开始', ctx);
-    this._执行(s.效果, u, ctx, 目标);
+    ctx.arc={};ctx.extraAction=!!追加;ctx.memResults=[];ctx.命中单位=[]
+    if(['kana-active-03','oshi-ruby-dream-meteor'].includes(s.id)&&主动)u.followMove={turn:u._回合,seq}
+    else delete u.followMove
+    if(actingAs(u,'char-oshi-aqua'))ctx.debuffs=Object.fromEntries(this._场.单位.map(t=>[t.出场称呼,badCount(t)]))
+    if(主动&&含伤害(s.效果)){
+      ctx.transfers=[]
+      this._保护选择(u,ctx)
+    }
+    if(主动&&!['char-akane-enact','char-akane-analyze','kana-stage-switch'].includes(s.id))u.stageActed=u._回合
+    if(s.id==='kana-stage-switch'){
+      u.stageSwitchRound=u._回合;
+      u.leading=!u.leading;delete u.kanaSupport
+      if(u.leading)for(const v of this._场.单位)if(v.nextBoost?.encore)v.nextBoost.encore=false
+      u.chain=u.leading?this._同台(u).initial:0
+      this._事件({类型:'临场切换',行动者:name,模式:u.leading?'主角':'配角',连演:u.chain})
+    }
+    if(memIndex(s)>=3){
+      this._运营(u,s,ctx,operation.filter(r=>!闪避者.includes(r.x.出场称呼)))
+    }else {
+      const t=ctx.目标[0], round=this._场.轮次
+      const history=t?.teamHits?.round===round && t.teamHits.side===u.阵营 ? t.teamHits.names : []
+      let extra=0
+      if(t){
+        if(s.id==='kana-active-05'&&u.leading&&u.chain>=2)extra=.6
+        if(s.id==='kana-active-04' && (u.leading ? u.chain>=2 : history.some(n=>n!==name)))extra=.7
+        if(s.id==='kana-active-07' && (u.leading ? u.chain>=3 : history.filter(n=>n!==name).length>=2))extra=.9
+        if(s.id==='oshi-aqua-azure-star-combo' && t.tacticalGap)extra=.7
+        if(s.id==='oshi-ruby-starlight-duet' && t.aquaHitRound===round)extra=.85
+      }
+      if(s.id==='char-oshi-ai-lie'||s.id==='char-oshi-ai-idol'){
+        const power=(s.id.endsWith('lie')?[1,1.15,1.35,1.6]:[0,1.8,2.2,2.6])[u.topFan||0]
+        this._执行([{...s.效果[0],威力:power}],u,ctx,目标)
+      }else this._执行(extra?[...s.效果,{...s.效果[0],威力:extra,段数:1}]:s.效果,u,ctx,目标)
+      if(s.id?.startsWith('char-oshi-ai-')||s.id==='char-akane-psychological-sketch')this._明星施法(u,s,ctx)
+      if(s.starCost)u.starlight100-=100*s.starCost
+      this._扩展结算(u,s,ctx,p,hpBefore)
+      this._舞台刷新()
+      if(主动 && !s.演绎来源 && u.召唤兽!=='是')for(const x of new Set(ctx.命中单位)){
+        if(x.阵营===u.阵营)continue
+        if(x.teamHits?.round!==round||x.teamHits.side!==u.阵营)x.teamHits={round,side:u.阵营,names:[]}
+        for(const other of x.teamHits.names)if(other!==name)this._事件({类型:'协同攻击',行动者:name,协助者:other,目标:x.出场称呼,演绎来源:s.演绎来源})
+        if(!x.teamHits.names.includes(name))x.teamHits.names.push(name)
+        if(actingAs(u,'char-oshi-aqua'))x.aquaHitRound=round
+        if(s.id==='oshi-aqua-precision-entry'&&存活(x)){
+          x.tacticalGap={source:name,end:(x._回合||0)+1}
+          this._事件({类型:'战术破绽',行动者:name,目标:x.出场称呼})
+        }
+      }
+    }
+    if(主动){
+      for(const {x,a,fresh} of ctx.memResults)if(fresh&&x!==u&&x.阵营===u.阵营&&memEffects(a).some(e=>delta(e)>0))
+        this._事件({类型:'有效协助',行动者:u.出场称呼,目标:x.出场称呼,演绎来源:s.演绎来源,instanceId:a.instanceId})
+      if(rubyUnit(u)&&ctx.命中单位.length){
+        gainStar(u,u.starAttacked?12:8,rateBefore)
+        u.starAttacked=true
+        this._事件({类型:'星光',行动者:name,余额:u.starlight100/100})
+      }
+      const ruby=this._场.单位.find(v=>v.阵营===u.阵营&&存活(v)&&v.档案ID==='char-oshi-ruby')
+      if(ruby?.档案ID==='char-oshi-ruby'&&!s.演绎来源){
+        const boosted=ruby.rubyGrowth&&familyActive(this._场,ruby)
+        if(actingAs(u,'char-oshi-aqua')&&ctx.命中单位.length&&ruby.aquaStarRound!==this._场.轮次){
+          fixedStar(ruby,boosted?15:10);ruby.aquaStarRound=this._场.轮次
+        }
+        if(u.档案ID==='char-oshi-ai'&&ctx.目标.includes(ruby)&&['char-oshi-ai-encore','char-oshi-ai-false-love','char-oshi-ai-true-love'].includes(s.id))fixedStar(ruby,boosted?10:5)
+        if(ruby.twinStars&&u.档案ID==='player'){
+          const assist=ctx.memResults.some(x=>x.x===ruby&&x.fresh)
+          if((assist||ctx.命中单位.length)&&ruby.playerStarRound!==this._场.轮次){fixedStar(ruby,10);ruby.playerStarRound=this._场.轮次}
+          if(assist&&ruby.playerFocusRound!==this._场.轮次){this._恢复(ruby,'专注值',10,ctx);ruby.playerFocusRound=this._场.轮次}
+        }
+        if(ruby.twinStars&&u===ruby&&s.id==='oshi-ruby-supernova'){
+          const player=this._场.单位.find(v=>v.档案ID==='player'&&存活(v)&&v.阵营===u.阵营)
+          if(player)player.twinAP=1
+        }
+      }
+      this._运营结算(u,ctx);this._加奈联动(u,ctx)
+      if(ctx.命中单位.length){delete u.nextBoost;delete u.finaleGift}
+    }
     // 架势连段：架势在身、上一招是同系列的前一式，就接上连段效果；用了别的招，招序从头算。
     if (!追加) {
       const 势 = s.架势 && this._常驻(u, '架势').some(e => e.系列 === s.架势), 前 = u.架势序;
@@ -975,6 +1651,9 @@ class 移动与施放部分 {
       }
       u.架势序 = 势 && s.招序 ? { 系列: s.架势, 序: s.招序 } : null;
     }
+    this._风弧技能(u,s,ctx,p)
+    ctx.actualMP=支付.魔力||0
+    this._bandAfter(u,s,ctx,落点); this._saekanoAfter(u,s,ctx,落点); this._oregairuAfter(u,s,ctx,落点); this._exp31After(u,s,ctx,落点); this._oshiBasicSynergy(u,s,ctx)
     this._触发(u, '技能结束', ctx);
     for (const x of 沉) this._解除(u, x, ctx);
     if (this._场.事件.slice(start).some(e => e.类型 === '伤害' && e.行动者 === name)) for (const s of [...u.状态]) if (['集中', '致盲'].includes(s.名称)) this._解除(u, s, ctx);
@@ -1011,9 +1690,8 @@ class 移动与施放部分 {
     // 行动点照召唤者自己出招的规矩算：消耗全部行动点按召唤者剩下的，领域第一次免费、0 点招每回合有上限
     const 耗 = 实际行动消耗(u, s);
     要求(u.当前行动点 >= 耗, '行动点不足');
-    if (s.行动消耗 === 0) 要求((u.零点次数 ?? 0) < this.constructor.零点上限, `0 行动点的招每回合最多用${this.constructor.零点上限}次`);
     u.当前行动点 -= 耗;
-    if (s.行动消耗 === 0) u.零点次数 = (u.零点次数 ?? 0) + 1;
+
     if (s.用途 === '领域') u.领域已展开 = true;
     this._施放(兽.出场称呼, skill, p, target, { 借用: name });
   }
@@ -1068,11 +1746,271 @@ return {移动与施放部分};
 
 const 模块6=(()=>{
 // 效果结算：对象、数值来源、条件、伤害、恢复、位移、状态的施加与解除、触发与计时。
-const { 保底伤害, 行动点威力倍率, 状态强度, 规范状态, 复制, 要求, 距离, 在场, 濒死, 濒死状态, 存活, 体型, 单位距, 重叠, 界内, 原点, 周期表, 常驻类型, 方向名称, 主轴, 形态效果, 开放列表, 目标条件, 目标分支, 规范技能, 撞击伤害, 失衡上限, 处决比例, 处决技能, 是侵蚀属性, 是增益, 可驱散, 闪避上限, 格键, 占格键, 实际半径, 含伤害 }=模块3;
+const { 保底伤害, 行动点威力倍率, 状态强度, 规范状态, 复制, 要求, 距离, 同格, 在场, 濒死, 濒死状态, 存活, 体型, 单位距, 重叠, 界内, 原点, 周期表, 常驻类型, 方向名称, 主轴, 形态效果, 开放列表, 目标条件, 目标分支, 规范技能, 撞击伤害, 失衡上限, 处决比例, 处决技能, 是侵蚀属性, 是增益, 可驱散, 闪避上限, 格键, 占格键, 实际半径, 含伤害 }=模块3;
 /** 这一下掉的血占持有者最大生命的百分之几（取整），给“每损失一成生命攒一层”这类叠层用。 */
 const 生命损失百分比 = (u, ctx, eng) => Math.floor((ctx.本次生命损失 ?? 0) * 100 / Math.max(1, eng._数值(u).最大生命));
 
 class 效果结算部分 {
+  _oshiBasicSynergy(u, s, ctx) {
+    if (!u || !存活(u) || !s || s.名称 !== '普通武器攻击' || !ctx?.命中单位?.length) return;
+    const target = ctx.命中单位.find(存活) || ctx.命中单位[0];
+    if (!target) return;
+    const turnKey = `${this._场.轮次}:${this._场.回合序号}:${u._回合 || 0}`;
+    const firstThisTurn = u._oshiBasicTurn !== turnKey;
+    switch (s.id) {
+      case 'char-oshi-ai-basic-scepter': {
+        this._恢复(u, '专注值', 5, ctx);
+        this._恢复(u, '魔力', 5, ctx);
+        if (firstThisTurn) {
+          u._oshiBasicTurn = turnKey;
+          const fans = this._场.单位
+            .filter(v => 存活(v) && v.阵营 === u.阵营 && v !== u && v.召唤兽 !== '是' && (v.fanStage || 0) > 0 && 单位距(u, v) <= 4)
+            .sort((a, b) => (a.当前资源.生命 / Math.max(1, this._数值(a).最大生命)) - (b.当前资源.生命 / Math.max(1, this._数值(b).最大生命)));
+          const ally = fans[0] || u;
+          this._明星盾(ally, '星芒薄盾', this._数值(u).魔攻 * 0.25, u);
+        }
+        break;
+      }
+      case 'char-akane-basic-grimoire': {
+        if (存活(target)) {
+          target.insight ??= {};
+          const cur = target.insight[u.出场称呼] || 0;
+          if (cur < 5) target.insight[u.出场称呼] = cur + 1;
+        }
+        this._恢复(u, '魔力', 4, ctx);
+        break;
+      }
+      case 'char-oshi-aqua-basic-sword': {
+        this._恢复(u, '专注值', 5, ctx);
+        this._恢复(u, '魔力', 4, ctx);
+        const maxPlans = (u.aquaGrowth && familyActive(this._场, u)) ? 4 : 3;
+        if (u._aquaBasicPlanRound !== this._场.轮次 && (u.plans || 0) < maxPlans) {
+          u.plans = (u.plans || 0) + 1;
+          u._aquaBasicPlanRound = this._场.轮次;
+        }
+        break;
+      }
+      case 'char-oshi-ruby-basic-rapier': {
+        this._恢复(u, '专注值', 5, ctx);
+        if (firstThisTurn) {
+          u._oshiBasicTurn = turnKey;
+          u.当前移动额度 = (u.当前移动额度 || 0) + 1;
+        }
+        break;
+      }
+      case 'char-oshi-kana-basic-sword': {
+        if (u.leading) {
+          this._恢复(u, '专注值', 5, ctx);
+          if (firstThisTurn) {
+            u._oshiBasicTurn = turnKey;
+            if ((u.chain || 0) < 3) u.chain = (u.chain || 0) + 1;
+          }
+        } else {
+          if (存活(target)) {
+            u.kanaSupport = target.出场称呼;
+            u.supportEnd = (u._回合 || 0) + 1;
+          }
+          this._恢复(u, '魔力', 4, ctx);
+        }
+        break;
+      }
+      case 'char-oshi-mem-basic-wand': {
+        this._恢复(u, '专注值', 5, ctx);
+        this._恢复(u, '魔力', 4, ctx);
+        const hasDebuff = badCount(target) > 0 || (target.状态 || []).some(a => a.生效 && a.memMark && a.名称 === '捣乱');
+        if (firstThisTurn && hasDebuff) {
+          u._oshiBasicTurn = turnKey;
+          const cheered = this._场.单位.find(v => 存活(v) && v.阵营 === u.阵营 && v !== u && 单位距(u, v) <= 3 && (v.状态 || []).some(a => a.生效 && a.memMark && a.名称 === '应援'));
+          this._恢复(cheered || u, '专注值', 4, ctx);
+        }
+        break;
+      }
+      case 'char-oshi-miyako-basic-bangle': {
+        this._恢复(u, '专注值', 5, ctx);
+        this._恢复(u, '魔力', 4, ctx);
+        if (firstThisTurn && this._风阵内(u, target)) {
+          u._oshiBasicTurn = turnKey;
+          if (存活(target)) this._累计失衡(target, 6, u, ctx);
+          this._风盾(u, u, '风幕薄盾', 0.25, 2);
+        }
+        break;
+      }
+      case 'char-oshi-frill-basic-blade': {
+        this._恢复(u, '专注值', 6, ctx);
+        if (存活(target)) {
+          if (ctx.arc?.markHit || u.opening === target.出场称呼) {
+            this._累计失衡(target, 8, u, ctx);
+          } else if (!u.opening) {
+            this._标隙(u, target);
+          }
+        }
+        break;
+      }
+    }
+  }
+  _风阵内(m,t){return !!m.domain&&存活(m)&&距离(m.domain,t.位置)<=m.domain.radius}
+  _同伴(u,id){return this._场.单位.find(v=>v.档案ID===id&&v.阵营===u.阵营&&存活(v))}
+  _风盾(m,t,key,ratio,turns=1){
+    if(!存活(t))return
+    const amount=Math.max(Math.floor(this._数值(m).魔攻*ratio),...t._护盾.filter(sh=>sh.windKey===key&&sh.windSource===m.出场称呼).map(sh=>sh.数值))
+    const same=t._护盾.filter(sh=>sh.windKey===key&&sh.windSource!==m.出场称呼)
+    if(same.some(sh=>sh.数值>amount||sh.数值===amount&&!actingAs(m,MI)))return
+    t._护盾=t._护盾.filter(sh=>sh.windKey!==key)
+    this._明星盾(t,key+':'+m.出场称呼,amount,m)
+    Object.assign(t._护盾.at(-1),{windSource:m.出场称呼,windKey:key,windEnd:t._回合+turns-Number(t.出场称呼===this._场.当前行动者)})
+    this._事件({类型:'护盾',行动者:m.出场称呼,目标:t.出场称呼,名称:key,数值:amount})
+  }
+  _风源(t){
+    return this._场.单位.filter(m=>存活(m)&&m.阵营===t.阵营&&t._护盾.some(s=>s.windSource===m.出场称呼&&s.数值>0))
+  }
+  _逆风(m,t){
+    if(!存活(t)||t.galeRound===this._场.轮次)return
+    t.galeRound=this._场.轮次;t.gale=m.windPlus?.15:.1;t.galeUntil=t._回合+1
+    this._事件({类型:'逆风',行动者:m.出场称呼,目标:t.出场称呼})
+  }
+  _展阵(m,p,radius=2){
+    m.domain={列:p.列,行:p.行,radius,left:m.windPlus?4:3}
+    this._事件({类型:'风障领域',行动者:m.出场称呼,落点:{...m.domain}})
+  }
+  _标隙(u,t=null,range=Infinity){
+    const enemy=t||this._场.单位.filter(v=>存活(v)&&v.阵营!==u.阵营&&单位距(u,v)<=range).sort((a,b)=>单位距(u,a)-单位距(u,b))[0]
+    u.opening=enemy?.出场称呼||null;u.markTurns=enemy?2:0
+    if(enemy)this._事件({类型:'破绽',行动者:u.出场称呼,目标:u.opening})
+  }
+  _风弧入场(u){
+    if(!存活(u))return
+    if(actingAs(u,MI)){
+      u.windPlus=actingAs(u,MI)&&!!(u.characterArtifactUnlocks?.['miyako-berrypro-seal']||u.akaneAnalysis?.growth?.windPlus)
+      this._展阵(u,u.位置);this._风盾(u,u,'自持风幕',.8,2)
+    }
+    if(actingAs(u,FR)){
+      u.edgePlus=u.档案ID===FR&&!!u.characterArtifactUnlocks?.['frill-amethyst-brooch']
+      this._标隙(u)
+    }
+  }
+  _风弧轮初(){
+    for(const m of this._场.单位.filter(t=>存活(t)&&actingAs(t,MI))){
+      const p=this._同伴(m,'player'),s=this._同伴(m,'char-shizuka'),r=this._场.轮次
+      if(m.windBond&&s&&m.chapelRound!==r){m.chapelRound=r;this._恢复(m,'魔力',8,{})}
+      if(m.windLove&&p&&m.giftRound!==r&&(this._风阵内(m,p)||单位距(m,p)<=4)){
+        m.giftRound=r;this._风盾(m,p,'并肩',.55)
+      }
+    }
+  }
+  _风弧回合(u){
+    if(actingAs(u,FR)){u.kills=0;this._标隙(u)}
+    if(actingAs(u,MI))this._风盾(u,u,'自持风幕',.8,2)
+    const areas=this._场.单位.filter(m=>this._风阵内(m,u))
+    const strength=m=>this._数值(m).魔攻*(m.windPlus?.55:.4)
+    const ally=areas.filter(m=>m.阵营===u.阵营).sort((a,b)=>strength(b)-strength(a)||Number(actingAs(b,MI))-Number(actingAs(a,MI)))[0]
+    if(ally){this._风盾(ally,u,'风障薄盾',ally.windPlus?.55:.4);u.当前移动额度++}
+    const slow=Number(areas.some(m=>m.阵营!==u.阵营))+Number(!!u.gale)+Number(!!u.stall)
+    if(slow&&u.当前移动额度>0)u.当前移动额度=Math.max(1,u.当前移动额度-slow)
+  }
+  _风弧结束(u){
+    if(u.domain&&--u.domain.left<=0)delete u.domain
+    if(u.markTurns&&--u.markTurns===0)u.opening=null
+    u._护盾=u._护盾.filter(s=>s.windEnd==null||s.windEnd>u._回合)
+    for(const k of ['gale','stall','blindWind','pressure','windDefense','bastion','tear','calm','sharp','keen'])
+      if(u[k+'Until']<=u._回合)delete u[k]
+  }
+  _墙(p){
+    const map=this._场.地图
+    return [...(map.blockedCells||[]),...(map.阻挡格||[])].some(w=>(w.列??w.x)===p.列&&(w.行??w.y)===p.行)
+  }
+  _安全步(u,goal,steps,away=false,actor=null){
+    if(!存活(u)||!goal||u.stall||this._常驻(u,'限制移动').length)return
+    const from={...u.位置}
+    for(let i=0;i<steps;i++){
+      const [dx,dy]=away?主轴(goal,u.位置):主轴(u.位置,goal)
+      if(!dx&&!dy)break
+      const p={列:u.位置.列+dx,行:u.位置.行+dy}
+      if(!界内(u,p,this._地图())||this._blocked(u,p)){
+        const pillar=this._pillar(p)
+        if(actor)this._onKnockbackCollide({actor,target:u,pillar,obstacleType:pillar?'pillar':'wall'})
+        break
+      }
+      if(this._场.单位.some(v=>v!==u&&在场(v)&&重叠({...u,位置:p},v)))break
+      u.位置=p
+      this._crossBeat(u,p)
+      if(!存活(u))break
+    }
+    if(距离(from,u.位置))this._事件({类型:'位移',目标:u.出场称呼,起点:from,终点:{...u.位置}})
+  }
+  _风弧技能(u,s,ctx,p){
+    const arc=ctx.arc||ctx
+    const t=ctx.目标[0],id=s.id,f=this._场,hits=[...new Set(ctx.命中单位)]
+    const status=(v,k,n)=>{v[k]=true;v[k+'Until']=v._回合+n}
+    const clean=v=>{
+      const a=v.状态.find(cleanseable)
+      if(a)this._解除(v,a,ctx)
+      else for(const k of ['gale','pressure','stall','blindWind','tear'])if(v[k]){delete v[k];break}
+    }
+    if(id===MI+'-wind-veil'&&t){
+      this._风盾(u,t,'风幕护持',1.3,2);if(this._风阵内(u,t))status(t,'windDefense',2)
+    }
+    if(id===MI+'-set-domain'||id===MI+'-crimson-bastion'){
+      const big=id.endsWith('bastion')
+      this._展阵(u,big?u.位置:p,big?3:2)
+      for(const v of f.单位.filter(v=>v.阵营===u.阵营&&存活(v)&&this._风阵内(u,v))){
+        this._风盾(u,v,big?'绯幕风城':'风障薄盾',big?1.8:u.windPlus?.55:.4,big?2:1)
+        if(big)status(v,'bastion',2)
+      }
+      if(big)for(const v of hits){this._逆风(u,v);status(v,'pressure',2);this._安全步(v,u.位置,2,true,u)}
+    }
+    if(id===MI+'-repel-gale'&&t){
+      if(this._风阵内(u,t))status(t,'blindWind',1)
+      this._逆风(u,t);this._安全步(t,u.位置,2,true,u)
+    }
+    if(id===MI+'-risk-rebalance')for(const v of f.单位.filter(v=>v.阵营===u.阵营&&存活(v)&&this._风阵内(u,v))){
+      this._风盾(u,v,'预算重整',1.1,2);clean(v)
+    }
+    if(id===MI+'-aura-suppress')for(const v of hits){
+      status(v,'pressure',2);if(v.gale)status(v,'stall',1)
+    }
+    if(id===MI+'-tailwind-shift'&&t){
+      const from={...t.位置},dest=p?.windDestination;let moved=false
+      if(dest){
+        const legal=this.顺风落点(u.出场称呼,t.出场称呼).some(q=>同格(q,dest))
+        要求(legal,'顺风调度落点已不可用')
+        moved=!同格(from,dest)
+        if(moved){t.位置={列:dest.列,行:dest.行};this._crossBeat(t,t.位置);this._事件({类型:'位移',目标:t.出场称呼,起点:from,终点:{...dest},原因:'顺风调度'})}
+      }
+      this._恢复(t,'专注值',15,ctx)
+      this._事件({类型:'顺风调度',行动者:u.出场称呼,目标:t.出场称呼,落点:dest||from,是否位移:moved})
+      if(moved&&this._风阵内(u,t))this._风盾(u,t,'风障薄盾',u.windPlus?.55:.4)
+    }
+    if(u.windLove&&t?.档案ID==='player'&&[MI+'-tailwind-shift',MI+'-wind-veil'].includes(id)&&u.shareRound!==f.轮次){
+      u.shareRound=f.轮次;for(const v of [t,u])this._恢复(v,'专注值',10,ctx)
+    }
+    if(id===FR+'-mark-step'&&t){this._安全步(u,t.位置,3);this._标隙(u,t);status(u,'sharp',1)}
+    if(id===FR+'-calm-stance'){status(u,'calm',1);status(u,'keen',0)}
+    if(id===FR+'-swallowtail-feint'&&t){
+      for(const v of hits)status(v,'tear',2)
+      if(arc.markHit)this._恢复(u,'专注值',10,ctx)
+      this._安全步(u,t.位置,2,true)
+    }
+    if(arc.edgeHit){delete u.sharp;delete u.keen;delete u.loveCrit}
+    if(arc.slide&&存活(u))u.followMove={turn:u._回合,seq:ctx.技能序号,slides:arc.slide}
+    for(const v of hits){
+      if(u.档案ID==='char-oshi-ruby')v.rubyStamp=f.轮次
+      if(u.档案ID==='player')for(const a of f.单位.filter(a=>a.edgeLove&&存活(a)&&a.阵营===u.阵营&&a.linkRound!==f.轮次)){
+        a.linkRound=f.轮次
+        if(a.opening===v.出场称呼)a.loveCrit=v.出场称呼
+        else if(存活(v))this._标隙(a,v)
+      }
+    }
+    for(const [m,v] of arc.windHits||[]){
+      this._逆风(m,u)
+      this._事件({类型:'风障保护',行动者:m.出场称呼,目标:v.出场称呼})
+    }
+    for(const [m,v,key] of arc.rescues||[]){
+      if(!存活(m)||!存活(v)||f.单位.some(a=>actingAs(a,MI)&&a.阵营===m.阵营&&a[key]===f.轮次))continue
+      m[key]=f.轮次;this._风盾(m,v,'社长的兜底',m.windPlus?1.1:.8)
+      if(m.windPlus)clean(v)
+    }
+  }
+
   _对象(对象, owner, ctx, defaults, state, recordName, 范围) {
     let xs;
     switch (对象) {
@@ -1197,18 +2135,18 @@ class 效果结算部分 {
         else if (e.类型 === '演绎') { 要求(!state && isAkane(owner) && ctx.技能?.id === enactId && t === owner, '非法演绎'); this._演绎生效(owner,ctx); }
         else if (e.类型 === '造成伤害') for (let i = 0; i < (e.段数 ?? 1); i++) { this._花费步骤(); if (在场(t)) this._伤害(e, owner, t, ctx, state); }
         else if (e.类型 === '恢复资源') {
-          if (在场(t)) this._恢复(t, e.资源, this._量(e, owner, t, ctx, state), { ...ctx, 技能: ctx.技能, 状态名称: state?.名称 ?? null });
+          if (在场(t)) this._恢复(t, e.资源, this._量(e, owner, t, ctx, state)*(state&&e.资源==='生命'&&e.可强化!==false&&t.状态.some(a=>a.memMark&&a.生效&&a.名称==='应援')?1.3:1), { ...ctx, 技能: ctx.技能, 状态名称: state?.名称 ?? null });
         }
         else if (e.类型 === '施加状态') { if (存活(t)) this._施加状态(t, e.状态, owner, ctx, e.层数 ?? 1, state); }
         else if (e.类型 === '处决') { if (存活(t)) this._处决(owner, t, ctx); }
         else if (e.类型 === '即死') { if (存活(t)) this._即死(e, owner, t, ctx); }
         else if (e.类型 === '驱散增益') { if (存活(t) && t.阵营 !== owner.阵营) this._驱散增益(t, e.数量 ?? 2, ctx, owner); }
-        else if (e.类型 === '移除状态') { for (const s of [...t.状态]) if (s.名称 === e.状态名称) { if (e.减层 && s.层数 > e.减层) s.层数 -= e.减层; else this._解除(t, s, ctx); } }
+        else if (e.类型 === '移除状态') { for (const s of [...t.状态]) if (s.名称 === e.状态名称) { if(t!==owner&&this._破置顶(t,s,owner))continue; if(s.名称==='醉意')this._演出事件({类型:'醉意',目标:t.出场称呼,变化:-Math.min(s.层数,e.减层||s.层数)}); if (e.减层 && s.层数 > e.减层) s.层数 -= e.减层; else this._解除(t, s, ctx); } }
         else if (['位移', '强制位移'].includes(e.类型)) { if (存活(t)) this._执行位移(e, owner, t, ctx, state); }
         else if (e.类型 === '追加行动') this._追加行动(e, t, ctx);
         else if (e.类型 === '获得护盾') {
           if (!存活(t)) continue;
-          const n = Math.floor(this._量(e, owner, t, ctx, state) * this._精神倍率(t, '护盾倍率', 1)); t._护盾.push({ 数值: n, 承伤类型: e.承伤类型 ?? '全部', _状态: state?.名称 ?? null, _持有者: state ? owner.出场称呼 : null, 结束条件: e.结束条件 ?? [], 技能序号: ctx.技能序号 ?? 0 });
+          const n = this._care7(t,this._量(e, owner, t, ctx, state) * this._精神倍率(t, '护盾倍率', 1)*(t.状态.some(a=>a.memMark&&a.生效&&a.名称==='应援')?1.3:1)); t._护盾.push({ 数值: n, 承伤类型: e.承伤类型 ?? '全部', 盾名:state?.名称||ctx.技能?.名称||'战技护盾',施加者:state?.施加者||owner.出场称呼,来源角色ID:owner.档案ID, _状态: state?.名称 ?? null, _持有者: state ? owner.出场称呼 : null, 结束条件: e.结束条件 ?? [], 技能序号: ctx.技能序号 ?? 0 });
           this._事件({ 类型: '护盾', 目标: t.出场称呼, 数值: n });
         } else if (e.类型 === '记录数值') {
           const r = this._记录容器(owner, state, e.记录名称 ?? e.单位名称, e.范围), old = r[e.记录名称] ?? 0;
@@ -1238,9 +2176,11 @@ class 效果结算部分 {
     }
   }
   /** u 站到 p（大体型为左上格）是否越界或压到存活的异阵营单位。 */
-  _异营占格(u, p) { return !界内(u, p, this._地图()) || this._场.单位.some(v => 在场(v) && v.阵营 !== u.阵营 && 重叠(u, v, p)); }
+  _异营占格(u, p) { return this._blocked(u,p)||!界内(u, p, this._地图()) || this._场.单位.some(v => 在场(v) && v.阵营 !== u.阵营 && 重叠(u, v, p)); }
   _执行位移(e, owner, target, ctx, state) {
+    if(owner?.阵营!==target?.阵营&&this._arSteady(target))return
     const 强制 = e.类型 === '强制位移', 起点 = 复制(target.位置), 选点 = e.方向 === '选定位置';
+    if(强制&&this._has7(target,'星幕庇佑·极'))return
     // 首领身躯庞大，不会被推拉。
     if (强制 && 体型(target) === 2) { this._事件({ 类型: '位移', 行动者: owner.出场称呼, 目标: target.出场称呼, 起点, 终点: 起点, 强制: '是', 撞击: '否', 抵抗: '体型' }); return; }
     if (选点) {
@@ -1257,7 +2197,7 @@ class 效果结算部分 {
     const limits = this._常驻(target, '限制移动');
     if (limits.some(x => x.限制项目 === '全部位移')) return;
     if (!强制) 要求(!limits.some(x => x.限制项目 === '主动移动'), '状态限制主动位移');
-    let p = 复制(起点), steps = 0, blocked = false, last;
+    let p = 复制(起点), steps = 0, blocked = false, last, obstacle;
     if (选点) {
       p = 复制(ctx.落点); steps = 距离(起点, p); last = 主轴(起点, p);
     } else {
@@ -1289,12 +2229,18 @@ class 效果结算部分 {
         if (toward && 单位距(target, owner, p) <= 1) break;
         const q = { 列: p.列 + dir[0], 行: p.行 + dir[1] };
         if (toward && 单位距(target, owner, q) >= 单位距(target, owner, p)) break;
-        if (this._异营占格(target, q)) { blocked = true; break; }
-        p = q; steps++; last = dir;
+        if (this._异营占格(target, q)) { blocked = true; obstacle=q;break; }
+        p = q; steps++; last = dir;this._crossBeat(target,p);if(!存活(target))break;
       }
     }
     target.位置 = p;
     if (steps) target.面向 = 方向名称({ 列: 0, 行: 0 }, { 列: last[0], 行: last[1] });
+    if(steps&&选点)this._crossBeat(target,p)
+    if(强制&&steps&&owner.阵营!==target.阵营)this._rescue(owner,起点,null,p)
+    if(强制&&obstacle&&(this._blocked(target,obstacle)||!界内(target,obstacle,this._地图()))){
+      const pillar=this._pillar(obstacle)
+      this._onKnockbackCollide({actor:owner,target,obstacleType:pillar?'pillar':'wall',pillar,skill:ctx.技能})
+    }
     const 撞击 = blocked && steps < e.距离 && e.遇阻处理 === '撞击';
     this._事件({ 类型: '位移', 行动者: owner.出场称呼, 目标: target.出场称呼, 起点, 终点: p, 强制: 强制 ? '是' : '否', 撞击: 撞击 ? '是' : '否' });
     if (steps) this._触发(target, '移动完成后', { ...ctx, 目标: [target], 本次移动距离: steps });
@@ -1334,7 +2280,7 @@ class 效果结算部分 {
   /** 召唤兽退场：时限到、召唤者倒下或被新召唤顶掉。不算阵亡，不触发倒下的连锁。 */
   _退场(v, 缘由 = '时限') {
     if (!存活(v)) return;
-    v.当前资源.生命 = 0; v._护盾 = []; v.退场 = true;
+    v.当前资源.生命 = 0; v._护盾 = []; v.退场 = true; delete v.domain;delete v.opening;
     this._事件({ 类型: '退场', 目标: v.出场称呼, 缘由 });
   }
   _散去召唤(owner) { for (const v of this._场.单位.filter(v => 存活(v) && v.召唤者 === owner.出场称呼)) this._退场(v, '召唤者倒下'); }
@@ -1357,7 +2303,9 @@ class 效果结算部分 {
   _累计失衡(u, n, owner, ctx) {
     if (!n || u.状态.some(s => s.名称 === '失衡')) return;
     u.失衡值 = (u.失衡值 ?? 0) + n;
+    this._演出事件({类型:'失衡增加',目标:u.出场称呼,数值:n});
     if (u.失衡值 < 失衡上限(u)) return;
+    ctx.newBreak=true;
     u.失衡值 = 0; this._事件({ 类型: '失衡', 行动者: owner?.出场称呼, 目标: u.出场称呼 });
     this._施加状态(u, 规范状态('失衡'), owner, ctx); this._同步处决();
   }
@@ -1420,6 +2368,7 @@ class 效果结算部分 {
     }
     // 架势：同系列的招在架势里进入普通乘区。
     if (dir === '造成' && ctx.来源类别 === '主动技能' && ctx.技能?.架势) for (const e of this._常驻(u, '架势')) if (e.系列 === ctx.技能.架势) 乘区 *= Math.max(0, 1 + (e.增伤 ?? 0));
+    if(dir==='造成'&&u.状态.some(a=>a.生效&&a.名称==='清醒阶段')&&this._love(u))最终伤害乘区*=.7/.5
     return { 加算区, 乘区, 最终伤害乘区, 加值 };
   }
   _应用伤害修正(n, out, inc, ctx = null) {
@@ -1431,24 +2380,58 @@ class 效果结算部分 {
     return Math.max(0, Math.floor((n * addFactor + flat) * multiplier * finalMultiplier));
   }
   _伤害(e, owner, target, parent, state) {
+    let penetration=0
+    if(!state)e=this._sevenHit(owner,target,parent.技能,e)
+    e=this._arHit(e,owner,target,parent,state)
     if (!在场(target)) return;
+    const transfer=!state&&parent.攻击者===owner&&parent.transfers?.find(r=>r.ally===target.出场称呼)
+    if(transfer){
+      target=this._单位(transfer.guard)
+      if(!存活(target))return
+    }
     if (!state) this._伤害权限(owner, target, parent.技能);
     const 来源类别 = e.来源类别 ?? (state ? '状态追加' : '主动技能');
     const 转 = this._常驻(owner, '改变伤害类型').find(x => !x.适用来源类别 || x.适用来源类别 === '全部' || x.适用来源类别 === 来源类别);
     if (转 && 转.转为 !== e.伤害类型) e = { ...e, 伤害类型: 转.转为 };
     const ctx = { ...parent, 目标: [target], 攻击者: owner, 受击者: target, 来源类别, 伤害类型: e.伤害类型, 元素: e.元素 ?? '无', 无视减伤: e.无视减伤 === '是', 本次生命损失: 0, 本次护盾损失: 0, 本次将损失的生命: 0, 结算: { 加算区: 0, 乘区: 1, 最终伤害乘区: 1, 加值: 0, 保留: 0 } };
     // 侵蚀属性打在侵蚀抗性者身上：减伤与保命都不算。
+    let pierced=false
     const 侵蚀 = 是侵蚀属性(parent.技能, e), 克 = 侵蚀 && this._常驻(target, '侵蚀抗性').length > 0, 无视 = e.无视减伤 === '是' || 克;
     this._触发(target, '伤害计算前', ctx);
     // 事件比例读取父事件；攻魔攻始终来自本次效果持有者，而非父事件攻击者。
+    const arc=parent.arc||parent
+    const f=this._场,skill=parent.技能||{},id=skill.id
+    const direct=!state&&!parent.extraAction&&来源类别==='主动技能'&&parent.来源类别==='主动技能'&&owner.阵营!==target.阵营
+    const edge=direct&&actingAs(owner,FR)&&e.伤害类型==='物理'&&存活(target)
+    const marked=edge&&owner.opening===target.出场称呼
+    const isolated=edge&&!f.单位.some(v=>v!==target&&v.阵营===target.阵营&&存活(v)&&单位距(v,target)<=1)
+    const linked=edge&&owner.edgeBond&&target.rubyStamp===f.轮次&&this._同伴(owner,'char-oshi-ruby')
+    const hpRatio=target.当前资源.生命/this._数值(target).最大生命
+    const fin=edge&&id===FR+'-execution-arc'
+    const allowed=!transfer&&来源类别!=='持续伤害'&&(direct||来源类别==='追击'&&(e.可暴击===true||skill.可暴击===true))&&e.伤害类型!=='真实'&&e.可暴击!==false&&skill.可暴击!==false
+    const guaranteed=e.必定暴击===true||skill.必定暴击===true||owner.状态.some(a=>a.生效&&a.必定暴击===true)||edge&&(owner.keen||id===FR+'-amethyst-finale'||fin&&marked&&hpRatio<=.35)
+    const rate=(skill?.id==='ult-megumi-quiet-protagonist'?10:0)+this._bandCrit(owner,target)+this._saekanoCrit(owner,target,skill)+this._oregairuCrit(owner,target,skill)+this._exp31Crit(owner,target,skill)+(skill.暴击率修正||0)+(e.暴击率修正||0)+(marked?.35:0)+(marked&&id===FR+'-silver-arc'?.2:0)+((marked||isolated)&&id===FR+'-cross-slash'?.3:0)+(linked?.15:0)
+    const bonus=(owner.状态.some(a=>a.生效&&['血沸','专注护耳'].includes(a.名称))?.3:0)+this._oregairuCritDmg(owner,target,skill)+this._exp31CritDmg(owner,target,skill)+(skill.暴击伤害修正||0)+(e.暴击伤害修正||0)+(edge&&owner.keen?.2:0)+(edge&&owner.loveCrit===target.出场称呼?.15:0)
+    const stats=criticalStats(owner,this._数值(owner).命中,rate,bonus)
+    const chance=allowed?(guaranteed?1:stats.暴击率):0
+    const index=arc.hitIndex=(arc.hitIndex||0)+1
+    const critical=chance>=1||chance>0&&!this._预测&&抵抗骰(`${f.战斗名称}|${f.轮次}|${f.回合序号}|${parent.技能序号}|${index}|${owner.出场称呼}|暴击|${target.出场称呼}`)<chance
+    const shields=this._风源(target)
     let n = this._量(e, owner, target, parent, state);
     if (e.伤害类型 !== '真实' && ['攻击', '魔攻'].includes(e.数值来源)) {
-      const 穿 = Math.max(0, Math.min(1, (e.穿透 ?? 0) + this._比例加成(owner, '穿透')));
+      const solo=parent.技能?.id==='char-akane-solo-finale'
+      const 穿 = Math.max(0, Math.min(1, (parent.技能?.id==='char-akane-flaw-calculus'?(target.insight?.[owner.出场称呼]||0)*.05:0)+((marked||isolated)?(owner.edgePlus?.25:.15):0)+(e.穿透 ?? 0) + this._比例加成(owner, '穿透')));
+      penetration=穿;pierced=穿>0
       const atk = this._源(e, owner, target, parent, state), def = this._数值(target)[e.伤害类型 === '物理' ? '防御' : '抗性'] * (1 - 穿);
-      n = Math.floor(Math.max(atk - def, atk * 保底伤害) * (e.威力 ?? e.比例) * (e.威力 !== undefined && !state && 来源类别 === '主动技能' ? 行动点威力倍率(parent?.技能) : 1));
+      if(solo){
+        const layers=target.insight?.[owner.出场称呼]||0
+        const multiplier=((1.8+.2*layers)*1.4+1)*(1+.1*layers)
+        n=Math.floor(Math.max(atk-def,atk*保底伤害)*multiplier+1e-9)
+        this._事件({类型:'独幕结算',行动者:owner.出场称呼,目标:target.出场称呼,层数:layers,魔攻:atk,原始:atk*multiplier,抗性:def,抵抗后:n})
+      }else n = Math.floor(Math.max(atk - def, atk * 保底伤害) * (e.威力 ?? e.比例) * (e.威力 !== undefined && !state && 来源类别 === '主动技能' ? 行动点威力倍率(parent?.技能) : 1));
     }
     const packet = parent.攻击包, key = target.出场称呼;
-    if (!state && parent.技能?.演绎来源 && owner === parent.攻击者 && packet?.魔力融入) {
+    if (!state && parent.技能?.名称!=='普通武器攻击'&&(parent.技能?.演绎来源||owner.selfForm) && owner === parent.攻击者 && packet?.魔力融入) {
       packet.魔力融入[key]??=e.段数??1;
       const count = packet.魔力融入[key], used = packet.已融入[key] || 0;
       if (used < count) {
@@ -1456,23 +2439,64 @@ class 效果结算部分 {
         const magic = this._数值(owner).魔攻;
         const def = e.伤害类型 === '真实' ? 0 : this._数值(target)[e.伤害类型 === '物理' ? '防御' : '抗性'] * (1-Math.max(0,Math.min(1,(e.穿透??0)+this._比例加成(owner,'穿透'))));
         const extra = (e.伤害类型 === '真实' ? magic : Math.max(magic-def,magic*保底伤害)) / count;
-        const total=extra * (e.威力 !== undefined && e.伤害类型 !== '真实' && 来源类别 === '主动技能' ? 行动点威力倍率(parent.技能) : 1)+(packet.融入余数[key]||0);
+        const total=extra * (owner.selfForm?1:e.威力 !== undefined && e.伤害类型 !== '真实' && 来源类别 === '主动技能' ? 行动点威力倍率(parent.技能) : 1)+(packet.融入余数[key]||0);
         const integer=Math.floor(total+1e-9);
         packet.融入余数[key]=total-integer;
         n += integer;
       }
     }
+    if(state&&来源类别==='持续伤害'&&e.可强化!==false&&target.状态.some(a=>a.memMark&&a.生效&&a.名称==='捣乱'))n=Math.floor(n*1.3)
     const attackerTactical = this._w6aStatusModifiers(owner), targetTactical = this._w6aStatusModifiers(target);
     const elementKey = String(ctx.元素 ?? '').toLowerCase();
     n = Math.floor(n * targetTactical.incomingDamageMultiplier);
     if (/(火|焰|fire)/.test(elementKey)) n = Math.floor(n * attackerTactical.fireDamageMultiplier);
     if (/(水|雷|电|water|lightning|electric)/.test(elementKey)) n = Math.floor(n * targetTactical.waterElectricChainDamageMultiplier);
     const out = this._伤害修正(owner, '造成', ctx, false), inc = this._伤害修正(target, '承受', ctx, 无视);
+    this._bandMods(owner,target,skill,out,inc,direct); this._saekanoMods(owner,target,skill,out,inc); this._oregairuMods(owner,target,skill,out,inc,direct,parent); this._exp31Mods(owner,target,skill,out,inc,direct,e,parent)
     const adjust = z => Math.max(0, Math.floor((z * Math.max(0, 1 + ctx.结算.加算区) + ctx.结算.加值) * ctx.结算.乘区 * ctx.结算.最终伤害乘区));
+    const kana=this._场.单位.find(v=>actingAs(v,'char-oshi-kana')&&v.阵营===owner.阵营&&存活(v))
+    if(owner.sincere&&owner.heartMark?.name===target.出场称呼&&来源类别==='主动技能')out.加算区+=(owner.演绎来源||parent.技能?.演绎来源) ? .2 : .3
+    if(kana===owner&&!kana.leading&&target.kanaHitRound===this._场.轮次)out.加算区+=.2
+    if(kana&&来源类别==='主动技能'&&!state){
+      if(kana!==owner&&kana.kanaSupport===target.出场称呼)out.加算区+=kana.withYou&&owner.档案ID==='player'?.25:.15
+      if(kana===owner&&kana.leading)out.加算区+=(kana.realAttacks?0:.2)+(kana.chain||0)*(kana.kanaGrowth?.2:.15)
+    }
+    if(来源类别==='主动技能'&&!state){
+      if(actingAs(owner,'char-oshi-aqua'))out.加算区+=Math.min(3,parent.debuffs?.[target.出场称呼]||0)*.1
+      if(rubyUnit(owner)&&target.aquaHitRound===this._场.轮次)out.加算区+=owner.rubyGrowth&&familyActive(this._场,owner)?.3:.2
+      out.加算区+=(owner.finaleGift?.2:0)+(owner.nextBoost?.bonus||0)+(owner.order?.mode==='attack'?owner.order.bonus:0)-(owner.hesitation?.4:0)
+      inc.加算区-=(target.order?.mode==='defend'?target.order.bonus:0)+(target.stableUntil?target.stableRate:0)+(owner.rehearsal===target.出场称呼?(owner.insight?.[target.出场称呼]||0)*.1:0)
+      if(owner.improv&&parent.技能?.演绎来源)n=Math.floor(n*1.25)
+    }
+    out.加算区+=(parent.技能?.id==='char-akane-solo-finale'?0:(target.insight?.[owner.resonance?.owner||owner.出场称呼]||0)*.1)+(owner.miracle?.bonus||0)
+    inc.加算区-=target.loveShield?.reduce||0
+    if(critical)n=Math.floor(n*stats.暴击伤害+1e-9)
+    if(fin)out.加算区+=Math.min(.42,Math.floor((1-hpRatio)*10+1e-8)*.06)
+    if(linked)out.加算区+=.1
+    if(target.tear&&e.伤害类型==='物理')inc.加算区+=.15
+    if(!无视){
+      out.加算区-=owner.gale||0
+      if(target.bastion)inc.加算区-=.2
+      if(shields.length)inc.加算区-=shields.some(m=>m.windPlus)?.15:.1
+      if(f.单位.some(m=>m.阵营===target.阵营&&m.阵营!==owner.阵营&&this._风阵内(m,target)&&this._风阵内(m,owner)))inc.加算区-=.1
+    }
+    if(direct&&!transfer&&shields.length&&!(arc.windHits||[]).some(([,v])=>v===target))
+      (arc.windHits??=[]).push([shields.find(m=>actingAs(m,MI))||shields[0],target])
     n = this._应用伤害修正(n, out, inc, ctx);
+    if (typeof this._oregairuCapDamage === 'function') n = this._oregairuCapDamage(owner, target, n, parent, ctx);
+    if(direct&&this._has7(target,'姐姐在看着')){const a=this._mate7(target,'char-seika');if(a&&a!==target){const share=Math.floor(n*.35);n-=share;this._伤害({类型:'造成伤害',伤害类型:'真实',数值来源:'固定数值',数值:share,段数:1},owner,a,{技能:{名称:'星辉分担'},攻击者:owner,目标:[a],来源类别:'追击'})}}
+    if(transfer&&!无视)n=Math.floor(n*Math.max(0,1-transfer.plans*.25))
     要求(Number.isFinite(n), '伤害计算溢出');
     ctx.结算.加算区 = 0; ctx.结算.乘区 = 1; ctx.结算.最终伤害乘区 = 1; ctx.结算.加值 = 0;
-    if (e.无视护盾 !== '是') for (const sh of target._护盾) if (sh.承伤类型 === '全部' || sh.承伤类型 === e.伤害类型) { const v = Math.min(sh.数值, n); sh.数值 -= v; n -= v; ctx.本次护盾损失 += v; }
+    n=this._arShare(owner,target,n,direct,parent)
+    if(direct&&!parent.arExtra&&e.无视护盾!=='是'&&!e.冰核处决)this._pairAtRisk(target,n)
+    const shieldRate=this._arShieldRate(owner,target,parent.技能,direct)
+    if(e.冰核处决)n=target.当前资源.生命
+    if (e.无视护盾 !== '是') for (const sh of target._护盾) if (sh.承伤类型 === '全部' || sh.承伤类型 === e.伤害类型) {
+      const v=Math.min(sh.数值,Math.floor(n*shieldRate));sh.数值-=v
+      if(sh.剩余!=null)sh.剩余=sh.数值
+      n=Math.max(0,n-Math.ceil(v/shieldRate));ctx.本次护盾损失+=v
+    }
     ctx.本次将损失的生命 = Math.min(target.当前资源.生命, n);
     this._触发(target, '生命扣除前', ctx);
     for (const lim of this._常驻(target, '限制生命损失')) ctx.结算.保留 = Math.max(ctx.结算.保留, lim.至少保留生命);
@@ -1481,8 +2505,10 @@ class 效果结算部分 {
     const wasDownedAtPacketStart = parent.攻击包?.初始濒死?.has(target.出场称呼) ?? 濒死(target);
     const directDamage = Math.max(0, adjust(n));
     ctx.本次直接伤害 = directDamage;
+    this._oni(target,directDamage,ctx.结算)
     ctx.本次生命损失 = Math.min(Math.max(0, before - ctx.结算.保留), directDamage);
     target.当前资源.生命 -= ctx.本次生命损失;
+    this._arRecall(target,ctx)
     // 敌方主动出手打到谁，记进那人这一轮的“围攻”名单（AI 据此让第三个敌人另找目标）。
     if (来源类别 === '主动技能' && owner.阵营 === '敌方' && target.阵营 !== owner.阵营) {
       const 轮 = this._场.轮次, 来者 = target.围攻?.轮次 === 轮 ? target.围攻.来者 : [];
@@ -1490,7 +2516,9 @@ class 效果结算部分 {
     }
     // 挂在对手身上的状态打到持有者自己（标记追击、持续伤害）：数值照持有者算，伤害事件记在施加者名下（出力份额跟着算给施加者）。
     const 记名 = state?.施加者 && owner === target && state.施加者 !== owner.出场称呼 && this._场.单位.some(x => x.出场称呼 === state.施加者 && x.阵营 !== owner.阵营) ? state.施加者 : owner.出场称呼;
-    this._事件({ 类型: '伤害', 行动者: 记名, 目标: target.出场称呼, 技能名称: state?.名称 ?? parent.技能?.名称 ?? '状态伤害', 生命损失: ctx.本次生命损失, 直接伤害: directDamage, 护盾损失: ctx.本次护盾损失, 独立伤害ID: parent.攻击包?.id ?? null, 伤害类型: e.伤害类型, 元素: ctx.元素, 来源类别: ctx.来源类别 });
+    if((ctx.本次生命损失>0||ctx.本次护盾损失>0)&&target.阵营!==owner.阵营&&!state&&来源类别==='主动技能'&&parent.来源类别==='主动技能'&&parent.攻击者===owner)(parent.命中单位??=[]).push(target)
+    this._事件({ 类型: '伤害', 穿透:penetration,克制:克,破防:pierced,暴击:critical?'是':'否',暴击率:Math.round(100*chance),暴击倍率:stats.暴击伤害, 看穿:target.insight?.[owner.出场称呼]||0,演绎来源:parent.技能?.演绎来源, 行动者: 记名, 目标: target.出场称呼, 技能名称: state?.名称 ?? parent.技能?.名称 ?? '状态伤害', 生命损失: ctx.本次生命损失, 直接伤害: directDamage, 护盾损失: ctx.本次护盾损失, 独立伤害ID: parent.攻击包?.id ?? null, 伤害类型: e.伤害类型, 元素: ctx.元素, 来源类别: ctx.来源类别 });
+    this._oregairuOnDamage?.(owner, target, parent, ctx, e);
     const 倒下 = before > 0 && target.当前资源.生命 <= 0;
     let 永久死亡 = false;
     if (wasDownedAtPacketStart && directDamage > 0 && 濒死(target)) {
@@ -1507,10 +2535,11 @@ class 效果结算部分 {
       this._mentalCheck(target, '首次濒死');
     } else if (存活(target)) this._累计失衡(target, Math.round((e.失衡增加 ?? 0) * Math.max(0, 1 + this._比例加成(owner, '失衡增加'))), owner, ctx);
     ctx.本次伤害 = (wasDownedAtPacketStart ? directDamage : ctx.本次生命损失) + ctx.本次护盾损失;
+    this._bandDamage(owner,target,ctx,critical,direct)
     // 仇恨：敌方挨了谁的打，就记谁一笔（按自己最大生命的比例），持续伤害记在施加者名下。
     const 仇人 = this._场.单位.find(x => x.出场称呼 === 记名);
     if (target.阵营 === '敌方' && 仇人 && 仇人.阵营 !== target.阵营 && ctx.本次伤害 > 0 && 在场(target)) {
-      const 加 = ctx.本次伤害 / Math.max(1, this._数值(target).最大生命);
+      const 加 = (this._bandQuiet(仇人)?.4:1)*ctx.本次伤害 / Math.max(1, this._数值(target).最大生命);
       target.仇恨 = { ...(target.仇恨 ?? {}), [记名]: Math.round(((target.仇恨?.[记名] ?? 0) + 加 * this._精神倍率(target, '仇恨倍率', 1)) * 1e4) / 1e4 };
     }
     if (侵蚀 && !克 && ctx.本次伤害 > 0 && 来源类别 === '主动技能' && parent.技能 && 存活(target) && !this._挡下效果(target, owner, '驱散增益')) this._侵蚀驱散(target, parent, ctx, owner);
@@ -1520,21 +2549,62 @@ class 效果结算部分 {
     if (owner !== target && 存活(owner) && !['额外伤害', '追击'].includes(ctx.来源类别)) this._触发(owner, '造成伤害后', ctx);
     for (const ally of this._场.单位.filter(v => v !== target && v.阵营 === target.阵营 && 存活(v))) this._触发(ally, '友方生命扣除后', ctx);
     if (永久死亡 || (before > 0 && !存活(target) && !濒死(target))) this._触发(owner, '击败目标后', ctx);
+    if(!存活(target)){
+      delete target.domain;delete target.opening
+      for(const a of f.单位)if(a.opening===target.出场称呼)a.opening=null
+    }
+    if(direct&&!transfer&&hpRatio>.4&&target.当前资源.生命<=this._数值(target).最大生命*.4){
+      for(const m of f.单位.filter(m=>actingAs(m,MI)&&m.阵营===target.阵营&&存活(m)&&(shields.includes(m)||this._风阵内(m,target)))){
+        const group=/^char-oshi-(ai|ruby|aqua|kana|mem)$/.test(target.档案ID)
+        if(group||target.档案ID==='player'&&m.windLove)(arc.rescues??=[]).push([m,target,group?'rescueRound':'loveRound'])
+      }
+    }
+    if(edge&&存活(owner)){
+      arc.edgeHit=true
+      if(marked)arc.markHit=true
+      if(critical&&id===FR+'-silver-arc')this._恢复(owner,'专注值',5,parent)
+      if(critical&&marked){
+        owner.opening=null
+        if(owner.slideRound!==f.轮次){
+          owner.slideRound=f.轮次;arc.slide=1;this._恢复(owner,'专注值',10,parent)
+          this._事件({类型:'错身',行动者:owner.出场称呼})
+        }
+      }
+      if(倒下&&!存活(target)&&target.召唤兽!=='是'){
+        owner.kills=(owner.kills||0)+1
+        owner.当前行动点=Math.min(owner.行动点上限,owner.当前行动点+1)
+        this._恢复(owner,'专注值',owner.edgePlus?30:25,parent)
+        this._标隙(owner,null,4)
+        this._事件({类型:'一击断影',行动者:owner.出场称呼,目标:target.出场称呼,连斩:owner.kills})
+        if(id===FR+'-amethyst-finale')arc.slide=(arc.slide||0)+1
+        const ruby=this._同伴(owner,'char-oshi-ruby'),player=this._同伴(owner,'player')
+        if(owner.edgeBond&&ruby&&owner.rubyRound!==f.轮次){owner.rubyRound=f.轮次;this._恢复(ruby,'专注值',8,parent)}
+        if(owner.edgeLove&&player&&owner.playerRound!==f.轮次){
+          owner.playerRound=f.轮次;this._恢复(player,'专注值',10,parent);player.nextBoost={bonus:.15,end:player._回合+1}
+        }
+      }
+    }
+    const broken=target._护盾.some(s=>s.数值<=0)
     const depleted = target._护盾.filter(s => s.数值 <= 0 && s._状态);
     target._护盾 = target._护盾.filter(s => s.数值 > 0);
     for (const sh of depleted) {
       const holder = this._单位(sh._持有者);
       if (!this._场.单位.some(v => v._护盾.some(x => x._状态 === sh._状态 && x._持有者 === sh._持有者))) this._结束状态(holder, '护盾耗尽', ctx, s => s.名称 === sh._状态);
     }
+    this._arReceived(owner,target,parent,ctx,direct,broken,e,critical)
   }
-  _恢复(u, key, n, parent) {
+  _恢复(u, key, n, parent, label) {
+    if(key==='魔力'&&n>0&&u.档案ID==='char-tomo'&&parent?.攻击者?.档案ID==='char-pa-san'&&this._pair(u,'cross-tomo-pasan')===parent.攻击者)n=Math.round(n*1.25)
+    if(key==='专注值'&&u.arMarks?.some(m=>m.mods?.noFocus))return
+    if(key==='生命'&&n>0)n*=this._arHealing(u)
     if (u.永久死亡 || u.permanentDeath) { this._事件({ 类型: '永久死亡不可救援', 目标: u.出场称呼, 资源: key }); return; }
     if (濒死(u) && key === '生命' && u.阵营 === '敌方' && this._场.怪物盛宴配置 &&
         this._盛宴在场数() >= this._场.怪物盛宴配置.maxActiveEnemies) {
       this._事件({ 类型: '增援受阻', 目标: u.出场称呼, 原因: '敌方并发已满，无法重新入列' });
       return;
     }
-    const adjusted = key === '生命' ? Math.floor(Math.max(0, n) * this._精神倍率(u, '治疗倍率', 1)) : n;
+    if(key==='生命'&&n>0)n=this._care7(u,n)
+    const adjusted = key === '生命' ? Math.floor(Math.max(0, n) * (u.trueLove?.boost||1) * this._精神倍率(u, '治疗倍率', 1)) : n;
     const max = key === '行动点' ? Infinity : this._数值(u)[`最大${key}`], old = key === '行动点' ? u.当前行动点 : u.当前资源[key], value = Math.min(max, old + adjusted);
     要求(Number.isFinite(value), '资源恢复计算溢出');
     if (key === '行动点') u.当前行动点 = value; else u.当前资源[key] = value;
@@ -1543,7 +2613,9 @@ class 效果结算部分 {
       if (this._场.怪物盛宴配置 && !this._场.顺序.includes(u.出场称呼)) this._场.顺序.push(u.出场称呼);
       this._事件({ 类型: '濒死救援', 目标: u.出场称呼, 恢复后生命: value, 救援方式: parent?.技能?.名称 || parent?.道具名称 || '有效HP治疗' });
     }
-    this._事件({ 类型: '恢复', 目标: u.出场称呼, 资源: key, 数值: value - old });
+    this._事件({ 类型: '恢复', 目标: u.出场称呼, 资源: key, 数值: value - old, ...(label?{来源:label}:{}) });
+    if(value>old&&key==='生命'&&parent?.来源类别==='主动技能'&&parent.攻击者&&u!==parent.攻击者&&u.阵营===parent.攻击者.阵营&&!parent.状态名称)
+      this._事件({类型:'有效协助',行动者:parent.攻击者.出场称呼,目标:u.出场称呼,演绎来源:parent.技能?.演绎来源})
     this._触发(u, '恢复资源后', { ...parent, 目标: [u], 本次恢复量: value - old });
   }
   /** 对手给的负面状态有几成会被抵抗：基础值加身上的抵抗效果，最多七成五。自己和同伴给的、失衡、写了 必中:'是' 的标记不算（效果抵抗照样挡得下）。 */
@@ -1566,25 +2638,364 @@ class 效果结算部分 {
     return this._常驻(u, '效果抵抗').find(x => !(x.除外 ?? []).includes(类型));
   }
   /** state：经由哪个状态的效果或触发挂上的。来源用途跟着来源技能走（状态再挂出的沿用该状态的），驱散据此认领域和被动。 */
+  _同台(k){
+    const team=this._场.单位.filter(x=>存活(x)&&x.阵营===k.阵营&&x.召唤兽!=='是')
+    const trio=['char-oshi-mem','char-oshi-ruby','char-oshi-kana'].every(id=>team.some(x=>actingAs(x,id)))
+    const enhanced=trio&&k.kanaGrowth===true
+    return {trio,enhanced,limit:enhanced?4:trio?3:2,initial:enhanced?2:trio?1:0}
+  }
+  _加奈联动(u,ctx){
+    const f=this._场,k=f.单位.find(x=>存活(x)&&x.阵营===u.阵营&&actingAs(x,'char-oshi-kana')&&x.召唤兽!=='是')
+    if(!k||!存活(u)||u.召唤兽==='是')return
+    const {trio,enhanced,limit}=this._同台(k)
+    const mem=actingAs(u,'char-oshi-mem'),ruby=actingAs(u,'char-oshi-ruby')
+    if(mem&&k.cheerRound!==f.轮次&&ctx.memResults.some(r=>r.x===k&&r.fresh&&memEffects(r.a).some(e=>delta(e)>0))){
+      k.cheerRound=f.轮次;k.kanaRange=5;k.kanaRangeRound=f.轮次
+      const n=enhanced?15:10
+      this._恢复(k,'专注值',n,{目标:[k]})
+      this._事件({类型:'气氛担当',行动者:u.出场称呼,目标:k.出场称呼,基础恢复:n})
+    }
+    const hits=[...new Set(ctx.命中单位||[])].filter(t=>t.阵营!==u.阵营)
+    if(!hits.length){if(ctx.技能?.用途==='攻击'&&u.nextBoost?.encore)u.nextBoost.encore=false;return}
+    const self=k===u
+    let supported=false
+    if(!self){
+      for(const x of hits){
+        x.kanaHitRound=f.轮次
+        if(k.kanaSupport===x.出场称呼){
+          supported=true
+          delete k.kanaSupport
+          this._事件({类型:'消耗托戏',行动者:u.出场称呼,目标:x.出场称呼})
+        }
+      }
+    }
+    if(supported&&ruby&&u.supportStarRound!==f.轮次){fixedStar(u,enhanced?15:10);u.supportStarRound=f.轮次}
+    
+    if(self&&!k.leading||!self&&k.leading)return
+    if(self){
+      k.chain=Math.min(3,(k.chain||0)+1)
+      k.realAttacks=(k.realAttacks||0)+1
+      if(k.realAttacks!==3)return
+    }
+    const target=hits.find(x=>存活(x)&&(self||单位距(k,x)<=((u.nextBoost?.partner||k.kanaRangeRound===f.轮次&&k.kanaRange===5)?5:4)))
+    if(!target||this._常驻(k,'限制行动').some(e=>['反应行动','正常行动'].includes(e.限制项目)))return
+    const partner=k.withYou&&u.档案ID==='player'
+    const extraFollow=partner&&!u.nextBoost?.encore&&k.partnerRound!==f.轮次
+    if(extraFollow)k.partnerRound=f.轮次
+    if(!self&&!u.nextBoost?.encore&&!extraFollow){
+      const q=k.follow?.round===f.轮次?k.follow:{round:f.轮次,used:0,sources:[],extra:false}
+      const n=q.sources.filter(x=>x===u.出场称呼).length
+      if(q.used>=limit||n>=2||n&&(!trio||!(mem||ruby)||!enhanced&&q.extra))return
+      if(n)q.extra=true
+      q.used++;q.sources.push(u.出场称呼);k.follow=q
+    }
+    const 名称=self?'华丽谢幕':'完美对手戏',威力=((self?1.5:1.2)+(partner?.3:0)+(k.kanaGrowth?.3:0)+(ruby?.3:0))*(!self&&(u.nextBoost?.partner||k.tearTarget?.name===target.出场称呼)?1.5:1)
+    if(!self&&k.tearTarget?.name===target.出场称呼)delete k.tearTarget
+    const e={类型:'造成伤害',伤害类型:'物理',数值来源:'攻击',威力,元素:'无',段数:1,失衡增加:0,来源类别:'追击'}
+    const skill={名称,效果:[e],范围:{形状:'单体'},行动消耗:0,标签:[],用途:'攻击'}
+    const miss=this._闪避(target,k,skill,ctx.技能序号)
+    this._事件({类型:名称,行动者:k.出场称呼,协助者:u.出场称呼,目标:target.出场称呼,威力,结果:miss?'闪避':'命中'})
+    if(miss)return
+    this._伤害(e,k,target,{技能:skill,攻击者:k,目标:[target],来源类别:'追击',技能序号:ctx.技能序号},null)
+    if(self&&k.withYou){
+      const player=f.单位.find(v=>存活(v)&&v.阵营===k.阵营&&v.档案ID==='player')
+      if(player)player.finaleGift=true
+    }
+    if(!self&&存活(target)&&k.supportRound!==f.轮次){
+      k.supportRound=f.轮次;k.kanaSupport=target.出场称呼;k.supportEnd=k._回合+1
+    }
+  }
+  载入运营技能(v,dict,{verifyReceipt,onInvalid}={}){
+    if(this._场.技能序号||this._场.轮次!==1)return
+    for(const unit of this._场.单位){
+      const key=unit.档案ID,record=v.relationship_records?.[key]?.combatSkills
+      if(unit.阵营!=='己方'||!record||!dict||!Object.values(dict).some(s=>s.ownerId===key))continue
+      const allowed = k => dict[k]?.ownerId === key;
+      const known = Array.isArray(record.learnedSkillIds) ? record.learnedSkillIds : [];
+      const selected = Array.isArray(record.equippedSkillIds) ? record.equippedSkillIds : [];
+      const fixed=s=>s.slotCost===0&&!s.id?.startsWith('ult-')&&!s.chapterQuest&&!s.标签?.includes('必杀')
+      const keep=unit.技能.filter(s=>dict[s.id]?.ownerId!==key||fixed(s))
+      let used=keep.filter(s=>s.用途!=='被动'&&s.slotCost!==0&&!['普通武器攻击','处决','防御架势','分析','演绎','临场切换'].includes(s.名称)).length
+      const capacity=unit.技能槽.active.capacity
+      const accepted = [];
+      for (const k of new Set(selected)) {
+        const skill = dict[k];
+        if(!skill||fixed(skill)||keep.some(s=>s.id===k))continue
+        const rule = Array.isArray(skill?.领悟) ? skill.领悟[0] : skill?.领悟;
+        const proof = record.events?.[k];
+        const validProof = !proof || Object.values(v.player_events || {}).some(e =>
+          e.id === proof && e.characterId === key && e.skillId === k && e.type === '技能领悟' &&
+          e.confirmed === true && e.level >= (skill?.minLevel || 1) &&
+          (!rule?.最低世界阶段 || e.worldStage >= rule.最低世界阶段) && (!verifyReceipt || verifyReceipt(e)));
+        if (skill?.chapterQuest&&!v.relationship_records[key]?.questEvents?.[skill.chapterQuest]?.chapterOne?.confirmed || !allowed(k) || !known.includes(k) || unit.等级 < (skill?.minLevel || 1) || !validProof || skill.slotCost!==0&&used >= capacity) {
+          onInvalid?.(unit, `跳过 ${k}，请检查角色、等级、领悟记录或槽位`);
+          continue;
+        }
+        accepted.push(规范技能(repairSkillList([normalizeAincradWire(skill)]).skills[0]));
+        if(skill.slotCost!==0)used++;
+      }
+      unit.技能=[...keep,...accepted]
+      unit.learnedSkillIds=[...new Set([...(unit.learnedSkillIds||[]),...known.filter(k=>dict[k]?.ownerId===key)])]
+      unit.技能槽.active={used,capacity,remaining:capacity-used}
+      for(const skill of unit.技能)unit.冷却[skill.名称]??=0
+    }
+    const id='char-oshi-mem',u=this._场.单位.find(x=>x.档案ID===id&&x.阵营==='己方')
+    const book=v.relationship_records?.[id]?.combatSkills
+    if(!u||!dict||!book)return
+    const learned=(book.learnedSkillIds || []).filter(k=>memIndex(dict[k])&&
+      (memIndex(dict[k])<=2||Object.values(v.player_events??{}).some(e=>e.id&&e.id===book.events?.[k]&&e.characterId===id&&e.skillId===k&&e.type==='技能领悟'&&e.confirmed===true&&e.level>=dict[k].minLevel&&(!verifyReceipt||verifyReceipt(e)))))
+    const chosen=[...new Set(book.equippedSkillIds || [])].filter(k=>learned.includes(k)&&u.等级>=dict[k].minLevel)
+    if (chosen.length !== book.equippedSkillIds?.length) onInvalid?.(u,'跳过无有效凭证或等级不足的装配')
+    const rest=u.技能.filter(s=>!memIndex(s))
+    const used=chosen.length+rest.filter(s=>s.用途!=='被动'&&!['普通武器攻击','处决','防御架势'].includes(s.名称)).length
+    const cap=u.技能槽.active.capacity
+    if (used > cap) onInvalid?.(u,'跳过超出主动槽的装配')
+    const next=chosen.slice(0, Math.max(0, cap - (used - chosen.length))).map(k=>规范技能(dict[k]))
+    u.技能=[...rest,...next];u.learnedSkillIds=learned
+    u.冷却=Object.fromEntries(u.技能.map(s=>[s.名称,u.冷却[s.名称]??0]))
+    u.技能槽.active={used:Math.min(used,cap),capacity:cap,remaining:Math.max(0,cap-used)}
+  }
+  同步运营档案(v){
+    const council=Object.values(v.character_artifact_unlocks||{})
+    const groupGear=Object.assign({},...council.map(x=>Object.fromEntries(Object.entries(x||{}).filter(([k,on])=>on===true&&/^artifact-(?:sao-firstbell-emblem|asuna-lisbeth-tag|blackcat-bell|cross-roundtable-note|sao-vanguard-badge|togenashi-emblem)$/.test(k)))))
+
+    for(const u of this._场.单位.filter(x=>x.阵营==='己方')){
+      const flags={...groupGear,...v.character_artifact_unlocks?.[u.档案ID]}
+      u.bandMet=v.relationship_records?.[u.档案ID]?.met===true||v.relationship_records?.[u.档案ID]?.contact_confirmed===true
+      this._bandGear(u,flags,v.relationship_records?.[u.档案ID]); this._saekanoGear(u,flags,v.relationship_records?.[u.档案ID]); this._oregairuGear(u,flags,v.relationship_records?.[u.档案ID]); this._exp31Gear(u,flags,v.relationship_records?.[u.档案ID])
+      this._loveOpen7(u)
+      if(u.档案ID===MI){
+        u.windPlus=!!flags['miyako-berrypro-seal'];u.windBond=!!flags['miyako-chapel-keyring'];u.windLove=false
+        if(u.windPlus&&u.domain&&!this._场.技能序号&&this._场.轮次===1)u.domain.left=4
+      }
+      if(u.档案ID===FR){u.edgePlus=!!flags['frill-amethyst-brooch'];u.edgeBond=!!flags['frill-yoto-charm'];u.edgeLove=false}
+      if(u.档案ID==='char-oshi-ai')u.everlasting=flags['oshi-ai-never-ending-stage']===true
+      if(rubyUnit(u)){
+        u.rubyGrowth=flags['oshi-ruby-shine-on']===true
+        if(u.rubyGrowth&&familyActive(this._场,u)&&!u.familyEntry&&this._场.轮次===1&&!this._场.技能序号){fixedStar(u,20);u.familyEntry=true}
+      }
+      if(actingAs(u,'char-oshi-aqua'))u.aquaGrowth=flags['oshi-aqua-unfading-azure-star']===true
+      if(u.aquaGrowth&&familyActive(this._场,u)&&!u.familyPlanEntry&&this._场.轮次===1&&!this._场.技能序号){u.plans=4;u.familyPlanEntry=true}
+      u.onlyStar=u.twinStars=u.sincere=u.withYou=u.mutualWatch=false
+      const rel=v.relationship_records?.[u.档案ID]
+      if(rel?.status!=='lover'||!rel.mutualConsent||!this._场.单位.some(v=>v.档案ID==='player'&&存活(v)))continue
+      if(u.档案ID===MI)u.windLove=!!flags['miyako-ruby-keepsake']&&!!rel.playerAdult
+      if(u.档案ID===FR)u.edgeLove=!!flags['frill-amethyst-hairpin']&&!!rel.ageCompatible
+      if(u.档案ID==='char-akane')u.sincere=flags['akane-sincerity']===true
+      if(actingAs(u,'char-oshi-kana'))u.withYou=flags['kana-with-you']===true
+      if(actingAs(u,'char-oshi-aqua'))u.mutualWatch=flags['oshi-aqua-mutual-watch']===true
+      if(u.档案ID==='char-oshi-ai')u.onlyStar=flags['oshi-ai-your-only-starlight']===true
+      if(rubyUnit(u))u.twinStars=flags['oshi-ruby-twin-stars']===true
+      if(!u.bondEntry&&u.档案ID==='char-oshi-ruby'&&flags['oshi-ruby-twin-stars']){
+        u.starlight100=Math.min(u.rubyGrowth?30000:20000,(u.starlight100||0)+2500);u.bondEntry=true
+      }
+      if(!u.bondEntry&&u.档案ID==='char-oshi-aqua'&&flags['oshi-aqua-mutual-watch']){
+        u.plans=Math.min(4,(u.plans||0)+1);u.bondEntry=true
+      }
+    }
+    this._风弧轮初();this._舞台刷新()
+    const kana=this._场.单位.find(x=>actingAs(x,'char-oshi-kana')&&x.阵营==='己方'&&存活(x))
+    if(kana){
+      const key='character-artifact:reward:kana-growth-our-stage'
+      kana.kanaGrowth=!!(v.character_artifact_claims?.[key]&&v.player_inventory?.['kana-stage-medal']?.activated&&v.character_artifact_unlocks?.[kana.档案ID]?.['kana-stage-growth']&&(v.legacy_artifact_receipts?.[key]==='kana-stage-medal'||Array.isArray(v.player_quests)&&v.player_quests.some(q=>q.id==='kana-growth-our-stage'&&q.status==='completed'&&q.rewardEventId===key)))
+      const sw=kana.技能.find(s=>s.id==='kana-stage-switch')
+      if(sw){sw.冷却回合=kana.kanaGrowth?1:2;sw.资源消耗.专注值=kana.kanaGrowth?5:10}
+    }
+    this._arSyncPacts(v.character_artifact_unlocks,v.relationship_records)
+    const id='char-oshi-mem',m=this._场.单位.find(x=>x.档案ID===id&&x.阵营==='己方')
+    if(!m)return
+    const ok=(quest,item,effect)=>{
+      const key='character-artifact:reward:'+quest
+      return v.character_artifact_claims?.[key]===true&&v.player_inventory?.[item]?.activated===true&&
+        v.character_artifact_unlocks?.[id]?.[effect]===true&&(v.legacy_artifact_receipts?.[key]===item||Array.isArray(v.player_quests)&&v.player_quests.some(q=>q.id===quest&&q.status==='completed'&&q.rewardEventId===key))
+    }
+    const rel=v.relationship_records?.[id]
+    m.memBreakout=ok('char-mem-support-network','mem-support-notebook','mem-breakout-operation')
+    m.memRomance=!!(ok('char-mem-romance','mem-sincere-keepsake','mem-sincere-resonance')&&rel?.status==='lover'&&rel.mutualConsent===true&&rel.playerAdult===true&&rel.trustConfirmed===true&&rel.consentEventId)
+    m.memBand=ok('char-mem-b-komachi','mem-b-komachi-badge','mem-b-komachi-relay')&&rel?.bandReunited===true
+    m.memAdult=ok('char-mem-hiratsuka','mem-chapel-badge','mem-adult-responsibility')&&rel?.chapelMutualAid===true
+    if(!m.memRomance)for(const t of this._场.单位)for(const a of [...t.状态])
+      if(a.autoOnly&&a.memOwner===m.出场称呼)this._解除(t,a,{},'关系暂停')
+    this._专属应援()
+  }
+  _专属应援(){
+    const f=this._场,m=f.单位.find(x=>x.memRomance&&x.档案ID==='char-oshi-mem'&&存活(x)),player=f.单位.find(x=>x.档案ID==='player'&&存活(x))
+    if(!m||!player||m.阵营!==player.阵营||m.autoCheerRound===f.轮次||f.结束)return
+    const mark=this._施加状态(player,规范状态({名称:'应援',持续回合:1,效果:[],memMark:true}),m,{})
+    if(mark){Object.assign(mark,{memOwner:m.出场称呼,depth:0,autoOnly:mark.autoOnly??(mark.depth==null),untilTurn:player._回合+1});m.autoCheerRound=f.轮次}
+  }
+  运营候选(name,skill,target){
+    const u=this._单位(name),s=u.技能.find(x=>x.名称===skill),t=this._单位(target)
+    if(s?.id==='char-akane-dual-role')return t.技能.filter(k=>this._借角技能(u,t,{borrowId:k.id})===k).map(k=>({id:k.id,name:k.名称}))
+    if(s?.id==='oshi-aqua-symptomatic-care')return t.状态.filter(cleanseable).map(a=>({id:a.instanceId,name:a.名称}))
+    if(![3,4,5,6].includes(memIndex(s)))return []
+    return t.状态.filter(a=>a.instanceId&&this._运营计划(u,s,t,a.instanceId).some(r=>r.a===a)).map(a=>({id:a.instanceId,name:a.名称}))
+  }
+  运营接收候选(name,skill,target,instance){
+    const u=this._单位(name),s=u.技能.find(x=>x.名称===skill),t=this._单位(target)
+    if(memIndex(s)!==3||!t)return []
+    const a=t.状态.find(a=>a.instanceId===instance&&a.可运营!==false&&a.可解除!==false&&a.生效&&a.剩余回合>0&&a.计时节点==='自身回合结束'&&!['被动','形态','领域'].includes(a.来源用途)&&!a.memMark&&(a.效果.length||(a.触发规则||[]).some(r=>(r.执行效果||[]).length)))
+    if(!a)return []
+    return this._场.单位.filter(x=>存活(x)&&x!==t&&x.阵营===t.阵营&&单位距(t,x)<=2&&!x.状态.some(y=>y.名称===a.名称)).map(x=>({name:x.出场称呼,position:{...x.位置}}))
+  }
+  顺风落点(name,target){
+    const u=this._单位(name),t=this._单位(target);if(!u||!t||u.阵营!==t.阵营)return []
+    const occupied=new Set(this._场.单位.filter(v=>存活(v)&&v!==t).flatMap(v=>占格键(v)))
+    const inside=p=>this._场.单位.some(m=>actingAs(m,MI)&&m.阵营===u.阵营&&this._风阵内(m,{位置:p}))
+    return this._所有格().filter(p=>{
+      if(occupied.has(格键(p))||this._blocked(t,p))return false
+      try{this._校验格(p,体型(t))}catch{return false}
+      return 距离(p,t.位置)<=2||inside(p)
+    })
+  }
+  _运营计划(u,s,t,instance,receiverNames=null) {
+    const i=memIndex(s)
+    if(!i||!t)return []
+    const all=this._场.单位.filter(存活)
+    const near=all.filter(x=>x!==t&&单位距(t,x)<=2).sort((a,b)=>单位距(t,a)-单位距(t,b))
+    if(i===8)return all.map(x=>({x}))
+    if(i===7)return [t,...near.filter(x=>x.阵营!==t.阵营).slice(0,1)].map(x=>({x}))
+    const side=near.filter(x=>x.阵营===t.阵营)
+    const choose=x=>x.状态.find(a=>{
+      const triggerEffects=(a.触发规则||[]).flatMap(r=>r.执行效果||[]),effects=[...(a.效果||[]),...triggerEffects]
+      const triggerSafe=(a.触发规则||[]).every(r=>['自身回合开始','自身回合结束'].includes(r.时机)&&(r.执行效果||[]).every(e=>['恢复资源','造成伤害','获得护盾','属性修正','改变伤害','穿透','抵抗','闪避'].includes(e.类型)))
+      const positive=effects.length&&effects.every(e=>delta(e)*(u.阵营===x.阵营?1:-1)*(i===5?-1:1)>0&&!e.加值)
+      return a.可运营!==false&&(!a.专属||a.运营授权?.includes(s.id))&&a.可解除!==false&&a.生效&&a.剩余回合>0&&a.计时节点==='自身回合结束'&&
+        (!instance||x!==t||a.instanceId===instance)&&triggerSafe&&!a.每层效果&&!a.结束条件?.length&&
+        !['被动','形态','领域'].includes(a.来源用途)&&!a.memMark&&positive&&
+        (a.运营授权?.includes(s.id)||positive)&&(i!==3&&i!==5||!a.derivedFrom)&&(i!==4||!a.extended)&&(i!==6||!a.pin)
+    })
+    const a=choose(t)
+    if(i===6&&instance&&!a)return []
+    if(i===6)return [t,...side].map(x=>({x,a:choose(x)})).filter(r=>r.a).slice(0,3)
+    if(!a||i===5&&t.状态.some(y=>y.名称==='反转·'+a.名称))return []
+    if(i===3){const eligible=side.filter(x=>!x.状态.some(y=>y.名称===a.名称));const chosen=Array.isArray(receiverNames)?eligible.filter(x=>receiverNames.includes(x.出场称呼)):eligible.slice(0,2);return chosen.slice(0,2).map(x=>({x,a}))}
+    return [{x:t,a}]
+  }
+  _运营(u,s,ctx,plan){
+    const i=memIndex(s)
+    for(const {x,a} of plan){
+      const ally=x.阵营===u.阵营
+      if(i===4||i===6){
+        if(!a.extended){a.extended=true;a.剩余回合++}
+        if(i===6)a.pin=x._回合+1
+        this._事件({类型:s.名称,目标:x.出场称呼,行动者:u.出场称呼,instanceId:a.instanceId,剩余回合:a.剩余回合})
+        continue
+      }
+      if(i===5&&this._破置顶(x,a,u))continue
+      const def=i>=7?s[ally?'ally':'enemy']:{
+        名称:i===3?a.名称:'反转·'+a.名称,持续回合:i===3?Math.min(2,a.剩余回合):1,
+        derivedFrom:a.instanceId,extended:!!a.extended,效果:a.效果.map(e=>scaleEffect(e,i===3?1:-.75)),触发规则:(a.触发规则||[]).map(r=>({...r,执行效果:(r.执行效果||[]).map(e=>scaleEffect(e,i===3?1:-.75))})),
+        ...(i===5?{untilTurn:x._回合+1}:{})}
+      const applied=this._施加状态(x,规范状态(def),u,ctx)
+      if(!applied)continue
+      if(i===5)this._解除(x,a,ctx,'反转')
+      if(i===7){x.pendingAP=ally?1:-1;this._事件({类型:'节奏预约',行动者:u.出场称呼,目标:x.出场称呼,instanceId:applied.instanceId,变化:x.pendingAP})}
+    }
+  }
+  _破置顶(x,a,u){
+    if(!a.pin)return false
+    delete a.pin
+    this._事件({类型:'置顶破碎',结果:'拦截',状态名称:a.名称,目标:x.出场称呼,行动者:u?.出场称呼,instanceId:a.instanceId})
+    return true
+  }
+  _运营结算(u,ctx){
+    const f=this._场,i=memIndex(ctx.技能),direct=i&&[1,2,3,5,7,8].includes(i)
+    const mark=u.状态.find(a=>a.memMark&&a.名称==='应援'&&a.生效)
+    const owner=direct?u:f.单位.find(x=>mark&&x.出场称呼===mark.memOwner)
+    if(!owner||!存活(owner)||owner.阵营!==u.阵营||(!direct&&owner===u))return
+    const advanced=owner.memBreakout===true
+    const ledger=owner.memLedger?.round===f.轮次?owner.memLedger:{round:f.轮次,used:0,actors:[]}
+    const depth=direct?0:mark.depth+1
+    if(depth>(advanced?2:1)||!direct&&(ledger.used>=(advanced?3:2)||ledger.actors.includes(u.出场称呼)))return
+    const romance=owner.memRomance&&u.档案ID==='player'&&!direct
+    if(romance&&ctx.命中单位?.length){
+      const x=ctx.命中单位.find(t=>t.阵营!==u.阵营&&存活(t))
+      if(x)ctx.memResults.unshift({x,a:{效果:[]},fresh:true,attack:true})
+    }
+    const recipients=[]
+    for(const {x,a,fresh,attack} of ctx.memResults||[]){
+      if(!fresh&&!direct||!direct&&u===x||!存活(x))continue
+      const good=x.阵营===u.阵营,名称=good?'应援':'捣乱'
+      if(!attack&&!memEffects(a).some(e=>delta(e)*(good?1:-1)>0))continue
+      const old=x.状态.find(y=>y.名称===名称)
+      if(old&&!direct&&old.depth<=depth)continue
+      const m=this._施加状态(x,规范状态({名称,持续回合:1,效果:[],必中:'是',memMark:true}),owner,{技能:ctx.技能,技能序号:ctx.技能序号})
+      if(!m)continue
+      m.autoOnly=false
+      if(m.depth==null||depth<=m.depth)Object.assign(m,{depth,memOwner:owner.出场称呼})
+      m.untilTurn=x._回合+1
+      if(direct)recipients.push(x)
+      if(!direct){
+        if(romance){
+          owner.当前资源.魔力+=5;u.当前资源.专注值+=10;this._夹资源(owner);this._夹资源(u)
+        }
+        ledger.used++;ledger.actors.push(u.出场称呼);owner.memLedger=ledger
+        if(advanced&&ledger.used===1){
+          owner.当前资源.魔力+=8;owner.当前资源.专注值+=10;this._夹资源(owner)
+        }
+      }
+      this._事件({类型:direct?'MEM直接施加'+名称+'成功':'MEM'+名称+'接力成功',行动者:u.出场称呼,原主:owner.出场称呼,目标:x.出场称呼,depth,used:ledger.used,instanceId:m.instanceId,原值:memEffects(a),强化后:memEffects(a).map(e=>markedEffect(x,e)),演绎来源:ctx.技能.演绎来源})
+      if(!direct)break
+    }
+    if(!direct||owner.档案ID!=='char-oshi-mem')return
+    const ally=id=>f.单位.find(x=>x.档案ID===id&&x.阵营===owner.阵营&&存活(x))
+    const teacher=ally('char-shizuka')
+    if(owner.memAdult&&recipients.includes(teacher)&&owner.adultRound!==f.轮次){
+      const a=this._施加状态(teacher,规范状态({名称:'成年人担当',持续回合:1,效果:[{类型:'抵抗',比例:.1,amplifiable:false}]}),owner,{})
+      if(a){a.untilTurn=teacher._回合+1;owner.adultRound=f.轮次}
+    }
+    const ruby=ally('char-oshi-ruby'),kana=ally('char-oshi-kana')
+    if(owner.memBand&&ruby&&kana&&ledger.used<(advanced?3:2)&&!ledger.baton){
+      const x=recipients.includes(ruby)?kana:recipients.includes(kana)?ruby:null
+      if(x&&!x.状态.some(a=>a.memMark&&a.名称==='应援')){
+        const m=this._施加状态(x,规范状态({名称:'应援',持续回合:1,效果:[],memMark:true}),owner,{})
+        if(m){
+          Object.assign(m,{depth:1,memOwner:owner.出场称呼,untilTurn:x._回合+1})
+          ledger.used++;ledger.baton=true;owner.memLedger=ledger
+          if(advanced&&ledger.used===1){owner.当前资源.魔力+=8;owner.当前资源.专注值+=10;this._夹资源(owner)}
+          this._事件({类型:'应援接棒',行动者:owner.出场称呼,目标:x.出场称呼,instanceId:m.instanceId})
+        }
+      }
+    }
+  }
   _施加状态(u, def, source, ctx, 层数 = 1, state = null) {
+    if((def.负面===true||def.负面==='是'||cleanseable(def)||def.类别==='减益')&&this._pairWard(u,source,def.名称))return
+    if(this._arImmune(u,def,source))return
+    if(def.名称==='眩晕'&&this._has7(u,'星幕庇佑·极'))return
+    if((def.负面===true||cleanseable(def))&&u.sunImmune){delete u.sunImmune;return}
+    if(u.statusImmunities?.some(x=>x===def.id||x===def.名称)){
+      this._事件({类型:'状态免疫',目标:u.出场称呼,状态名称:def.名称,施加者:source?.出场称呼});return
+    }
     if (this._挡下效果(u, source, '施加状态', def.名称)) return;
     // 精英与首领多半免疫沉默（单位写 可沉默:'是' 的例外）：按效果认，名字叫什么、只要封施术招的状态都挡。
     if (source && source.阵营 !== u.阵营 && ['精英', '首领'].includes(u.等阶) && u.可沉默 !== '是' && 封施术(def)) {
       this._事件({ 类型: '状态抵抗', 目标: u.出场称呼, 状态名称: def.名称, 施加者: source.出场称呼, 抵抗来源: u.等阶 }); return;
     }
     const 来源用途 = state ? state.来源用途 ?? null : ctx.技能?.用途 ?? null, 得到序号 = this._场.事件.length;
-    const 抗 = this._抵抗率(u, source, def);
+    const 抗 = this._arResistance(u,source)+this._抵抗率(u, source, def)+(source&&source.阵营!==u.阵营?((u.bastion?.2:0)+(u.档案ID==='char-shizuka'&&this._同伴(u,MI)?.windBond?.1:0)):0);
     // 用这一下的位置算出一个固定的数，预测和实际、读档前后都一样。
-    if (抗 > 0 && 抵抗骰(`${this._场.战斗名称}|${this._场.轮次}|${this._场.回合序号}|${this._场.技能序号}|${u.出场称呼}|${def.名称}|${source.出场称呼}`) < 抗) {
+    if (!this._预测 && 抗 > 0 && 抵抗骰(`${this._场.战斗名称}|${this._场.轮次}|${this._场.回合序号}|${this._场.技能序号}|${u.出场称呼}|${def.名称}|${source.出场称呼}`) < 抗) {
       this._事件({ 类型: '状态抵抗', 目标: u.出场称呼, 状态名称: def.名称, 施加者: source.出场称呼 }); return;
+    }
+    const shortened=this._arShortenControl(u,def.名称,def.持续回合,source)
+    if(shortened!==def.持续回合){
+      if(!shortened)return
+      def={...def,持续回合:shortened}
     }
     const old = u.状态.find(s => s.名称 === def.名称);
     if(old&&ctx.技能?.用途==='被动'&&ctx.技能.演绎来源&&!old.演绎来源)return;
     if (old) {
+      old.instanceId??=this._场.combatId+'#legacy/'+u.出场称呼+'/'+old.名称
+      if(def.重复施加==='覆盖')def={...def,instanceId:old.instanceId,extended:old.extended,derivedFrom:old.derivedFrom??def.derivedFrom,pin:old.pin}
       if (def.重复施加 === '保持原状') return;
       if (def.重复施加 === '覆盖') this._解除(u, old, ctx);
       else {
-        if (def.重复施加 === '叠层') old.层数 = Math.min(def.最大层数, old.层数 + 层数);
+        if (def.重复施加 === '叠层') {
+          const prior=old.层数
+          old.层数=Math.min(def.最大层数,prior+层数)
+          if(def.名称==='醉意'&&old.层数!==prior)this._演出事件({类型:'醉意',目标:u.出场称呼,变化:old.层数-prior})
+        }
         // 同名只留一个：新挂上的更强就换成新的效果，更弱只刷新时长。
         else if (状态强度(def) > 状态强度(old)) { old.效果 = 复制(def.效果); old.触发规则 = 复制(def.触发规则 ?? []); old.效果说明 = def.效果说明; }
         if (def.时长刷新 !== '沿原时长') old.剩余回合 = def.时长刷新 === '重新计时' ? def.持续回合 : old.剩余回合 === null || def.持续回合 === null ? null : Math.max(old.剩余回合, def.持续回合);
@@ -1592,7 +3003,10 @@ class 效果结算部分 {
         // 重挂算一次新得到：驱散从最近得到的挑起，来源也换成这次的。
         old.得到序号 = 得到序号; if (来源用途 !== null) old.来源用途 = 来源用途;
         if (source === null) { old.施加者 = null; old.来源 = '正文'; }
-        this._夹资源(u); this._事件({ 类型: '状态施加', 目标: u.出场称呼, 状态名称: def.名称 }); return;
+        old.施加者=source?.出场称呼??null
+        old.derivedFrom??=def.derivedFrom
+        if(!state&&source===ctx.攻击者)ctx.memResults?.push({x:u,a:old,fresh:false})
+        this._夹资源(u); this._事件({ 类型:'状态施加',目标:u.出场称呼,状态名称:def.名称,instanceId:old.instanceId,结果:'刷新',行动者:old.施加者 }); return old;
       }
     }
     const s = { ...复制(def), ...(ctx.技能?.演绎来源 || state?.演绎来源 ? { 演绎来源: ctx.技能?.演绎来源 || state.演绎来源, 演绎施术者: source?.出场称呼 } : {}), 施加者: source?.出场称呼 ?? null, ...(source === null ? { 来源: '正文' } : {}), 剩余回合: def.持续回合, 层数, 生效: false, 记录值: Object.fromEntries((def.记录 ?? []).map(r => [r.名称, r.初始对象 !== undefined ? r.初始对象 : Math.min(r.初始值 ?? 0, r.上限 ?? Infinity)])), _次数: {}, _技能序号: ctx.技能序号 ?? 0, _施加回合: this._场.回合序号, 来源用途, 得到序号 };
@@ -1602,6 +3016,7 @@ class 效果结算部分 {
       if (x.每场次数 && (用[k] ?? 0) >= x.每场次数) continue;
       s.剩余回合 += x.回合; 用[k] = (用[k] ?? 0) + 1;
     }
+    if(source&&source.阵营!==u.阵营)this._arControlled(u,source,s.名称)
     // 名称引用在施加时固化为完整定义，接续及解除不依赖其他单位后来是否仍持有技能。
     for (const e of s.效果) {
       const key = e.类型 === '开放技能' ? '技能列表' : e.类型 === '切换形态' ? '开放技能' : null;
@@ -1618,8 +3033,13 @@ class 效果结算部分 {
       while ((previous = u.状态.find(形态效果))) { this._花费步骤(); this._解除(u, previous, ctx); }
     }
     this._检查开放冲突(u, s);
-    u.状态.push(s); this._事件({ 类型: '状态施加', 目标: u.出场称呼, 状态名称: s.名称 });
+    s.instanceId=old?.instanceId??this._场.combatId+'#'+得到序号
+    u.状态.push(s);
+    if(s.名称==='醉意')this._演出事件({类型:'醉意',目标:u.出场称呼,变化:s.层数})
+    this._事件({ 类型:'状态施加',目标:u.出场称呼,状态名称:s.名称,instanceId:s.instanceId,行动者:s.施加者,技能ID:ctx.技能?.id,结果:'新增',原值:s.效果 });
     if (s.开始时机 === '立即') this._启用状态(u, s, ctx);
+    if(s.生效&&!state&&source===ctx.攻击者)ctx.memResults?.push({x:u,a:s,fresh:true})
+    return s;
   }
   _检查开放冲突(u, s) {
     const names = new Set([...u.技能.map(x => x.名称), ...u.状态.filter(x => x !== s && !x.生效).flatMap(x => 开放列表(x).map(k => k.名称))]);
@@ -1640,14 +3060,14 @@ class 效果结算部分 {
   }
   /** 驱散增益：剥掉目标最近得到的几个增益，持续到战斗结束的也算。 */
   _驱散增益(t, n, ctx, owner) {
-    for (const s of 新近(t.状态.filter(s => 可驱散(t, s))).slice(0, n)) { this._解除(t, s, ctx, '驱散'); this._事件({ 类型: '驱散', 行动者: owner?.出场称呼 ?? null, 目标: t.出场称呼, 状态名称: s.名称 }); }
+    for (const s of 新近(t.状态.filter(s => 可驱散(t, s))).slice(0, n)) { if(this._破置顶(t,s,owner))continue; this._解除(t, s, ctx, '驱散'); this._事件({ 类型: '驱散', 行动者: owner?.出场称呼 ?? null, 目标: t.出场称呼, 状态名称: s.名称 }); }
   }
   /** 侵蚀属性剥掉目标最近得到的增益：一般招一个，三点以上的招两个；同一招对同一人只剥一次。 */
   _侵蚀驱散(t, parent, ctx, owner) {
     const 键 = `${this._场.技能序号}|${parent.技能.名称}|${t.出场称呼}`;
     if ((this._驱散记 ??= new Set()).has(键)) return; this._驱散记.add(键);
     for (const s of 新近(t.状态.filter(s => 是增益(t, s))).slice(0, (parent.技能.行动消耗 ?? 0) >= 3 ? 2 : 1)) {
-      this._解除(t, s, ctx, '驱散'); this._事件({ 类型: '侵蚀驱散', 行动者: owner?.出场称呼 ?? null, 目标: t.出场称呼, 状态名称: s.名称 });
+      if(this._破置顶(t,s,owner))continue; this._解除(t, s, ctx, '驱散'); this._事件({ 类型: '侵蚀驱散', 行动者: owner?.出场称呼 ?? null, 目标: t.出场称呼, 状态名称: s.名称 });
     }
   }
   /** 即死：侵蚀抗性者必死、保命挡不住；首领、精英不受；其余人先按概率，再过抵抗，身上的保命（保命机制这类）照常接得住。 */
@@ -1659,7 +3079,7 @@ class 效果结算部分 {
       if (this._挡下效果(t, owner, '即死')) return;
       if (抵抗骰(键) >= e.概率) return;
       const 抗 = this._抵抗率(t, owner, { 名称: '即死' });
-      if (抗 > 0 && 抵抗骰(键 + '|抵抗') < 抗) { this._事件({ 类型: '状态抵抗', 目标: t.出场称呼, 状态名称: '即死', 施加者: owner.出场称呼 }); return; }
+      if (!this._预测 && 抗 > 0 && 抵抗骰(键 + '|抵抗') < 抗) { this._事件({ 类型: '状态抵抗', 目标: t.出场称呼, 状态名称: '即死', 施加者: owner.出场称呼 }); return; }
     }
     this._事件({ 类型: '即死', 行动者: owner.出场称呼, 目标: t.出场称呼 });
     this._伤害({ 类型: '造成伤害', 伤害类型: '真实', 元素: '暗', 数值来源: '目标最大生命', 比例: 1, 段数: 1, 失衡增加: 0, 无视护盾: '是', 无视减伤: '是', 来源类别: '主动技能' }, owner, t, { ...ctx, 即死: true }, null);
@@ -1684,9 +3104,13 @@ class 效果结算部分 {
     if ((s?.效果 ?? []).some(e => e.类型 === '处决')) return 0;
     if (守.状态.some(x => x.生效 && x.名称 === '失衡') || this._常驻(守, '限制行动').some(e => e.限制项目 === '正常行动')) return 0;
     const 守速 = this._数值(守).速度, 攻速 = Math.max(1, this._数值(攻).速度);
-    const dodge = Math.max(0, Math.min(闪避上限, Math.max(0, 守速 / 攻速 - 1) * this.constructor.速度闪避 + this._比例加成(守, '闪避')));
-    const accuracy = this._w6aStatusModifiers(攻).accuracyMultiplier;
-    const rate = Math.max(0, Math.min(0.95, 1 - (1 - dodge) * Math.max(0, accuracy)));
+    const mate=守.edgeLove&&this._同伴(守,'player')
+    const wind=this._场.单位.filter(m=>actingAs(m,MI)&&m.阵营===守.阵营&&this._风阵内(m,守)).reduce((n,m)=>Math.max(n,m.windPlus?.20:.15),0)
+    const evade=this._evade7(守)+this._bandDodge(守)+this._saekanoDodge(守)+this._exp31Dodge(守,攻)+(守.calm?.25:0)+(mate&&单位距(守,mate)<=3?.1:0)+wind
+    const dodge = Math.max(0, Math.min(starTier(守)===4?1:闪避上限, evade+(守.stepDodge?.1:0)+(攻.insight?.[守.resonance?.owner||守.出场称呼]||0)*.1+starTier(守)*.05+Math.max(0, 守速 / 攻速 - 1) * this.constructor.速度闪避 + this._比例加成(守, '闪避')));
+    if(this._arSure(攻,守,s))return 0
+    const accuracy = this._arAccuracy(攻,守)*this._accuracy7(攻)*this._w6aStatusModifiers(攻).accuracyMultiplier*(1-(攻.illusion?.rate||0))*(攻.blindWind?.85:1)*(攻.sharp?1.15:1);
+    const rate = Math.max(0, Math.min(starTier(守)===4?1:0.95, 1 - (1 - dodge) * Math.max(0, accuracy)-(s?.bandHit||0)));
     return s?.范围?.形状 && s.范围.形状 !== '单体' ? rate / 2 : rate;
   }
   /** 这一招打来时守方闪不闪得开：用战斗名、轮次、回合、技能序号和双方名字算一个固定的数，同一场重放结果一致。界面预测时一律按命中算，不提前泄底。 */
@@ -1710,7 +3134,7 @@ class 效果结算部分 {
     }
     for (const v of this._场.单位) v._护盾 = v._护盾.filter(sh => sh._状态 !== s.名称 || sh._持有者 !== u.出场称呼);
     for (const r of s.记录 ?? []) if (r.清空时机 === '战斗结束') u._记录[r.名称] = s.记录值[r.名称];
-    this._夹资源(u); this._事件({ 类型: '状态解除', 目标: u.出场称呼, 状态名称: s.名称, ...(原因 ? { 原因 } : {}) });
+    this._夹资源(u); this._事件({ 类型: '状态解除', instanceId:s.instanceId,原因:原因??(s.剩余回合===0?'到期':'解除'),行动者:ctx.攻击者?.出场称呼,目标: u.出场称呼, 状态名称: s.名称, ...(原因 ? { 原因 } : {}) });
     if (s.名称 === '失衡') { delete u.处决过; this._同步处决(); }
     if (s.生效) this._触发(u, '状态解除', ctx, s);
   }
@@ -1757,7 +3181,7 @@ class 效果结算部分 {
   }
   _计时(u, timing, snapshot, ctx) {
     const stamp = `${this._场.轮次}/${this._场.回合序号}/${timing}`;
-    for (const s of snapshot) if (u.状态.includes(s) && s.生效 && s.计时节点 === timing && s.剩余回合 !== null && s._末尾刷新 !== stamp) { s.剩余回合--; if (s.剩余回合 <= 0) this._解除(u, s, ctx); }
+    for (const s of snapshot) if (u.状态.includes(s) && s.生效 && s.计时节点 === timing && s.剩余回合 !== null && (!s.untilTurn||u._回合>=s.untilTurn)&&s._末尾刷新 !== stamp) { s.剩余回合--; if (s.剩余回合 <= 0) this._解除(u, s, ctx); }
   }
 }
 
@@ -1829,7 +3253,7 @@ class 回合流转部分 {
     for (let row = 1; row <= maxRow; row++) for (let col = 1; col <= maxCol; col++) {
       if (row !== 1 && row !== maxRow && col !== 1 && col !== maxCol) continue;
       const p = { 列: col, 行: row }, d = 距离(p, preferred);
-      if (d < bestDistance && 占格键(unit, p).every(key => !blocked.has(key))) {
+      if (d < bestDistance && !this._blocked(unit,p) && 占格键(unit, p).every(key => !blocked.has(key))) {
         best = p; bestDistance = d;
       }
     }
@@ -1990,7 +3414,25 @@ class 回合流转部分 {
     if (f.阶段 === '行动开始前') {
       const u = this._单位(f.当前行动者);
       if (!存活(u)) { this._推进(); return; }
-      f.回合序号++; u._回合++; u.当前行动点 = this._起手行动点(u); u.当前移动额度 = this._移动额度上限(u); u.零点次数 = 0; u._AI次数 = {}; u._AI步数 = 0;
+      f.回合序号++; u._回合++; u.当前行动点 = this._起手行动点(u);
+      this._bandStart(u); this._saekanoStart(u); this._oregairuStart(u); this._exp31Start(u)
+      if(!存活(u)){this._判定结束();if(!f.结束)this._推进();return}
+      if(rubyUnit(u)){
+        u.starSteps=0
+        u.starAttacked=false
+        delete u.stepDodge
+        if(starTier(u)===4){
+          u.当前行动点++
+          this._事件({类型:'临时AP',目标:u.出场称呼,来源:'超新星',数值:1})
+        }
+      }
+      this._明星行动初(u)
+      this._节奏预约(u);
+      if(actingAs(u,'char-oshi-kana')){u.realAttacks=0;u.chain=u.leading?this._同台(u).initial:0} u.当前移动额度 = Math.max(0,this._移动额度上限(u)+(u.stageMove||0)+(u.order?.mode==='move'?(u.order.steps??(u.order.bonus===.3?3:2)):0)-(u.slowNext?1:0))
+      this._风弧回合(u)
+      delete u.stageMove;delete u.slowNext
+      if(u.order?.mode==='move')delete u.order
+      u.零点次数 = 0; u._AI次数 = {}; u._AI步数 = 0;
       if (u.操控 === '是') f.接管操作 = [];
       this._重置(u, '自身回合开始'); const ctx = { 目标: [u] };
       this._事件({ 类型: '行动开始', 行动者: u.出场称呼 });
@@ -1998,7 +3440,9 @@ class 回合流转部分 {
       for (const s of old) if (!s.生效 && u.状态.includes(s)) this._启用状态(u, s, ctx);
       for (const s of old) if (s.生效 && s.维持消耗 && u.状态.includes(s)) this._维持(u, s, ctx);
       for (const s of old) if (u.状态.includes(s)) this._触发(u, '自身回合开始', ctx, s);
-      f.阶段 = '行动中'; this._判定结束(); return;
+      f.阶段 = '行动中'; this._判定结束()
+      if(!f.结束&&u.arMarks?.some(m=>m.mods?.stun)){this._事件({类型:'行动跳过',行动者:u.出场称呼,原因:'眩晕'});this._结束行动(u.出场称呼)}
+      return;
     }
     if (f.阶段 === '整轮结束前') {
       const 轮末状态 = new Map(f.单位.map(u => [u, [...u.状态]])), start = f.轮起;
@@ -2018,8 +3462,8 @@ class 回合流转部分 {
       for (const u of f.单位) { this._重置(u, '整轮开始'); if (存活(u)) { this._恢复(u, '专注值', 30, { 目标: [u] }); u.失衡值 = Math.max(0, (u.失衡值 ?? 0) - 失衡消退); } }
       // 仇恨每轮淡三成，一下打出来的高伤不会记一整场。
       for (const u of f.单位) if (u.仇恨) { const 留 = Object.entries(u.仇恨).map(([k, v]) => [k, Math.round(v * 仇恨留存 * 1e4) / 1e4]).filter(([, v]) => v >= 1e-3); u.仇恨 = Object.fromEntries(留); }
-      for (const u of f.单位.filter(存活)) this._触发(u, '整轮开始', { 目标: [u] });
-      this._盛宴轮初();
+      this._专属应援();for (const u of f.单位.filter(存活)) this._触发(u, '整轮开始', { 目标: [u] });
+      this._盛宴轮初();this._明星轮初()
       if (!this._判定结束()) { this._重排(); this._推进(); }
     }
   }
@@ -2033,7 +3477,10 @@ class 回合流转部分 {
   }
   _处理行动结束() {
     const u = this._单位(this._场.当前行动者), states = [...u.状态], ctx = { 目标: [u] };
-    this._阶段 = '自身回合结束'; this._触发(u, '自身回合结束', ctx);
+    // Personal barriers tick on the holder's turn, independently of source and status timers.
+    u._护盾 = u._护盾.filter(sh => sh.计时节点 !== '自身回合结束' || sh.剩余回合 == null || --sh.剩余回合 > 0);
+    this._bandEnd(u); this._saekanoEnd(u); this._oregairuEnd(u); this._exp31End(u)
+    this._风弧结束(u);this._阶段 = '自身回合结束'; this._触发(u, '自身回合结束', ctx);
     for (const [key, param] of [['魔力', '每回合结束魔力流失'], ['专注值', '每回合结束专注值流失']]) {
       const loss = Math.max(0, Math.floor(this._精神参数(u, param)));
       if (loss > 0) {
@@ -2042,7 +3489,21 @@ class 回合流转部分 {
         this._事件({ 类型: '精神代价', 目标: u.出场称呼, 资源: key, 数值: actual, 来源: '精神崩溃状态' });
       }
     }
-    this._计时(u, '自身回合结束', states, ctx); this._阶段 = '';
+    if(actingAs(u,'char-oshi-kana')){u.chain=0;if(u.supportEnd<=u._回合)delete u.kanaSupport}
+    for(const k of ['order','tearTarget','nextBoost','resonance','heartMark'])if(u[k]?.end<=u._回合)delete u[k]
+    for(const k of ['stableUntil','hesitation','improv'])if(u[k]<=u._回合)delete u[k]
+    for(const state of Object.values(u.fanProgress||{}))if(state.until<=u._回合)delete state.until
+    this._舞台刷新()
+    delete u.followMove
+    if(u.loveShield?.end<=u._回合){
+      delete u.loveShield
+      u._护盾=u._护盾.filter(sh=>sh.stageKey!=='爱的谎言')
+    }
+    if(u.trueLove?.end<=u._回合)delete u.trueLove
+    if(u.illusion?.end<=u._回合)delete u.illusion
+    if(u.miracle?.ticks===0)delete u.miracle
+    if(u.tacticalGap?.end<=u._回合)delete u.tacticalGap
+    for(const a of states)if(a.pin<=u._回合)delete a.pin; this._计时(u, '自身回合结束', states, ctx); this._阶段 = '';
     for (const k of Object.keys(u.冷却)) u.冷却[k] = Math.max(0, u.冷却[k] - 1);
     for(const row of Object.values(u.akaneSkillHistory||{}))row.cooldown=Math.max(0,row.cooldown-1);
     if (u.召唤兽 === '是' && !u.状态.some(x => x.召唤时限)) this._退场(u, '时限');
@@ -2108,6 +3569,7 @@ class 回合流转部分 {
       for (const s of u.状态) for (const r of s.记录 ?? []) if (r.清空时机 === '战斗结束') delete s.记录值[r.名称];
     }
     f.结果 = 结果 ?? (['己方撤离', '停战'].includes(f.结果) ? f.结果 : f.单位.some(u => u.阵营 === '己方' && 存活(u)) ? '己方胜利' : '己方失败');
+    this._arPactEnd()
     f.阶段 = '战斗结束'; f.当前行动者 = null; f.等待正文 = false;
     this._事件({ 类型: '战斗结束', 结果: f.结果 });
   }
@@ -2366,15 +3828,17 @@ class AI部分 {
     return effects.flatMap(e => e.类型 === '条件执行'
       ? this._AI展开(this._条件(e.条件, u, { 目标: [t], 技能: s }) ? e.满足时 : e.不满足时, u, t, s) : [e]);
   }
-  _AI情报(u) {
+  _AI情报(u,stop) {
     const foes = this._场.单位.filter(t => 存活(t) && t.阵营 !== u.阵营);
     const info = { 伤害: 0, 单发: 0, 治疗: 0, 护盾: 0, 控制: 0, 威胁: 0, 射程: 1, 攻击: [], 来源: new Set() };
+    const samples=stop?foes.slice().sort((a,b)=>单位距(u,a)-单位距(u,b)).slice(0,1):foes
     let main = 0;
     for (const s of u.技能) {
+      if(stop?.())break
       // 变身（替换技能组）期间被封住的招不算：穿着装甲形态的剑火术主角只剩近战的装甲形态招，不能还按火术的射程当远程单位躲着（2026-11-18）
       if (s.用途 === '被动' || 变身封招(u, s)) continue;
       let damage = 0, heal = 0, shield = 0, control = 0;
-      for (const t of foes) {
+      for (const t of samples) {
         let hit = 0, recovery = 0, protection = 0;
         for (const e of this._AI展开(s.效果, u, t, s)) {
           if (e.类型 === '造成伤害' && e.作用对象 !== '自己') { hit += this._AI伤害(e, u, t, { 技能: s }); info.来源.add(e.数值来源); }
@@ -2415,8 +3879,8 @@ class AI部分 {
     info.威胁 = info.伤害 + info.治疗 * 1.3 + info.护盾 * 0.6 + info.控制;
     return info;
   }
-  _AI环境(u) {
-    const info = new Map(this._场.单位.filter(存活).map(t => [t.出场称呼, this._AI情报(t)]));
+  _AI环境(u,stop) {
+    const info = new Map(this._场.单位.filter(存活).map(t => [t.出场称呼, this._AI情报(t,stop)]));
     const 单发们 = [...info.values()].map(x => x.单发).filter(Boolean);
     const 标尺 = Math.max(1, 单发们.reduce((a, b) => a + b, 0) / Math.max(1, 单发们.length) / 标尺基准);
     for (const x of info.values()) x.威胁 += x.控制 * (标尺 - 1);
@@ -2454,6 +3918,7 @@ class AI部分 {
             s.用途 === '被动' || ally.冷却[s.名称] || s.行动消耗 > 行动点上限(ally) ||
             ['魔力', '专注值'].some(k => (s.资源消耗[k] ?? 0) > ally.当前资源[k]) || (生命代价(ally, s) && 生命代价(ally, s) >= ally.当前资源.生命)) continue;
         for (const p of this._所有格()) {
+          if(stop?.())return c
           let cells; try { cells = this._几何(ally, s, p).格子; } catch { continue; }
           const keys = new Set(cells.map(格键)), hit = enemies.filter(t => 占格键(t).some(k => keys.has(k))).length;
           const harm = friends.filter(t => t !== ally && 占格键(t).some(k => keys.has(k))).length;
@@ -2558,7 +4023,7 @@ class AI部分 {
       && t.围攻?.轮次 === 1 && t.围攻.来者.some(n => n !== u.出场称呼);
   }
   _AI目标系数(u, t, c) {
-    if (this._AI首轮避开主角(u, t) || this._AI首轮已有人打主角(u, t)) return 0;
+    if (this._AI首轮避开主角(u, t) || this._AI首轮已有人打主角(u, t) || this._saekanoLowPresence?.(t)) return 0;
     const info = c.info.get(t.出场称呼), hp = t.当前资源.生命 / this._数值(t).最大生命;
     let value = 1 + Math.max(0, info.威胁 - c.平均威胁) / c.最大威胁 * 1.1 + (1 - hp) * 0.3;
     // 首领第一轮打主角以外离得最近的那个人。
@@ -2566,6 +4031,7 @@ class AI部分 {
     // 仇恨：按这个敌人记着的仇恨，最高的那个人加满。
     const 仇 = u.仇恨 ?? {}, 顶 = Math.max(0, ...Object.values(仇));
     if (顶 > 0) value += 仇恨权重 * (仇[t.出场称呼] ?? 0) / 顶;
+    if (t.eririColor === 'blue' && 单位距(u, t) <= 1) value += 3.0;
     for (const text of c.优先) {
       if (text === t.出场称呼) value += 2.5;
       else if (/治疗者/.test(text) && info.治疗 > 0) value += 1.2;
@@ -2772,6 +4238,35 @@ class AI部分 {
     };
     evaluate(s.效果, { 目标: targets.map(row), 技能: s, 攻击者: actor, 来源类别: '主动技能' }, targets.map(row));
     // 机制招（蓄势、架势）的价值估不出来，由招式数据写明约等于几次普通出手
+    if(memIndex(s)>=3){
+      const plan=this._运营计划(u,s,targets[0])
+      const worth=plan.reduce((n,{x,a})=>{
+        const effects=a?.效果??s[x.阵营===u.阵营?'ally':'enemy'].效果
+        const urgency=x.当前资源.生命<this._数值(x).最大生命*.4?1.5:1
+        return n+urgency*effects.reduce((v,e)=>v+Math.abs(delta(e)),0)
+      },0)
+      score+=worth*标尺基准*c.标尺
+    }
+    if(memIndex(s)){
+      // 只在隔离副本上运行成功分支，抵抗按概率折价。
+      const view=this._AI视图(new Map())
+      view._场={...view._场,单位:structuredClone(this._场.单位),事件:[],技能序号:this._场.技能序号+1}
+      view._预测=true;view._预算=0
+      const caster=view._单位(u.出场称呼),t=view._单位(targets[0].出场称呼)
+      const ctx={攻击者:caster,目标:[t],技能:s,技能序号:view._场.技能序号,来源类别:'主动技能',memResults:[]}
+      if(memIndex(s)>=3)view._运营(caster,s,ctx,view._运营计划(caster,s,t))
+      else view._施加状态(t,s.效果[0].状态,caster,ctx)
+      view._运营结算(caster,ctx)
+      for(const x of view._场.单位){
+        const copy=row(this._单位(x.出场称呼))
+        for(const k of ['状态','pendingAP','memLedger','adultRound'])copy[k]=x[k]
+      }
+      if(memIndex(s)===8&&this._场.轮次===1&&this._场.单位.filter(存活).every(t=>t.当前资源.生命>this._数值(t).最大生命*.6)&&!this._场.单位.some(t=>t.阵营===u.阵营&&t.状态.some(a=>a.memMark)))score*=.22
+      if(memIndex(s)<=2&&targets[0].状态.some(a=>a.名称===s.效果[0].状态.名称&&a.剩余回合>=2))score=0
+      if(t.阵营!==caster.阵营&&score>0)score*=1-this._抵抗率(t,caster,s.效果[0]?.状态)
+    }
+    if(s.id==='char-tomori-send-star'&&targets[0]?.exp31State?.chanting&&
+      this._pair(u,'tomori-sakiko-sheet')===targets[0]&&this._arOwned(u,'pebble').length)score+=2*标尺基准*c.标尺
     if (s.AI加分) score += s.AI加分 * 标尺基准 * c.标尺;
     // 爆发窗口：自己开的增益还在时，长冷却的伤害招更值得这时候打出去。
     if (score > 0 && (s.冷却回合 ?? 0) >= 2 && 含伤害(s.效果) && this._AI有增益(u)) score *= 1.25;
@@ -2821,25 +4316,29 @@ class AI部分 {
     view._场 = { ...this._场, 单位: this._场.单位.map(t => ledger.get(t.出场称呼) ?? t) };
     return view;
   }
-  _AI列表(u, used, c) {
+  _AI列表(u, used, c, expired=()=>false) {
     if (!存活(u) || this._常驻(u, '限制行动').some(e => e.限制项目 === '正常行动')) return [];
     const result = [], alive = this._场.单位.filter(存活), 留手 = this._AI留手(u);
     // 留手解除以后（阶段到了、主角撑不住或不在场），留手时那几招不再用，亮真本事。
     const 禁 = !留手 && u.行为倾向?.留手 ? new Set(u.行为倾向.留手.常用) : null;
-    for (const s of u.技能) {
+    skills: for (const s of u.技能) {
+      if(expired())break
       if (留手 && !留手.常用.includes(s.名称)) continue;
       if (禁?.has(s.名称) || this._AI坏招?.has(u.出场称呼 + '|' + s.名称) || 变身封招(u, s)) continue;
+      if(s.id==='char-kikuri-blood-boil'&&u.当前资源.生命<=this._数值(u).最大生命*.25&&!u._护盾.length&&!u.状态.some(a=>a.名称==='鬼神醒觉'&&!a.used))continue
       if (s.用途 === '被动' || (used.get(s.名称) ?? 0) >= (s.行动消耗 === 0 ? 1 : 2) ||
-          实际行动消耗(u, s) > u.当前行动点 || u.冷却[s.名称] || s.行动消耗 === 0 && (u.零点次数 ?? 0) >= this.constructor.零点上限 ||
+          实际行动消耗(u, s) > u.当前行动点 || u.冷却[s.名称] || 
           ['魔力', '专注值'].some(k => (s.资源消耗[k] ?? 0) > u.当前资源[k]) || (生命代价(u, s) && 生命代价(u, s) >= u.当前资源.生命)) continue;
       // 召唤要落在空格：所有格子都试一遍（落点有人的在准备时筛掉）
       const points = s.效果.some(e => e.类型 === '召唤') ? this._所有格().map(p => ({ p })) : s.目标 === '自己' && s.范围.形状 !== '位移' || s.范围.形状 === '全体' ? [{ p: u.位置 }]
         : s.范围.形状 === '单体' ? alive.filter(t => t === u ? s.作用自身 === '是' : s.目标.startsWith('敌方') ? t.阵营 !== u.阵营 : s.目标.startsWith('友方') ? t.阵营 === u.阵营 : true).map(t => ({ p: 体型(t) === 2 ? 原点(t, 原点(u, t.位置)) : t.位置, name: t.出场称呼 }))
           : this._所有格().map(p => ({ p }));
       for (const pt of points) {
-        if (s.范围.形状 !== '全体' && (s.范围.形状 === '位移' ? 距离(u.位置, pt.p) > s.范围.距离 : 点距(pt.p, u) > s.射程)) continue;
+        if(expired())break skills
+        if (s.范围.形状 !== '全体' && (s.范围.形状 === '位移' ? 距离(u.位置, pt.p) > s.范围.距离 : 点距(pt.p, u) > s.射程+(u.bpm>=80&&s.id?.includes('-hitori-')?1:0))) continue;
         let pre; try { pre = this._准备(u.出场称呼, s.名称, pt.p, pt.name); } catch { continue; }
-        const estimate = this._AI估值(u, s, pre.目标, c);
+        const estimate = this._AI估值(u, u.meter!=null||/^(char|basic)-(kikuri|hitori|nijika)-/.test(s.id)?pre.s:s, pre.目标, c);
+        if(pre.目标.some(v=>v.阵营!==u.阵营&&this._has7(v,'守门')))estimate.score*=1.2
         if (留手) {
           // 给同伴的招只给主角，身上还有效果就不重复上；这两招再怎么算不划算也照样用，先上强化再牵制。
           if (s.目标.startsWith('友方')) {
@@ -2850,7 +4349,7 @@ class AI部分 {
         if (estimate.score > 0) result.push({ 类型: '技能', s, pt, ...estimate, score: estimate.score * (used.get(s.名称) ? 连用折扣 : 1), 近用: this._AI近用折扣(u, s) });
       }
     }
-    if (!留手) this._AI意图(u, result, c);
+    if (!留手&&!expired()) this._AI意图(u, result, c);
     // 内置冷却只在手里有差不多好的别的招时才让位：只有一招像样攻击的人照常用它。
     const 新鲜 = Math.max(0, ...result.filter(a => a.近用 === 1).map(a => a.score));
     for (const a of result) if (a.近用 < 1 && (['普通武器攻击', '防御架势'].includes(a.s.名称) || 新鲜 >= a.score * 0.75)) a.score *= a.近用;
@@ -2891,15 +4390,37 @@ class AI部分 {
     return gap === 1 ? 0.8 : gap === 2 ? 0.9 : 1;
   }
   _AI候选(u, used) { return this._AI列表(u, used, this._AI环境(u))[0] ?? null; }
-  _AI移动候选(u, c) {
+  _AI移动候选(u, c, expired=()=>false) {
     if ((u.当前移动额度 ?? 0) < 1 || this._常驻(u, '限制移动').length || this._常驻(u, '限制行动').some(e => e.限制项目 === '正常行动')) return [];
-    return [...this._路径表(u).values()].filter(path => path.length > 1).map(path => {
+    const living=this._场.单位.filter(t=>t!==u&&存活(t))
+    const enemies=living.filter(t=>t.阵营!==u.阵营), friends=living.filter(t=>t.阵营===u.阵营)
+    const ranged=actingAs(u,'char-hitori')
+    const reach=actingAs(u,'char-nijika')?4:Math.max(1,...u.技能.filter(s=>s.用途==='攻击'&&!u.冷却[s.名称]).map(s=>s.射程||1))
+    const options=[]
+    for(const path of this._路径表(u).values()){
+      if(expired())break
+      if(path.length<2)continue
+      const q=path.at(-1)
+      const foe=Math.min(99,...enemies.map(t=>单位距(u,t,q)))
+      const ally=Math.min(9,...friends.map(t=>单位距(u,t,q)))
+      const pillar=this._场.pillars?.some(p=>p.side===u.阵营&&Math.abs(q.列-p.col)+Math.abs(q.行-p.row)<=1)
+      const value=-Math.abs(foe-reach)*4+(ranged&&ally>1&&foe>1?5:0)+(pillar?2:0)-ally*.1-path.length*.04
+      options.push({path,value})
+    }
+    return options.sort((a,b)=>b.value-a.value).slice(0,7).map(({path})=>{
       const p = path.at(-1), actor = { ...u, 位置: p, 面向: 方向名称(path.at(-2), p), 当前移动额度: Math.max(0, (u.当前移动额度 ?? 0) - (path.length - 1)) };
       return { 类型: '移动', 位置: p, 账本: new Map([[u.出场称呼, actor]]), score: -8 * c.标尺 - (path.length - 1) * 0.01, kills: 0 };
     });
   }
   /** 整回合规划：把这回合的 AP 一路排下去（束搜索），比较整串动作打完后的总收益和站位。只执行第一步，下一步重新规划。 */
   _AI规划(u, used = new Map(Object.entries(u._AI次数))) {
+    const t0=performance.now()
+    // Reserve headroom for one indivisible score, GC and the browser's next paint.
+    const expired=()=>performance.now()-t0>18
+    const stop=()=>expired()||performance.now()-t0>=8
+    if(!存活(u)||u._AI步数>=12)return null
+    if(this._aiTurn!==this._场.回合序号)this._AI坏招=new Set()
+    const bandPlan=this._bandAI(u,stop);if(bandPlan)return bandPlan
     // Character-specific setup is useful across turns, which the per-turn
     // beam score cannot see. Route through the same legality checks as manual actions.
     if(isAkane(u)&&!u.akaneAnalysis?.active){
@@ -2909,50 +4430,84 @@ class AI部分 {
           const v=t=>this._数值(t).攻击+this._数值(t).魔攻+this._数值(t).速度;
           return v(b)-v(a);
         });
-        for(const t of candidates)try{this._准备(u.出场称呼,s.名称,t.位置,t.出场称呼);return {类型:'技能',s,pt:{p:t.位置,name:t.出场称呼},score:1};}catch{}
+        for(const t of candidates)if(!stop())try{this._准备(u.出场称呼,s.名称,t.位置,t.出场称呼);return {类型:'技能',s,pt:{p:t.位置,name:t.出场称呼},score:1};}catch{}
       }
     }
-    const c = this._AI环境(u), baseline = this._AI位置(u, c);
+    if(stop())return null
+    const approach=(c={标尺:1})=>{
+      const foes=this._场.单位.filter(t=>存活(t)&&t.阵营!==u.阵营&&!this._AI首轮避开主角(u,t))
+      const near=q=>Math.min(...foes.map(t=>单位距(u,t,q)))
+      return this._AI移动候选(u,c,expired).find(m=>near(m.位置)<near(u.位置))||null
+    }
+    const basic=u.技能.length===1&&u.技能[0].名称==='普通武器攻击'&&!u.行为倾向?.留手&&u.当前资源.生命>this._数值(u).最大生命*.1
+    // No scoring or threat projection when the only weapon cannot reach anyone.
+    if(basic){
+      const s=u.技能[0]
+      if(!this._场.单位.some(t=>t.阵营!==u.阵营&&存活(t)&&单位距(u,t)<=s.射程))return approach()
+      if(实际行动消耗(u,s)>u.当前行动点||(used.get(s.名称)||0)>=2)return null
+    }
+    const c=this._AI环境(u,()=>performance.now()-t0>=3)
+    if(expired())return null
+    if(basic){
+      const attack=this._AI列表(u,used,c,stop)[0]
+      if(attack||expired())return attack||null
+      return approach(c)
+    }
+    const baseline=this._AI位置(u,c)
     let best = null, bestScore = 0;
     const 展开 = (node, 深) => {
-      const list = node.view._AI列表(node.actor, node.used, c);
+      if(stop())return []
+      const list = node.view._AI列表(node.actor, node.used, c,stop);
+      if(深===0&&list.length&&stop())best=list[0]
       // 两次移动之间至少要有一个动作，否则只是绕路
-      const moves = node.上步 === '移动' ? [] : node.view._AI移动候选(node.actor, c);
+      const moves = stop()||node.上步 === '移动' ? [] : node.view._AI移动候选(node.actor, c,stop);
       const 折 = 0.97 ** 深;
-      return [...list, ...moves].map(a => {
+      const children=[]
+      for(const a of [...list.slice(0,10),...moves]){
+        if(stop())break
         const view = node.view._AI视图(a.账本), actor = view._单位(u.出场称呼), kills = node.kills + a.kills;
         const 累计 = node.累计 + a.score * 折 + (深 === 0 && a.意图 ? a.score * 意图先手 : 0), score = 累计 + view._AI位置(actor, c, kills) - baseline;
         const 首 = node.首 ?? a, 次 = node.首 ? node.次 ?? a : null;
         if (score > bestScore + 1e-7) { bestScore = score; best = { ...首, score, 后续: 次 ? { 类型: 次.类型, 技能: 次.s?.名称, 位置: 次.位置, 目标: 次.pt?.name } : null }; }
-        return { view, actor, used: new Map(Object.entries(actor._AI次数)), 累计, score, kills, 首, 次, 上步: a.类型, 招: a };
-      });
+        children.push({ view, actor, used: new Map(Object.entries(actor._AI次数)), 累计, score, kills, 首, 次, 上步: a.类型, 招: a })
+      }
+      return children
     };
     const root = { view: this, actor: u, used, 累计: 0, kills: 0, 首: null, 次: null, 上步: null };
     const 首层 = 展开(root, 0).sort((a, b) => b.score - a.score);
-    // 首层：全局最好的几招，每招至少留一个目标；移动全部保留，它的价值要看走过去之后能打谁才显现
+    if(!best&&stop()&&!expired())return 首层.find(n=>n.招.类型==='技能')?.招||approach(c)
+    // 首层：全局最好的几招，每招至少留一个目标；只展开预筛过的移动，它的价值要看走过去之后能打谁才显现
     const 招们 = 首层.filter(n => n.招.类型 === '技能'), 留 = new Set(招们.slice(0, 首层招数));
     for (const s of u.技能) { const n = 招们.find(x => x.招.s === s); if (n) 留.add(n); }
     首层.filter(n => n.招.类型 === '移动').forEach(n => 留.add(n));
     let 层 = [...留];
-    for (let 深 = 1; 深 < 规划深度 && 层.length; 深++) {
-      const 下层 = 层.filter(n => n.actor.当前行动点 > 0).flatMap(n => 展开(n, 深));
+    for (let 深 = 1; 深 < 规划深度 && 层.length&&!stop(); 深++) {
+      const 下层=[]
+      for(const n of 层){
+        if(stop())return best||(!expired()?approach(c):null)
+        if(n.actor.当前行动点>0)下层.push(...展开(n,深))
+      }
       层 = 下层.sort((a, b) => b.score - a.score).slice(0, 后层束宽);
     }
+    if(!best&&stop()&&!expired())return approach(c)
     return best;
   }
   _AI接敌计划(u, used, cells, 当前收益) {
     const plan = this._AI规划(u, used);
     return plan?.类型 === '移动' && cells.some(p => 同格(p, plan.位置)) && plan.score > 当前收益 ? plan : null;
   }
-  _执行AI动作() {
+  _执行AI动作(ticket) {
     要求(!this._叙事(), '叙事模式禁止执行AI动作或AI回合，请交正文处理');
     const f = this._场;
     if (f.阶段 !== '行动中') { 要求(f.阶段 !== '战斗结束', '战斗已经结束'); this._继续节点(); return; }
     const name = f.当前行动者, u = this._行动者(name, true);
     要求(u.操控 !== '是', '当前人物已开启操控，请等待玩家操作');
-    if (!存活(u) || u._AI步数 >= 32) { this._结束行动(name); return; }
-    const plan = this._AI规划(u); u._AI步数++;
-    if (plan?.类型 === '移动') { this._移动(name, plan.位置); return; }
+    if (!存活(u) || u._AI步数 >= 12) { this._结束行动(name); return; }
+    let plan
+    this._试算保护=true
+    try{plan=ticket?ticket.plan:this._AI规划(u)}finally{delete this._试算保护}
+    u._AI步数++;
+    if (plan?.类型 === '移动') { this._AI试招=name+'|移动'; this._移动(name, plan.位置);this._AI试招=null; return; }
     if (plan?.类型 === '技能') {
       this._AI试招 = name + '|' + plan.s.名称;
       this._施放(name, plan.s.名称, plan.pt.p, plan.pt.name);
@@ -2963,14 +4518,29 @@ class AI部分 {
     }
     this._结束行动(name);
   }
-  执行AI动作() {
-    // 选中的招结算失败（多半是招式数据和战场对不上）：记下这一招这场不再选，换一招重来。
-    let r = this._事务(() => this._执行AI动作());
-    for (let i = 0; i < 4 && !r.成功 && this._AI试招 && /结算失败|落点|目标/.test(r.错误 ?? ''); i++) {
-      (this._AI坏招 ??= new Set()).add(this._AI试招); this._AI试招 = null;
-      r = this._事务(() => this._执行AI动作());
+  _AI版本(){
+    const f=this._场
+    return [f.轮次,f.回合序号,f.当前行动者,f.阶段,f.技能序号,f.事件.length].join('|')
+  }
+  _AI进度(){
+    const f=this._场
+    return JSON.stringify([f.回合序号,f.阶段,f.单位.map(u=>[u.位置,u.当前行动点,u.当前移动额度,u.当前资源,u.冷却,u.bpm,u.meter,u.boost,u.失衡值,u.状态.map(s=>[s.名称,s.层数,s.剩余回合]),u._护盾.map(s=>s.数值)]),f.pillars,f.beatLines])
+  }
+  执行AI动作(ticket) {
+    const f=this._场,name=f.当前行动者,actor=f.单位.find(u=>u.出场称呼===name)
+    if(ticket&&ticket.version!==this._AI版本())return {成功:false,错误:'行动状态已变化，计划失效',事件:[]}
+    if(this._aiTurn!==f.回合序号){this._aiTurn=f.回合序号;this._AI坏招=new Set();this._idleSteps=0}
+    const before=this._AI进度()
+    this._AI试招=null
+    const r=this._事务(()=>this._执行AI动作(ticket))
+    this._idleSteps=r.成功&&before===this._AI进度()?(this._idleSteps||0)+1:0
+    if((!r.成功||this._idleSteps>=2)&&actor?.操控==='否'&&!this._叙事()&&f.阶段==='行动中'&&!f.结束){
+      const key=this._AI试招||name+'|'+(ticket?.plan?.s?.名称||ticket?.plan?.类型||'空转')
+      this._AI坏招.add(key);this._AI试招=null
+      const end=this.结束行动(name)
+      return {...end,警告:(r.错误||'连续两步无进展')+'，已跳过 '+key}
     }
-    return r;
+    return r
   }
   执行AI回合() {
     return this._事务(() => {
@@ -3218,8 +4788,7 @@ function w6aStatusDefinition(statusId, durationRounds, statusDefinitions, mental
 class 战斗引擎 {
   /** 负面状态的基础抵抗率。卡内开战时设为 0.15，引擎单独使用（测试、校准）时为 0。 */
   static 默认抵抗 = 0;
-  /** 0 行动点的招每回合最多用几次（回合开始重置）。卡内开战时设为 2，引擎单独使用时不限。 */
-  static 零点上限 = Infinity;
+  /** 0 行动点的招每回合最多用几次（回合开始重置）。统一限制为 2。 */
   /** 速度带来的基础闪避：守方速度每比攻方多一倍，闪避率加这么多。卡内开战时设为 0.05，引擎单独使用（测试、校准）时为 0；技能、状态和装备给的闪避不受它影响。 */
   static 速度闪避 = 0;
   /** 以众凌寡：开战时己方战力（四维合计×10）超出敌方这个倍数，敌方按超出的幅度加厚生命与出手。卡内开战时设定，引擎单独使用时为 null（不加厚）。 */
@@ -3239,11 +4808,11 @@ class 战斗引擎 {
       要求(输入.装载用途 === undefined || 输入.装载用途 === '开战', '装载用途必须是开战或接续');
       const x = 复制(输入);
       const w6aPrepared = prepareW6ABattle(x, dictionaries, this._tacticalInventory);
-      const 地图 = x.地图 ?? { ...默认地图 };
+      const 地图 = {...(x.地图??默认地图),blockedCells:[...(x.地图?.blockedCells??[]),...(x.blockedCells??[]),...(x.阻挡格??[])]};
       要求(合法地图(地图), '艾恩葛朗特战场固定8×8；旧尺寸快照请保留并重新开战'); this._图 = { 列: 地图.列, 行: 地图.行 };
       数组(x.单位, '单位'); 要求(x.单位.length > 0, '至少需要一个单位');
-      const combatId = String(x.combatId ?? x.战斗ID ?? x.战斗名称 ?? '未命名战斗');
-      this._场 = { 战斗名称: x.战斗名称 ?? '未命名战斗', combatId, 地图,
+      const combatId = String(x.combatId ?? x.战斗ID ?? globalThis.crypto.randomUUID());
+      this._场 = { pillars:[],beatLines:[],roseMarks:[],战斗名称: x.战斗名称 ?? '未命名战斗', combatId, 地图,
         叙事模式: 规范模式(x.叙事模式 ?? '自动战斗'), 阶段: '行动中', 等待正文: false, 轮次: 1,
         当前行动者: null, 单位: [], 结束: false, 结果: '进行中', 事件: [], 顺序: [], 索引: -1,
         技能序号: 0, 回合序号: 0, 已结算轮次: 0, 轮起: 0, 最近回报: null, 接管操作: [],
@@ -3267,7 +4836,10 @@ class 战斗引擎 {
         if (濒死(u) && !u.mental_check_used) this._mentalCheck(u, '开战初始濒死');
       }
       if (this._场.怪物盛宴配置) 要求(this._盛宴在场数() <= this._场.怪物盛宴配置.maxActiveEnemies, '开场敌人超过并发上限');
-      this._盛宴轮初();
+      for(const u of this._场.单位)this._风弧入场(u)
+    for(const u of this._场.单位){this._bandInit(u); this._saekanoInit(u); this._oregairuInit(u); this._exp31Init(u); this._exp31Gear(u,u.characterArtifactUnlocks)}
+      this._arSyncPacts(Object.fromEntries(this._场.单位.filter(u=>u.阵营==='己方'&&u.characterArtifactUnlocks).map(u=>[u.档案ID,u.characterArtifactUnlocks])))
+      this._盛宴轮初();this._明星轮初()
       if (!this._判定结束()) {
         this._重排();
         if (this._叙事()) {
@@ -3280,6 +4852,7 @@ class 战斗引擎 {
           要求(存活(u) && this._场.顺序.includes(name), '当前行动者必须在存活行动顺序内');
           this._场.当前行动者 = name; this._场.索引 = this._场.顺序.indexOf(name);
           if (x.单位.find(v => v.出场称呼 === name).当前行动点 === undefined) u.当前行动点 = this._起手行动点(u);
+          this._风弧回合(u)
           this._场.等待正文 = u.操控 !== '是';
         } else this._推进();
       }
@@ -3303,7 +4876,23 @@ class 战斗引擎 {
     for (const k of 属性表) 数字(v.常态数值[k], `${v.出场称呼}的${k}`, k === '最大生命' ? 1 : 0);
     for (const k of ['生命', '魔力', '专注值']) { 数字(v.当前资源[k], `当前${k}`); 要求(v.当前资源[k] <= v.常态数值[`最大${k}`], `当前${k}超过上限`); }
     数组(v.技能, '单位技能');
-    const 技能 = v.技能.map(s => 规范技能(s)); 要求(new Set(技能.map(s => s.名称)).size === 技能.length, `${v.出场称呼}技能名称重复`);
+    const 技能 = v.技能.filter(s=>s.equipped!==false).map(s => 规范技能(s));
+    if(v.档案ID==='char-oshi-mem'){
+      const strike=技能.find(k=>k.名称==='普通武器攻击')
+      要求(strike&&(strike.行动消耗===1||strike.行动消耗===2)&&strike.效果.length===1&&strike.效果[0].威力===1,'MEM缺少合法武器普攻')
+      if(!v.武器||v.武器==='金红星芒恶魔短法杖')要求(strike.id==='char-oshi-mem-basic-wand'&&strike.射程===4&&strike.效果[0].元素==='雷'&&strike.效果[0].伤害类型==='魔法','短法杖基础行动不匹配')
+    }
+    const active=技能.filter(k=>!(k.slotCost===0&&(k.标签?.includes('03专属技')||k.id?.startsWith('ult-')||k.ownerId===v.档案ID&&/^(?:char|skill)-/.test(k.id)))&&!/^char-(ryo|ikuyo|seika|pa-san)-/.test(k.id)&&k.用途!=='被动'&&!['普通武器攻击','防御架势','处决'].includes(k.名称)&&k.id!==enactId&&k.id!==analyzeId&&k.id!=='kana-stage-switch'&&!['char-kikuri-small-sip','char-kikuri-full-drink','char-hitori-hide-corner','char-nijika-place-pillar'].includes(k.id))
+    const capacity=Math.min(9,3+Math.floor((Math.max(1,Number(v.等级)||1)-1)/8))
+    if(v.阵营==='己方'){
+      要求(active.length<=capacity,'普通主动技能超槽')
+      v.技能槽={...(v.技能槽||{}),active:{used:active.length,capacity,remaining:capacity-active.length}}
+    }
+    for(const k of active)if(memIndex(k)){
+      要求(v.档案ID==='char-oshi-mem'&&(v.等级||1)>=[0,1,1,5,8,12,16,20,25][memIndex(k)]&&
+        (memIndex(k)<=2||v.learnedSkillIds?.includes(k.id)),'未学习或无权装配MEM技能')
+    }
+     要求(new Set(技能.map(s => s.名称)).size === 技能.length, `${v.出场称呼}技能名称重复`);
     数组(v.初始状态 ?? [], '初始状态');
     const 初始状态 = (v.初始状态 ?? []).filter(s => (typeof s === 'string' ? s : s?.名称) !== '濒死').map(raw => {
       const id = typeof raw === 'string' ? raw : raw?.statusId ?? raw?.status_id ?? raw?.id;
@@ -3355,6 +4944,14 @@ class 战斗引擎 {
   }
   _失衡上限(u) { return 失衡上限(u); }
   /** 回合开始补满的行动点。 */
+  _节奏预约(u){
+      if(u.pendingAP){
+        const old=u.当前行动点
+        if(old>0)u.当前行动点=Math.max(1,old+u.pendingAP)
+        this._事件({类型:'节奏结算',目标:u.出场称呼,变化:u.当前行动点-old})
+        delete u.pendingAP
+      }
+  }
   _起手行动点(u) { return 行动点上限(u); }
   _叙事() { return this._场.叙事模式 === '玩家行动后叙事'; }
   _花费步骤() { 要求(++this._预算 <= 4096, '本次结算超过安全步骤上限，已回滚'); }
@@ -3362,7 +4959,21 @@ class 战斗引擎 {
   _地图() { return this._场?.地图 ?? this._图 ?? 默认地图; }
   _校验格(p, n = 1, m = this._地图()) { 要求(p && Number.isInteger(p.列) && Number.isInteger(p.行) && p.列 >= 1 && p.列 <= m.列 + 1 - n && p.行 >= 1 && p.行 <= m.行 + 1 - n, n > 1 ? `首领占2×2格，左上格的列须在1到${m.列 - 1}、行须在1到${m.行 - 1}之间` : `位置必须在${m.列}×${m.行}地图内且列、行为整数`); }
   _所有格() { const m = this._地图(); return Array.from({ length: m.列 * m.行 }, (_, i) => ({ 列: i % m.列 + 1, 行: Math.floor(i / m.列) + 1 })); }
-  _事件(e) { this._花费步骤(); this._场.事件.push({ ...复制(e), 轮次: this._场.轮次 }); }
+  _演出事件(e){this._事件(e,true)}
+  _事件(e,visual=false) { if(!visual)this._花费步骤(); const f=this._场;
+    if(e.类型==='位移'&&e.强制==='是')this._orbit7(f.单位.find(v=>v.档案ID==='char-seika'&&存活(v)))
+    if(!e.演绎来源&&['有效协助','代为承伤'].includes(e.类型)){
+      const giver=f.单位.find(x=>x.出场称呼===e.行动者),t=f.单位.find(x=>x.出场称呼===e.目标)
+      if(giver?.档案ID==='player'&&t&&t.阵营===giver.阵营&&t.assistRound!==f.轮次&&(t.mutualWatch||t.withYou)){
+        t.assistRound=f.轮次
+        if(t.mutualWatch)t.plans=Math.min(4,(t.plans||0)+1)
+        else{t.当前资源.专注值+=10;this._夹资源(t)}
+      }
+      if(e.类型==='代为承伤'&&giver?.mutualWatch&&t?.档案ID==='player'&&giver.watchRound!==f.轮次){
+        giver.watchRound=f.轮次;giver.当前资源.专注值+=10;this._夹资源(giver)
+      }
+    }
+    f.事件.push({ ...复制(e),turn:f.回合序号,轮次:f.轮次,round:f.轮次,combatId:f.combatId,eventId:f.combatId+'#'+f.事件.length,actionId:f.combatId+'/'+f.技能序号 }); }
   _mentalCheck(u, reason = '首次濒死') {
     if (!u || u.mental_check_used || u.精神判定启用 !== true) return null;
     const wil = Math.max(0, Number(u.六维?.WIL ?? u.mentalAttributes?.WIL ?? u.四维?.意志 ?? u.四维?.WIL ?? 10) || 10);
@@ -3414,17 +5025,17 @@ class 战斗引擎 {
   }
   _移动额度上限(u) {
     return Math.max(0, (Number(u?.移动额度上限 ?? u?.移动 ?? 4) || 0) +
-      this._精神参数(u, '移动额度加成') + this._w6aStatusModifiers(u).movementDelta);
+      this._arMove(u)+this._sevenMove(u)+this._saekanoMove(u)+this._精神参数(u, '移动额度加成') + this._w6aStatusModifiers(u).movementDelta);
   }
   _常驻(u, type) {
     return u.状态.filter(s => s.生效).flatMap(s => {
       const layers = (s.每层效果 ?? []).flatMap(e => {
         // 改伤叠层在同一状态来源内按层数累积该效果的倍率增幅；不同状态来源再按各自伤害乘区结算。
         if (e.叠加类别 && e.叠加类别 !== '常规属性变化') return e.类型 === '改变伤害' ? [{ ...e, 倍率: Math.max(0, 1 + ((e.倍率 ?? 1) - 1) * s.层数), 加值: (e.加值 ?? 0) * s.层数 }] : Array.from({ length: s.层数 }, () => e);
-        if (e.类型 === '属性修正') return [{ ...e, 数值: e.计算方式 === '乘算' ? e.数值 ** s.层数 : e.数值 * s.层数 }];
+        if (e.类型 === '属性修正') return [{ ...e, 数值: e.计算方式 === '乘算' ? 1+(e.数值-1)*s.层数 : e.数值 * s.层数 }];
         return [{ ...e, 倍率: Math.max(0, 1 + ((e.倍率 ?? 1) - 1) * s.层数), 加值: (e.加值 ?? 0) * s.层数 }];
       });
-      return [...s.效果, ...(形态效果(s)?.形态数值修正 ?? []), ...layers].filter(e => e.类型 === type).map(e => ({ ...e, _状态: s }));
+      return [...s.效果, ...(形态效果(s)?.形态数值修正 ?? []), ...layers].filter(e => e.类型 === type).map(e => ({ ...markedEffect(u,e), _状态: s }));
     });
   }
   /** 四维加成：属性 += 自身这项四维（成形后的四维）× 比例，每条夹在上限内（常态数值不超过常态原值的一半，闪避、抵抗、穿透不超过 0.2）。返回各条的加值。 */
@@ -3444,12 +5055,20 @@ class 战斗引擎 {
     const v = syncAliases({ ...u.常态数值 });
     // 四维加成化成独立增益的加值（不与别的增益争强）。
     const effects = [...this._常驻(u, '属性修正'), ...属性表.flatMap(k => this._四维加成(u, k).map(n => ({ 类型: '属性修正', 属性: k, 计算方式: '加值', 数值: n, 叠加类别: '独立增益' })))];
+    if(u.fanStage>=2)effects.push({属性:v.攻击>=v.魔攻?'攻击':'魔攻',数值:.2,计算方式:'增加比例'})
+    const stars=u.stageStars
+    if(stars)effects.push({属性:'魔攻',数值:stars>=9?.5:stars>=6?.3:stars>=3?.2:.1,计算方式:'增加比例'})
+    const tier=starTier(u)
+    if(tier)for(const [属性,数值] of [['攻击',[0,.1,.2,.35,.5][tier]],['速度',tier*.05]])
+      effects.push({属性,数值,计算方式:'增加比例',叠加类别:'独立增益'})
+    if(u.tacticalGap)effects.push({属性:'防御',数值:-.15,计算方式:'增加比例'})
+    if(u.leading&&actingAs(u,'char-oshi-kana'))effects.push({属性:'攻击',数值:.25,计算方式:'增加比例'},{属性:'速度',数值:.1,计算方式:'增加比例'})
     for (const k of mimickedStats.filter(k=>v[k]!==undefined||effects.some(e=>e.属性===k))) {
       const es = effects.filter(e => e.属性 === k), 常规 = es.filter(e => !e.叠加类别 || e.叠加类别 === '常规属性变化');
       const 比例 = 常规.filter(e => e.计算方式 !== '加值').map(e => e.计算方式 === '乘算' ? e.数值 - 1 : e.数值);
       const 加值 = 常规.filter(e => e.计算方式 === '加值').map(e => e.数值);
-      const 强值 = xs => Math.max(0, ...xs) + Math.min(0, ...xs);
-      let n = ((v[k]??0) + 强值(加值)) * Math.max(0, 1 + 强值(比例));
+      const 求和 = xs => xs.reduce((sum,n)=>sum+n,0);
+      let n = ((v[k]??0) + 求和(加值)) * Math.max(0, 1 + 求和(比例));
       for (const group of ['独立增益', '技能代价']) {
         const gs = es.filter(e => e.叠加类别 === group);
         n += gs.filter(e => e.计算方式 === '加值').reduce((a, e) => a + e.数值, 0);
@@ -3461,21 +5080,35 @@ class 战斗引擎 {
     v.攻击 = (v.攻击 ?? 0) * tactical.attackMultiplier;
     v.防御 = (v.防御 ?? 0) * tactical.defenseMultiplier;
     v.抗性 = (v.抗性 ?? 0) * tactical.resistanceMultiplier;
+    if(u.selfForm)for(const k of mimickedStats)v[k]=(v[k]||0)+(u.常态数值[k]||0)*ratio(u)
     if (u.akaneAnalysis?.active) for (const key of mimickedStats) v[key] = (v[key] ?? 0) + (u.akaneAnalysis.bonus[key] ?? 0);
+    if(u.状态.some(a=>a.生效&&a.名称==='血沸'))v.攻击*=1.3
+    if(u.状态.some(a=>a.生效&&a.名称==='专注护耳'))v.魔攻*=1.2
+    if(u.pressure){v.攻击*=.85;v.魔攻*=.85}
+    if(u.windDefense){v.防御*=1.15;v.抗性*=1.15}
+    if(u.blindWind)v.命中*=.85
+    this._sevenStats(u,v); this._saekanoStats(u,v); this._oregairuStats(u,v); this._arStats(u,v)
+    Object.assign(v,criticalStats(u,v.命中))
+    v.CRIT_RATE=v.暴击率;v.CRIT_DMG=v.暴击伤害
     return syncAliases(v);
   }
   _分析记录(u,t) {
-    if (u.akaneAnalysis?.targetId === t.出场称呼) return;
+
     this._清理演绎(u,true);
-    const stats=this._数值(t);
-    u.akaneAnalysis={targetId:t.出场称呼,targetName:t.显示名称||t.出场称呼,portraitId:t.立绘ID,stats:Object.fromEntries(mimickedStats.map(k=>[k,stats[k]??0])),skills:复制(t.技能),active:false,ratio:ratio(u),bonus:{}};
+    const stats=syncAliases({...t.常态数值});
+    u.akaneAnalysis={role:t.档案ID,growth:Object.fromEntries(['memBreakout','everlasting','kanaGrowth','rubyGrowth','aquaGrowth','windPlus','windBond','windLove'].map(k=>[k,t[k]===true])),roleState:{plans:t.plans||0,leading:t.leading??false,chain:t.chain||0,realAttacks:t.realAttacks||0,kanaRange:t.kanaRange||4,kanaRangeRound:t.kanaRangeRound??-1,kanaSupport:t.kanaSupport||null,follow:复制(t.follow||null)},memBreakout:t.档案ID==='char-oshi-mem'&&t.memBreakout===true,targetId:t.出场称呼,targetName:t.显示名称||t.出场称呼,portraitId:t.立绘ID,stats:Object.fromEntries(mimickedStats.map(k=>[k,stats[k]??0])),skills:复制(t.技能),active:false,ratio:ratio(u),bonus:{}};
     if (!u.技能.some(s=>s.id===enactId)) { const s=规范技能(enactSkill(u)); u.技能.push(s); u.冷却[s.名称]=0; }
     this._事件({类型:'分析',行动者:u.出场称呼,目标:t.出场称呼});
   }
   _演绎生效(u,ctx) {
     const a=u.akaneAnalysis;
     if(a.active)return;
-    a.ratio=ratio(u); a.bonus=Object.fromEntries(mimickedStats.map(k=>[k,a.stats[k]*a.ratio])); a.active=true;
+    if(u.selfForm){
+      u.技能=u.技能.map(k=>k.id==='char-akane-solo-finale'?u.selfSkill:k)
+      delete u.selfForm;delete u.selfSkill
+    }
+    restoreAct(u,a,this._场.轮次)
+    a.ratio=ratio(u); a.bonus=Object.fromEntries(mimickedStats.map(k=>[k,a.stats[k]*a.ratio])); a.active=true; if(actingAs(u,'char-oshi-kana')){delete u.stageActed;delete u.stageSwitchRound;}u.memBreakout=a.memBreakout===true;if(actingAs(u,MI)){u.windPlus=a.growth?.windPlus===true;u.windBond=a.growth?.windBond===true;u.windLove=a.growth?.windLove===true;}if(actingAs(u,'char-oshi-aqua')){u.aquaGrowth=a.growth?.aquaGrowth===true;u.plans=Math.min(4,a.roleState?.plans??u.plans??0);}if(actingAs(u,'char-oshi-kana')){u.kanaGrowth=a.growth?.kanaGrowth===true;u.leading=a.roleState?.leading??false;u.chain=a.roleState?.chain||0;u.realAttacks=a.roleState?.realAttacks||0;u.kanaRange=a.roleState?.kanaRange||4;u.kanaRangeRound=a.roleState?.kanaRangeRound??-1;u.kanaSupport=a.roleState?.kanaSupport||null;u.follow=复制(a.roleState?.follow||{round:this._场.轮次,used:0,sources:[],extra:false});}this._风弧入场(u);
     // Mount passives first, then remaining skills (including currently available actives).
     for(const raw of [...a.skills].sort((x,y)=>Number(y.用途==='被动')-Number(x.用途==='被动'))) {
       if([analyzeId,enactId].includes(raw.id) || u.技能.some(s=>s.名称===raw.名称))continue;
@@ -3487,10 +5120,27 @@ class 战斗引擎 {
       if(past)delete u.akaneSkillHistory[skillHistoryKey(s)];
       if(s.用途==='被动')this._执行(s.效果,u,{...ctx,技能:s},[u]);
     }
+    this._bandInit(u); this._saekanoInit(u)
+    if(['char-kikuri','char-hitori','char-nijika'].includes(a.role)){
+      const strike=a.skills.find(s=>s.名称==='普通武器攻击')
+      if(strike)u.技能=u.技能.map(s=>{
+        if(s.名称!=='普通武器攻击')return s
+        a.originalStrike=s
+        return 规范技能({...strike,演绎来源:a.targetId})
+      })
+    }
     this._事件({类型:'演绎',行动者:u.出场称呼,目标:a.targetId,继承比例:a.ratio});
   }
   _清理演绎(u,all=false) {
-    if(!u.akaneAnalysis)return;
+    if(!u.akaneAnalysis)return
+    if(u.akaneAnalysis.active&&[FR,MI].includes(u.akaneAnalysis.role)){
+      if(u.followMove?.slides)delete u.followMove
+      for(const v of this._场.单位)v._护盾=v._护盾.filter(sh=>sh.windSource!==u.出场称呼)
+      for(const k of actorFields[u.akaneAnalysis.role])delete u[k]
+    }
+    if(u.akaneAnalysis.originalStrike)u.技能=u.技能.map(s=>s.名称==="普通武器攻击"?u.akaneAnalysis.originalStrike:s)
+    this._bandClear(u); this._saekanoClear(u); this._oregairuClear(u); this._exp31Clear(u)
+    saveAct(u);delete u.memBreakout;delete u.memLedger;
     const skills=u.技能.filter(s=>s.演绎来源);
     for(const s of skills)(u.akaneSkillHistory??={})[skillHistoryKey(s)]={cooldown:u.冷却[s.名称]??0,uses:u._次数[s.名称]??0,period:s.次数限制?.统计周期??null};
     for(const v of this._场.单位)for(const s of [...v.状态])if(s.演绎施术者===u.出场称呼)this._解除(v,s);
@@ -3713,13 +5363,13 @@ class 战斗引擎 {
 
   获取状态() {
     const f = this._场;
-    return 复制({ ...this._盛宴快照(), 战斗名称: f.战斗名称, combatId: f.combatId ?? f.战斗名称,
+    return 复制({ pillars:f.pillars,beatLines:f.beatLines,roseMarks:f.roseMarks||[],...this._arSnapshot(),...this._盛宴快照(), ...(f.testOnly?{testOnly:true}:{}), 战斗名称: f.战斗名称, combatId: f.combatId ?? f.战斗名称,
       preBattleMitigationReceipt: f.preBattleMitigationReceipt ?? null, preBattleMitigation: f.preBattleMitigation ?? [],
       processedItemActionIds: f.processedItemActionIds ?? [], itemUses: f.itemUses ?? [],
       stateChanges: f.stateChanges ?? [], initialStatusesApplied: f.initialStatusesApplied === true,
       环境状态: f.环境状态 ?? [], 地图: f.地图, 叙事模式: f.叙事模式, 阶段: f.阶段, 等待正文: f.等待正文, 轮次: f.轮次, 当前行动者: f.当前行动者, 随机种子: f.随机种子 ?? null, 精神判定值: f.精神判定值 ?? null, 精神抽选值: f.精神抽选值 ?? null, 行动顺序: [...f.顺序], 单位: f.单位.map(u => {
       const { _护盾, _记录, _次数, _回合, _AI次数, _AI步数, ...v } = u;
-      return { ...v, 失衡上限: 失衡上限(u), 当前数值: this._数值(u), 护盾: _护盾.reduce((n, s) => n + s.数值, 0), 护盾列表: _护盾.map(({ _状态, _持有者, ...s }) => ({ ...s, 来源状态: _状态, 状态持有者: _持有者 })), 单位记录: _记录, 技能已用次数: _次数, 回合次数: _回合, AI技能已用次数: _AI次数, AI动作次数: _AI步数, 记录数值: { ..._记录, ...Object.assign({}, ...u.状态.map(s => s.记录值)) }, 状态: u.状态.map(s => { const { _次数, _技能序号, _施加回合, _末尾刷新, ...t } = s; return { ...t, 触发已用次数: s.触发规则.map((_, i) => _次数[i] ?? 0), 施加技能序号: _技能序号, 施加回合序号: _施加回合, 末尾刷新标记: _末尾刷新 ?? null }; }) };
+      return { ...v, ...(actingAs(u,'char-hitori')?{aloneCell:this._alone(u)}:{}), 拆解增伤:Math.min(3,badCount(u))*10, 失衡上限: 失衡上限(u), 当前数值: this._数值(u), 护盾: _护盾.reduce((n, s) => n + s.数值, 0), 护盾列表: _护盾.map(({ _状态, _持有者, ...s }) => ({ ...s, 来源状态: _状态, 状态持有者: _持有者 })), 单位记录: _记录, 技能已用次数: _次数, 回合次数: _回合, AI技能已用次数: _AI次数, AI动作次数: _AI步数, 记录数值: { ..._记录, ...Object.assign({}, ...u.状态.map(s => s.记录值)) }, 状态: u.状态.map(s => { const { _次数, _技能序号, _施加回合, _末尾刷新, ...t } = s; return { ...t, 生效效果:s.效果.map(e=>markedEffect(u,e)), 触发已用次数: s.触发规则.map((_, i) => _次数[i] ?? 0), 施加技能序号: _技能序号, 施加回合序号: _施加回合, 末尾刷新标记: _末尾刷新 ?? null }; }) };
     }), 结束: f.结束, 结果: f.结果, 事件: f.事件 });
   }
   导出接续() {
@@ -3769,7 +5419,7 @@ class 战斗引擎 {
       数组(v.状态, '状态'); 要求(new Set(v.状态.map(s => s.名称)).size === v.状态.length, '接续状态名称重复');
       const states = v.状态.map(raw => {
         const { 触发已用次数, 施加技能序号, 施加回合序号, 末尾刷新标记, ...rest } = raw;
-        const s = 规范状态(rest);
+        const s = 规范状态(rest);delete s.生效效果;s.instanceId??=x.combatId+'#legacy/'+v.出场称呼+'/'+s.名称;
         要求(typeof s.生效 === 'boolean', '接续状态缺少生效');
         要求(s.持续回合 === null ? s.剩余回合 === null : Number.isInteger(s.剩余回合) && s.剩余回合 > 0, '接续状态剩余回合无效');
         数字(s.层数, '层数', 1, true); 要求(s.层数 <= (s.最大层数 ?? 1), '状态层数超过上限');
@@ -3801,12 +5451,13 @@ class 战斗引擎 {
       }
       数组(v.护盾列表, '护盾列表');
       const shields = v.护盾列表.map(({ 来源状态, 状态持有者, ...sh }) => {
+        if(sh.stageKey&&来源状态===undefined&&状态持有者===undefined){来源状态=null;状态持有者=null}
         数字(sh.数值, '护盾数值'); 数字(sh.技能序号, '护盾技能序号', 0, true);
         枚举(sh.承伤类型, ['物理', '魔法', '真实', '全部'], '护盾承伤类型'); 数组(sh.结束条件, '护盾结束条件'); 校验结束(sh.结束条件);
         要求(来源状态 === null && 状态持有者 === null || typeof 来源状态 === 'string' && typeof 状态持有者 === 'string', '接续护盾缺少来源状态或状态持有者');
         return { ...sh, _状态: 来源状态, _持有者: 状态持有者 };
       });
-      const { 当前数值, 护盾, 护盾列表, 记录数值, 单位记录, 技能已用次数, 回合次数, AI技能已用次数, AI动作次数, ...rest } = v;
+      const { 当前数值, 拆解增伤, 护盾, 护盾列表, 记录数值, 单位记录, 技能已用次数, 回合次数, AI技能已用次数, AI动作次数, ...rest } = v;
       const u = { ...rest, 操控, 指令, 技能: skills, 状态: states, _护盾: shields, _记录: records(单位记录), _次数: counts(技能已用次数, '技能已用次数'), _回合: 回合次数, _AI次数: counts(AI技能已用次数, 'AI技能已用次数'), _AI步数: AI动作次数 };
       if(u.akaneAnalysis){
         const a=u.akaneAnalysis;
@@ -3815,7 +5466,7 @@ class 战斗引擎 {
         要求(Number.isFinite(a.ratio)&&a.ratio>=.5&&a.ratio<=1,'接续继承比例无效');
         数组(a.skills,'分析技能快照');a.skills=a.skills.map(s=>规范技能(s));
         for(const k of mimickedStats){数字(a.stats[k],'分析属性');if(a.active){数字(a.bonus[k],'继承属性');要求(Math.abs(a.bonus[k]-a.stats[k]*a.ratio)<1e-7,'接续继承属性不符');}}
-        要求(skills.some(s=>s.id===enactId)&&skills.filter(s=>s.演绎来源).every(s=>a.active&&s.演绎来源===a.targetId),'接续演绎技能不符');
+        要求(skills.some(s=>s.id===enactId)&&skills.filter(s=>s.演绎来源).every(s=>a.active&&(s.演绎来源===a.targetId||s.dualBorrow&&x.单位.some(v=>v.出场称呼===s.演绎来源&&v.阵营===u.阵营))),'接续演绎技能不符');
       }else 要求(!skills.some(s=>s.演绎来源||s.id===enactId),'接续存在孤立演绎技能');
       const stats = this._数值(u);
       for (const k of ['生命', '魔力', '专注值']) 要求(u.当前资源[k] <= stats[`最大${k}`], `接续当前${k}超过当前上限`);
@@ -3834,7 +5485,7 @@ class 战斗引擎 {
     else 要求(x.当前行动者 === null || names.has(x.当前行动者), '接续当前行动者不存在');
     要求(x.结束 === ['战斗结束前', '战斗结束'].includes(x.阶段), '接续结束标记与阶段不符');
     要求(x.结束 ? x.结果 !== '进行中' : x.结果 === '进行中', '接续结果与结束标记不符');
-    this._场 = { 战斗名称: x.战斗名称, combatId: x.combatId ?? x.战斗名称,
+    this._场 = { pillars:x.pillars??[],beatLines:x.beatLines??[],roseMarks:x.roseMarks??[],...this._arLoad(x),...(x.testOnly===true?{testOnly:true}:{}), 战斗名称: x.战斗名称, combatId: x.combatId ?? x.战斗名称,
       preBattleMitigationReceipt: x.preBattleMitigationReceipt ?? null, preBattleMitigation: x.preBattleMitigation ?? [],
       processedItemActionIds: x.processedItemActionIds ?? [], itemUses: x.itemUses ?? [], stateChanges: x.stateChanges ?? [],
       initialStatusesApplied: x.initialStatusesApplied === true, 环境状态: x.环境状态 ?? [],
@@ -3921,6 +5572,11 @@ return {战斗引擎,支持效果类型,基准旧AI动作};
 
 
 export const CombatEngine = 模块10.战斗引擎;
+    模块3.混入(CombatEngine,sevenRules(模块3,cleanseable))
+    模块3.混入(CombatEngine,bandRules(模块3,cleanseable))
+    模块3.混入(CombatEngine,saekanoRules(模块3))
+    模块3.混入(CombatEngine,oregairuRules(模块3))
+    模块3.混入(CombatEngine,expansion31Rules(模块3))
 export const SUPPORTED_EFFECT_TYPES = 模块10.支持效果类型;
 export const baselineAiAction = 模块10.基准旧AI动作;
 export const Grid = Object.freeze({

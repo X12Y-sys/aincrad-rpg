@@ -51,7 +51,7 @@
   border-left: 3px solid var(--sheet-accent);
   background: var(--sheet-bg);
   box-shadow: var(--sheet-inset), var(--glass-shadow-sm, 0 6px 18px rgba(10, 28, 48, 0.14));
-  backdrop-filter: var(--glass-blur, blur(16px));
+  
   color: var(--sheet-ink);
   text-align: left;
 }
@@ -80,7 +80,7 @@
   border: 1px solid var(--sheet-border);
   background: var(--sheet-bg);
   box-shadow: var(--sheet-inset), var(--sheet-shadow);
-  backdrop-filter: var(--glass-blur, blur(16px) saturate(155%));
+  
   overflow: hidden;
 }
 

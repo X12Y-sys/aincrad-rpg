@@ -58,6 +58,6027 @@
           },
           "rewardSummary": "黑川赤音的演绎手记",
           "status": "available"
+        },
+        {
+          "id": "char-mem-support-network",
+          "title": "让善意传递下去",
+          "objectives": [
+            {
+              "id": "direct-cheer",
+              "event": "MEM直接施加应援成功",
+              "count": 1
+            },
+            {
+              "id": "direct-disrupt",
+              "event": "MEM直接施加捣乱成功",
+              "count": 1
+            },
+            {
+              "id": "cheer-relay",
+              "event": "MEM应援接力成功",
+              "count": 1
+            },
+            {
+              "id": "disrupt-relay",
+              "event": "MEM捣乱接力成功",
+              "count": 1
+            }
+          ],
+          "characterId": "char-oshi-mem",
+          "rank": "角色专属",
+          "description": "MEM啾在生存与新人互助中认识到自己不必靠一个人承担所有责任，让受帮助的伙伴也成为帮助别人的人；与平冢静的互助工作和实际协作是背景。",
+          "reward": {
+            "itemId": "mem-support-notebook",
+            "summary": "MEM啾的应援联络簿"
+          },
+          "rewardSummary": "MEM啾的应援联络簿",
+          "status": "available",
+          "participants": [
+            "char-oshi-mem"
+          ],
+          "requiresStory": true
+        },
+        {
+          "id": "char-mem-romance",
+          "title": "不必永远十八岁",
+          "objectives": [
+            {
+              "id": "real-romance",
+              "kind": "verified-narrative",
+              "count": 1
+            },
+            {
+              "id": "joint-wins",
+              "kind": "valid-battle-wins-with-player-and-mem",
+              "count": 5
+            },
+            {
+              "id": "player-assist-mem",
+              "kind": "actual-effective-assist",
+              "actor": "player",
+              "target": "char-oshi-mem",
+              "count": 3
+            },
+            {
+              "id": "mem-assist-player",
+              "kind": "actual-effective-assist",
+              "actor": "char-oshi-mem",
+              "target": "player",
+              "count": 3
+            },
+            {
+              "id": "sincere-story",
+              "kind": "verified-narrative",
+              "count": 1
+            }
+          ],
+          "characterId": "char-oshi-mem",
+          "rank": "角色专属",
+          "description": "MEM啾从维持元气的运营形象逐渐走向对真实伴侣的信任，坦诚实际年龄、照顾家人的过往和梦想，可接受对方照顾。具体地点、对白、推进速度和回应由本局实际互动决定，允许暂缓或拒绝，友情不受惩罚。",
+          "reward": {
+            "itemId": "mem-sincere-keepsake",
+            "summary": "只属于我们的真心"
+          },
+          "rewardSummary": "只属于我们的真心",
+          "status": "available",
+          "participants": [
+            "char-oshi-mem"
+          ],
+          "requiresStory": true
+        },
+        {
+          "id": "char-mem-b-komachi",
+          "title": "属于我们的舞台",
+          "objectives": [
+            {
+              "kind": "shared-valid-battle-wins-all-three",
+              "count": 5,
+              "id": "shared-valid-battle-wins-all-three"
+            },
+            {
+              "kind": "effective-assist-mem-to-ruby",
+              "count": 3,
+              "id": "effective-assist-mem-to-ruby"
+            },
+            {
+              "kind": "effective-assist-mem-to-kana",
+              "count": 3,
+              "id": "effective-assist-mem-to-kana"
+            }
+          ],
+          "characterId": "char-oshi-mem",
+          "rank": "角色专属",
+          "description": "三人重聚后，通过共同冒险恢复舞台默契，不改写既有羁绊。",
+          "reward": {
+            "itemId": "mem-b-komachi-badge",
+            "summary": "新生B小町的应援纪念章"
+          },
+          "rewardSummary": "新生B小町的应援纪念章",
+          "status": "available",
+          "participants": [
+            "char-oshi-mem",
+            "char-oshi-ruby",
+            "char-oshi-kana"
+          ],
+          "requiresStory": true
+        },
+        {
+          "id": "char-mem-hiratsuka",
+          "title": "大姐姐们的互助约定",
+          "objectives": [
+            {
+              "kind": "shared-valid-battle-wins-both",
+              "count": 5,
+              "id": "shared-valid-battle-wins-both"
+            },
+            {
+              "kind": "effective-assist-mem-to-hiratsuka",
+              "count": 3,
+              "id": "effective-assist-mem-to-hiratsuka"
+            },
+            {
+              "kind": "effective-assist-hiratsuka-to-mem",
+              "count": 3,
+              "id": "effective-assist-hiratsuka-to-mem"
+            }
+          ],
+          "characterId": "char-oshi-mem",
+          "rank": "角色专属",
+          "description": "共同打理教堂寻人、物资清单与新人互助公告，并把日常互助延伸到战斗中。",
+          "reward": {
+            "itemId": "mem-chapel-badge",
+            "summary": "圣钟旧教堂的互助徽章"
+          },
+          "rewardSummary": "圣钟旧教堂的互助徽章",
+          "status": "available",
+          "participants": [
+            "char-oshi-mem",
+            "char-shizuka"
+          ],
+          "requiresStory": true
+        },
+        {
+          "id": "kana-growth-our-stage",
+          "title": "属于我们的舞台",
+          "characterId": "char-oshi-kana",
+          "rank": "角色专属",
+          "status": "available",
+          "description": "两章独立验证。第一章需45级、阶段四与前7技能，第二章需55级、阶段四与三人真实共同经历。",
+          "objectives": [
+            {
+              "id": "follow-wins",
+              "kind": "follow-wins",
+              "count": 3
+            },
+            {
+              "id": "finale-wins",
+              "kind": "finale-wins",
+              "count": 3
+            },
+            {
+              "id": "trio-battle-wins",
+              "kind": "trio-battle-wins",
+              "count": 5
+            },
+            {
+              "id": "ruby-follow",
+              "kind": "ruby-follow",
+              "count": 5
+            },
+            {
+              "id": "effective-assist-mem-to-kana",
+              "kind": "effective-assist-mem-to-kana",
+              "count": 5
+            },
+            {
+              "id": "ruby-support",
+              "kind": "ruby-support",
+              "count": 3
+            }
+          ],
+          "requiresStory": true,
+          "reward": {
+            "itemId": "kana-stage-medal",
+            "summary": "B小町的星光纪念章"
+          },
+          "rewardSummary": "B小町的星光纪念章",
+          "chapters": [
+            {
+              "章节": 1,
+              "名称": "我才不是配角",
+              "条件": {
+                "最低等级": 45,
+                "最低世界阶段": 4,
+                "额外条件": [
+                  "已学会前7项主动技能",
+                  "至少3场有效胜利各有成功协同追击",
+                  "至少3场有效胜利各有真实华丽谢幕",
+                  "完成加奈不再依附认可、主动承担主角位置的专属剧情"
+                ],
+                "判定": "全部满足；真实事件去重，领悟后不因回到低楼层而失效"
+              },
+              "剧情方向": "从职业性的迁就和担心失去位置，到承认自己的演技价值；既能托住搭档，也愿意在队友支持下承担主角，不把支援视作失败。",
+              "奖励": "领悟此刻，万众瞩目；两模式共享槽，仍执行装备上限。",
+              "防循环门槛": "必杀学习检查第一章完成；第一章自身仅要求前7技能，不要求已有必杀。"
+            },
+            {
+              "章节": 2,
+              "名称": "三人同台的梦想",
+              "条件": {
+                "最低等级": 55,
+                "最低世界阶段": 4,
+                "额外条件": [
+                  "完成第一章",
+                  "加奈、露比、MEM啾三人真实共同取得5场战斗胜利",
+                  "露比有效触发加奈追击5次",
+                  "MEM啾有效对加奈协助5次",
+                  "露比有效消耗托戏3次",
+                  "完成三人重新确认B小町共同舞台的专属剧情"
+                ],
+                "判定": "全部满足；真实事件去重，领悟后不因回到低楼层而失效"
+              },
+              "剧情方向": "三人各自以真实意愿选择并肩，明确不存在需要牺牲某一成员才能得到关注的规则。",
+              "奖励道具": "B小町的星光纪念章",
+              "强化": [
+                "真正的天才",
+                "三色聚光"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "oshi-ai-your-exclusive-idol",
+          "title": "独属于你的专属偶像",
+          "objectives": [
+            {
+              "id": "共同胜利",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "保护爱",
+              "kind": "character-proof",
+              "count": 3
+            },
+            {
+              "id": "爱治疗玩家",
+              "kind": "character-proof",
+              "count": 3
+            }
+          ],
+          "characterId": "char-oshi-ai",
+          "rank": "角色专属",
+          "description": "* **任务完成条件**：已建立双方自愿的恋人关系；与玩家共同取得至少五场有效战斗胜利；玩家依原反应机制实际保护爱至少三次；爱对玩家完成至少三次有效治疗（已习得「真实的爱」时可计入，尚未领悟时可使用本局合法的其他治疗手段，不以该技能作为隐性等级门禁）；完成坦诚心意的专属恋情剧情。所有计数以实际结算记录为准。",
+          "reward": {
+            "itemId": "oshi-ai-star-just-for-you",
+            "summary": "只为你闪耀的星光"
+          },
+          "rewardSummary": "只为你闪耀的星光",
+          "status": "available",
+          "participants": [
+            "char-oshi-ai"
+          ],
+          "requiresStory": true,
+          "independentRomance": true,
+          "plannedQuest": true
+        },
+        {
+          "id": "kana-romance-protagonist",
+          "title": "你眼中的主角",
+          "objectives": [
+            {
+              "id": "共同胜利",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "协同攻击",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "玩家协助",
+              "kind": "character-proof",
+              "count": 3
+            }
+          ],
+          "characterId": "char-oshi-kana",
+          "rank": "角色专属",
+          "description": "* **任务完成条件**：双方实际、自愿且适龄地确立恋情；与玩家共同获得至少5场有效战斗胜利；与玩家完成至少5次有效协同攻击；玩家对加奈完成至少3次真实有效战斗协助；完成加奈童星经历及内心坦白、恋情确认专属剧情。实际攻击与协助、胜利均依据合法战斗回报及去重事件。基础合法协同或协助可满足任务，不要求高等级技能、必杀、属于我们的舞台或其他任务。失败或拒绝不强行推进；任务叙述不能替代系统确认。",
+          "reward": {
+            "itemId": "kana-romance-star",
+            "summary": "只为你闪耀的星芒"
+          },
+          "rewardSummary": "只为你闪耀的星芒",
+          "status": "available",
+          "participants": [
+            "char-oshi-kana"
+          ],
+          "requiresStory": true,
+          "independentRomance": true,
+          "plannedQuest": true
+        },
+        {
+          "id": "akane-romance-sincerity",
+          "title": "不再演绎的真心",
+          "objectives": [
+            {
+              "id": "共同胜利",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "双方协助",
+              "kind": "character-proof",
+              "count": 3
+            },
+            {
+              "id": "本体合作胜利",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "characterId": "char-akane",
+          "rank": "角色专属",
+          "description": "* **任务完成条件**：通过实际剧情互相确认恋爱关系；与玩家累计共同取得五场有效战斗胜利，其中至少一场赤音未进入演绎形态并以自身能力完成有效合作；累计三次双方真实有效的战斗协助或协同；完成「不再演绎的真心」恋情剧情。无须先习得特定高阶技能，正常合法基础行动可用于完成合作记录。",
+          "reward": {
+            "itemId": "akane-true-heart",
+            "summary": "只属于我的真心"
+          },
+          "rewardSummary": "只属于我的真心",
+          "status": "available",
+          "participants": [
+            "char-akane"
+          ],
+          "requiresStory": true,
+          "independentRomance": true,
+          "plannedQuest": true
+        },
+        {
+          "id": "oshi-ruby-starlight-with-you",
+          "title": "与你同行的星光",
+          "objectives": [
+            {
+              "id": "共同胜利",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "协同攻击",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "玩家协助",
+              "kind": "character-proof",
+              "count": 3
+            }
+          ],
+          "characterId": "char-oshi-ruby",
+          "rank": "角色专属",
+          "description": "* **任务完成条件**：已通过实际剧情互相确认恋人关系；与玩家共同取得五场有效战斗胜利，完成五次有效协同攻击，获得玩家至少三次有效技能协助；完成私下坦白前世及最终专属恋情剧情。各计数以实际事件记录为准，不可凭正文一句话直接补足。",
+          "reward": {
+            "itemId": "oshi-ruby-side-by-side-stars",
+            "summary": "并肩的星芒"
+          },
+          "rewardSummary": "并肩的星芒",
+          "status": "available",
+          "participants": [
+            "char-oshi-ruby"
+          ],
+          "requiresStory": true,
+          "independentRomance": true,
+          "plannedQuest": true
+        },
+        {
+          "id": "oshi-aqua-someone-to-rely-on",
+          "title": "可以依靠的那个人",
+          "objectives": [
+            {
+              "id": "共同胜利",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "玩家协助",
+              "kind": "character-proof",
+              "count": 3
+            },
+            {
+              "id": "协助玩家",
+              "kind": "character-proof",
+              "count": 3
+            }
+          ],
+          "characterId": "char-oshi-aqua",
+          "rank": "角色专属",
+          "description": "* **任务完成条件**：双方通过实际剧情自愿确立恋人关系（符合双方角色实际年龄及关系边界）；与玩家共同取得5场有效战斗胜利；玩家对阿库娅完成至少3次有效战斗协助；阿库娅对玩家完成至少3次有效战斗协助（合法基本行动、救护、保护或协同）；完成前世坦白与恋情确认专属剧情。实际有效事件、战斗胜利及剧情确认须据本局记录；普通合法协助可以满足条件，不要求先习得高阶战斗技能。不得以正文叙述代替真实计数及系统确认交付。",
+          "reward": {
+            "itemId": "oshi-aqua-star-promise-with-you",
+            "summary": "与你约定的苍星"
+          },
+          "rewardSummary": "与你约定的苍星",
+          "status": "available",
+          "participants": [
+            "char-oshi-aqua"
+          ],
+          "requiresStory": true,
+          "independentRomance": true,
+          "plannedQuest": true
+        },
+        {
+          "id": "oshi-ai-true-idol",
+          "title": "真正的偶像",
+          "objectives": [
+            {
+              "id": "奇迹舞台胜利",
+              "kind": "character-proof",
+              "count": 3
+            }
+          ],
+          "characterId": "char-oshi-ai",
+          "rank": "角色专属",
+          "description": "真正的偶像 · 核验成长剧情及战斗记录",
+          "reward": {
+            "itemId": "oshi-ai-starlight-medal",
+            "summary": "星野爱的星光纪念章"
+          },
+          "rewardSummary": "星野爱的星光纪念章",
+          "status": "available",
+          "participants": [
+            "char-oshi-ai"
+          ],
+          "requiresStory": true,
+          "independentRomance": false,
+          "plannedQuest": true
+        },
+        {
+          "id": "oshi-ruby-three-stars-promise",
+          "title": "三颗星的约定",
+          "objectives": [
+            {
+              "id": "超新星胜利",
+              "kind": "character-proof",
+              "count": 3
+            },
+            {
+              "id": "家庭胜利",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "爱协助露比",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "兄妹协同",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "保护爱",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "characterId": "char-oshi-ruby",
+          "rank": "角色专属",
+          "description": "三颗星的约定 · 核验成长剧情及战斗记录",
+          "reward": {
+            "itemId": "oshi-ruby-crimson-starlight-medal",
+            "summary": "绯红星光纪念章"
+          },
+          "rewardSummary": "绯红星光纪念章",
+          "status": "available",
+          "participants": [
+            "char-oshi-ruby"
+          ],
+          "requiresStory": true,
+          "independentRomance": false,
+          "plannedQuest": true
+        },
+        {
+          "id": "oshi-aqua-three-stars-homeward",
+          "title": "三颗星的归途",
+          "objectives": [
+            {
+              "id": "综合胜利",
+              "kind": "character-proof",
+              "count": 3
+            },
+            {
+              "id": "家庭胜利",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "家庭指令",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "家庭救护",
+              "kind": "character-proof",
+              "count": 5
+            },
+            {
+              "id": "保护爱",
+              "kind": "character-proof",
+              "count": 1
+            },
+            {
+              "id": "保护露比",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "characterId": "char-oshi-aqua",
+          "rank": "角色专属",
+          "description": "三颗星的归途 · 核验成长剧情及战斗记录",
+          "reward": {
+            "itemId": "oshi-aqua-azure-watch-medal",
+            "summary": "苍星守望纪念章"
+          },
+          "rewardSummary": "苍星守望纪念章",
+          "status": "available",
+          "participants": [
+            "char-oshi-aqua"
+          ],
+          "requiresStory": true,
+          "independentRomance": false,
+          "plannedQuest": true
+        },
+        {
+          "id": "char-miyako-shelter-in-wind",
+          "characterId": "char-oshi-miyako",
+          "title": "风起之后，仍是归处",
+          "rank": "角色专属",
+          "description": "风控大师＋大家长的底气",
+          "objectives": [
+            {
+              "id": "风障保护",
+              "kind": "character-proof",
+              "count": 1
+            },
+            {
+              "id": "莓Pro协同",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "requiresStory": true,
+          "plannedQuest": true,
+          "independentRomance": false,
+          "reward": {
+            "itemId": "miyako-berrypro-seal",
+            "summary": "莓Pro 社长的绯金印章"
+          },
+          "design": {
+            "questId": "char-miyako-shelter-in-wind",
+            "title": "风起之后，仍是归处",
+            "chapters": [
+              {
+                "chapter": 1,
+                "title": "撑起大后方的人",
+                "unlockRequirements": "美弥子等级 ≥ Lv.45 且进入世界阶段 S4",
+                "synopsis": "艾恩葛朗特中高层防线吃紧，莓Pro 据点同时遭遇补给线中断与突袭危机。习惯独自把所有坏消息咽进肚里的美弥子，在连轴转统筹防线时险些透支；在玩家与莓Pro众人的默契托举下，她第一次在战场上不再只是被动修补缺口，而是主动以绯金风幕定鼎全场节奏，领悟绝技【绯幕风城·寸步不让】。",
+                "completionConditions": [
+                  "满足等级与阶段前置条件",
+                  "完成第一章专属剧情与防线危机战",
+                  "战斗中累计通过美弥子护盾/领域成功保护友方达到合法记录次数"
+                ],
+                "reward": "正式解锁终极技能【绯幕风城·寸步不让】（char-oshi-miyako-crimson-bastion）。"
+              },
+              {
+                "chapter": 2,
+                "title": "莓Pro 的永驻港湾",
+                "unlockRequirements": "完成第一章、美弥子等级 ≥ Lv.55 且处于世界阶段 S4",
+                "synopsis": "回望十年前19岁接手堂兄齐藤壹护留下的事务所、替16岁的星野爱与6岁的双胞胎撑起遮风挡雨的屋檐，美弥子一直以为“合格的社长”意味着不能露出半分疲态。在一次高难协同作战与战后对谈中，爱、阿库娅、露比、加奈与MEM啾用各自的方式告诉她：如今她们也能反过来护住她。美弥子彻底释怀十年重担，从“独自硬扛的管理者”蜕变为“与众人双向奔赴的永驻港湾”。",
+                "completionConditions": [
+                  "完成第一章并满足 Lv.55 / S4 条件",
+                  "与至少2名莓Pro成员共同完成高难协同验证战",
+                  "完成第二章专属剧情结算"
+                ],
+                "rewardArtifact": {
+                  "id": "miyako-berrypro-seal",
+                  "name": "莓Pro 社长的绯金印章",
+                  "usageRule": "唯一永久保留纪念物，战斗外确认激活一次后不消耗、不移除库存、禁止重复叠加。",
+                  "permanentUnlocks": [
+                    {
+                      "name": "风控大师",
+                      "effects": [
+                        "固有被动风幕减伤由 -10% 提升至 -15%",
+                        "【逆风】减伤由 -10% 提升至 -15%",
+                        "【风障领域】持续时间由 3 回合延长至 4 回合",
+                        "领域回合初薄盾由 0.4×魔攻 提升至 0.55×魔攻"
+                      ]
+                    },
+                    {
+                      "name": "大家长的底气",
+                      "effects": [
+                        "【社长的兜底】急救护盾由 0.8×魔攻 提升至 1.1×魔攻，并额外净化1个可驱散负面状态",
+                        "必杀技【绯幕风城·寸步不让】消耗优化为 2AP / 32MP / 30专注、CD降至3回合（威力评级与结算仍保持 AP3×1.8 档不变）"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "char-miyako-hiratsuka",
+          "characterId": "char-oshi-miyako",
+          "title": "圣钟下的后勤账本",
+          "rank": "角色专属",
+          "description": "两位同样把一群年轻人护在身后、把自己的个人时间压缩到极致的成年女性，在旧教堂整理防线物资与伤员登记表时结下深厚默契。她们一边吐槽各自手里不省心的孩子与学生，一边在联合值守突袭战中打出近乎无需言语的攻防配合，约定无论战局多乱，都要替彼此留出一盏回家的灯。",
+          "objectives": [
+            {
+              "id": "羁绊胜利",
+              "count": 3,
+              "kind": "battle-wins"
+            }
+          ],
+          "requiresStory": true,
+          "plannedQuest": false,
+          "independentRomance": false,
+          "reward": {
+            "itemId": "miyako-chapel-keyring",
+            "summary": "旧教堂的铜制钥匙扣"
+          },
+          "design": {
+            "questId": "char-miyako-hiratsuka",
+            "partnerId": "char-shizuka",
+            "partnerName": "平冢静",
+            "title": "圣钟下的后勤账本",
+            "synopsis": "两位同样把一群年轻人护在身后、把自己的个人时间压缩到极致的成年女性，在旧教堂整理防线物资与伤员登记表时结下深厚默契。她们一边吐槽各自手里不省心的孩子与学生，一边在联合值守突袭战中打出近乎无需言语的攻防配合，约定无论战局多乱，都要替彼此留出一盏回家的灯。",
+            "completionConditions": [
+              "美弥子与平冢静共同完成至少3场合法有效战斗胜利",
+              "在旧教堂/据点完成联合后勤与突袭防卫剧情"
+            ],
+            "rewardArtifact": {
+              "id": "miyako-chapel-keyring",
+              "name": "旧教堂的铜制钥匙扣",
+              "usageRule": "唯一永久保留纪念物，战斗外激活一次后永久生效，仅在美弥子与平冢静合法共同参战时生效。",
+              "unlockEffect": {
+                "name": "成年人的默契",
+                "detail": "美弥子与平冢静同队参战时，美弥子每完整战斗轮额外恢复 8 点 MP；平冢静获得固定 +10 个百分点异常状态抗性。"
+              }
+            }
+          },
+          "participants": [
+            "char-shizuka"
+          ]
+        },
+        {
+          "id": "char-miyako-romance",
+          "characterId": "char-oshi-miyako",
+          "title": "不必永远当“大人”",
+          "rank": "角色专属",
+          "description": "29岁未婚的齐藤美弥子习惯了十年如一日地扮演无懈可击的「社长」与「大人」，把所有委屈、疲惫与个人感情锁在行程表之后。在与玩家一次次平等并肩的日常与战斗中，她发现玩家并不只把她当作可靠的后勤靠山，而是在意她是否累了、是否也有想任性一次的愿望。在深夜核对完账本后的安静时刻，美弥子终于卸下“必须独自兜底一切”的盔甲，坦白自己十年未曾为自己活过的心情；由双方自愿、平等地确认恋情，此后在保留彼此事业与独立人格的前提下并肩前行。",
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "count": 5,
+              "kind": "battle-wins"
+            },
+            {
+              "id": "风幕协助",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "requiresStory": true,
+          "plannedQuest": false,
+          "independentRomance": true,
+          "reward": {
+            "itemId": "miyako-ruby-keepsake",
+            "summary": "卸下防备的红宝石耳坠"
+          },
+          "design": {
+            "questId": "char-miyako-romance",
+            "title": "不必永远当“大人”",
+            "gatePolicy": "独立玩家恋情路线：不要求等级、世界阶段、指定楼层、个人成长或羁绊任务前置，不以高阶技能作为隐性门禁。",
+            "synopsis": "29岁未婚的齐藤美弥子习惯了十年如一日地扮演无懈可击的「社长」与「大人」，把所有委屈、疲惫与个人感情锁在行程表之后。在与玩家一次次平等并肩的日常与战斗中，她发现玩家并不只把她当作可靠的后勤靠山，而是在意她是否累了、是否也有想任性一次的愿望。在深夜核对完账本后的安静时刻，美弥子终于卸下“必须独自兜底一切”的盔甲，坦白自己十年未曾为自己活过的心情；由双方自愿、平等地确认恋情，此后在保留彼此事业与独立人格的前提下并肩前行。",
+            "completionConditions": [
+              "双方在合法、自愿、平等的前提下实际确立恋情（尊重拒绝与自由选择，不以好感数值或保护行为强行判定）",
+              "与玩家共同取得至少 5 场合法有效战斗胜利",
+              "美弥子对玩家完成至少 5 次真实有效的护盾、领域或顺风调度协助（基础技能即可满足，不要求高阶技能或必杀）",
+              "完成「卸下防备的深夜坦白」与「平等确立恋情」专属剧情"
+            ],
+            "rewardArtifact": {
+              "id": "miyako-ruby-keepsake",
+              "name": "卸下防备的红宝石耳坠",
+              "usageRule": "唯一永久保留纪念物，战斗外确认激活一次后不消耗、不移除库存、禁止重复激活；仅在美弥子与已确认的实际恋人玩家合法共同参战且恋情关系成立时生效。",
+              "unlockEffect": {
+                "name": "并肩的大后方",
+                "details": [
+                  "战斗开始及每完整战斗轮开始时，若玩家处于【风障领域】内或距美弥子 ≤4 格，玩家获得 0.55×美弥子魔攻 的风障薄盾（持续1回合）。",
+                  "为恋人玩家提供独立的低血线兜底：玩家因敌方真实伤害从 >40% 跌至 ≤40% HP 时，立刻获得 0.8×魔攻（解锁大家长的底气后 1.1×魔攻）风盾，每完整战斗轮限1次，不占用莓Pro【社长的兜底】次数。",
+                  "美弥子每完整战斗轮首次对玩家施放护盾或【顺风调度】时，双方各恢复 10 点专注值（遵守全局专注实际恢复上限）。"
+                ]
+              }
+            },
+            "embeddedWorldbookEntry": {
+              "name": "齐藤美弥子｜专属恋情任务世界书追加条目",
+              "entries": [
+                {
+                  "comment": "【任务·恋情】齐藤美弥子｜不必永远当“大人”",
+                  "key": [
+                    "齐藤美弥子",
+                    "美弥子",
+                    "char-oshi-miyako",
+                    "不必永远当大人",
+                    "卸下防备的红宝石耳坠",
+                    "并肩的大后方"
+                  ],
+                  "regex": "(齐藤美弥子|美弥子|char-oshi-miyako|不必永远当.?大人.?|卸下防备的红宝石耳坠|并肩的大后方)",
+                  "content": "# 齐藤美弥子｜专属恋情任务：不必永远当“大人”\n\n* **任务定位**：独立玩家恋情发展路线。让习惯替所有人兜底的29岁未婚社长齐藤美弥子，从独自扛下一切的“完美大人”，学会在值得信赖的伴侣面前卸下盔甲、坦诚自己的疲惫与心动。不要求等级、世界阶段、指定楼层、个人成长或平冢静羁绊任务，不以高阶技能作为隐性门禁。\n* **人物与世界线（大改定稿）**：齐藤美弥子，29岁未婚单身女性，艺能事务所「莓Pro」现任社长。十年前远房堂兄齐藤壹护卸任钓鱼隐居（二人仅为亲戚与事业交接关系，从未结婚），19岁的美弥子接手事务所，同年替16岁的星野爱与从孤儿院领回的6岁双胞胎阿库娅、露比扛下监护与公关重任。遵循本工程世界线：东京巨蛋演出圆满落幕，星野爱健在。尊重她与莓Pro五人组及平冢静的深厚情谊，不预设既成玩家恋情。\n* **触发与推进原则**：玩家与美弥子在日常与合法并肩战斗中建立平等信赖；尊重双方自由选择与拒绝权，不将礼貌照顾、战友保护或后台数值视作自动确立恋情。\n* **剧情梗概**：起初美弥子在玩家面前总是从容妥帖、把所有风险与善后都安排得滴水不漏。随着多次共同应对危机，她发觉玩家不仅信任她的统筹能力，更会在散场后留意她微凉的指尖、记得替她留一杯热茶、在她习惯性说“我来收尾”时伸手分担。在合适且安全的独处时刻，她坦白自己从19岁起就把整个青春交给了事务所和孩子们，其实一直渴望有一个不必时刻端着社长架子、能平等并肩的人。最终由双方自愿确认是否确立恋情；确立后彼此仍保持独立事业与社交圈，互为大后方。具体对白、时间地点与互动细节由后续叙事结合实录展开，不得强行预设告白必成。\n* **任务完成条件**：双方自愿平等确立恋情；共同获得至少5场合法有效战斗胜利；美弥子对玩家完成至少5次有效护盾/领域/位移协助；完成内心坦白与恋情确认专属剧情。所有战斗计数均以合法战斗结算与去重事件为准。\n* **任务奖励**：交付唯一永久纪念道具【卸下防备的红宝石耳坠】（miyako-ruby-keepsake）。战斗外确认激活一次后不消耗、不移除库存、禁止重复叠加，永久解锁固有被动恋情扩展【并肩的大后方】（不占主动槽、不新增普通被动、不自动解锁高阶技能），仅在美弥子与已确认实际恋人玩家合法同队参战且关系成立时生效：\n  1. **同阵轻盾**：开局及每完整战斗轮开始时，玩家位于【风障领域】内或距美弥子 ≤4 格时，获得 0.55×美弥子魔攻 风障薄盾（1回合）。\n  2. **独立兜底**：玩家因敌方真实伤害从 >40% 跌至 ≤40% HP 时，立刻获得 0.8×魔攻（解锁【大家长的底气】后为 1.1×魔攻）风盾，每完整战斗轮限1次，独立于莓Pro【社长的兜底】次数。\n  3. **默契回能**：美弥子每完整战斗轮首次对玩家施放护盾或【顺风调度】时，双方各恢复 10 点专注值（遵守全局专注恢复上限）。"
+                }
+              ]
+            }
+          },
+          "participants": [
+            "player"
+          ]
+        },
+        {
+          "id": "char-frill-beyond-the-spotlight",
+          "characterId": "char-oshi-frill",
+          "title": "剥离光环之后",
+          "rank": "角色专属",
+          "description": "极意断锋＋绝影余韵",
+          "objectives": [
+            {
+              "id": "暴击记录",
+              "kind": "character-proof",
+              "count": 1
+            },
+            {
+              "id": "一击断影",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "requiresStory": true,
+          "plannedQuest": true,
+          "independentRomance": false,
+          "reward": {
+            "itemId": "frill-amethyst-brooch",
+            "summary": "紫晶舞台胸针"
+          },
+          "design": {
+            "questId": "char-frill-beyond-the-spotlight",
+            "title": "剥离光环之后",
+            "chapters": [
+              {
+                "chapter": 1,
+                "title": "银弧试刃",
+                "unlockRequirements": "芙莉露等级 ≥ Lv.45 且进入世界阶段 S4",
+                "synopsis": "在艾恩葛朗特中高层一次高危精英围剿战中，习惯冷静独行破局的芙莉露遭遇高防强敌压制。她不再保留余力，将多年舞台历练打磨出的极致肢体控制与时机把握尽数贯注于曲刀，一闪斩断僵局，正式领悟必杀技【紫晶终幕·一闪断影】。",
+                "completionConditions": [
+                  "满足 Lv.45 / S4 前置条件",
+                  "完成第一章专属剧情与高危精英破局战",
+                  "战斗中累计触发合法暴击与【一击断影】达到任务记录要求"
+                ],
+                "reward": "正式解锁终极技能【紫晶终幕·一闪断影】（char-oshi-frill-amethyst-finale）。"
+              },
+              {
+                "chapter": 2,
+                "title": "无冕之刃",
+                "unlockRequirements": "完成第一章、芙莉露等级 ≥ Lv.55 且处于世界阶段 S4",
+                "synopsis": "现实里众人都隔着“天才全能艺人”的光环仰望她，而在生死攸关的艾恩葛朗特，这柄银弧曲刀没有镜头剪辑、没有粉丝滤镜，每一分信任都来自实打实的并肩作战。在高难协同突破战落幕后，芙莉露坦然接纳“摘掉光环后依然耀眼的自己”，刀锋归于纯粹。",
+                "completionConditions": [
+                  "完成第一章并满足 Lv.55 / S4 条件",
+                  "完成高难协同突破战与第二章专属剧情结算"
+                ],
+                "rewardArtifact": {
+                  "id": "frill-amethyst-brooch",
+                  "name": "紫晶舞台胸针",
+                  "usageRule": "唯一永久保留纪念物，战斗外确认激活一次后不消耗、不移除库存、禁止重复叠加。",
+                  "permanentUnlocks": [
+                    {
+                      "name": "极意断锋",
+                      "effects": [
+                        "固有被动【锐目鉴锋】额外暴击率由 +15% 提升至 +20%",
+                        "固有被动【锐目鉴锋】额外暴击伤害由 +15% 提升至 +25%",
+                        "【孤影穿甲】无视物防由 15% 提升至 25%"
+                      ]
+                    },
+                    {
+                      "name": "绝影余韵",
+                      "effects": [
+                        "必杀技【紫晶终幕·一闪断影】消耗优化为 2 AP / 28 MP / 45 专注、CD 降至 3 回合（威力评级仍维持 AP3×1.8 档）",
+                        "【一击断影】击杀回复专注值由 25 点提升至 30 点"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "char-frill-ruby",
+          "characterId": "char-oshi-frill",
+          "title": "阳东一年级的课后约定",
+          "rank": "角色专属",
+          "description": "开局在 F01 走散后，芙莉露一直留意公告板与圣钟旧教堂的留言寻找同班同学露比。重逢并肩后，阳东艺能科的闪耀双星在战场上化作极速游击与冷锋收割的默契拍档——露比撕开阵线、芙莉露精准收头，二人约定通关后一定要一起补上那顿错过的放学甜点。",
+          "objectives": [
+            {
+              "id": "羁绊胜利",
+              "count": 3,
+              "kind": "battle-wins"
+            }
+          ],
+          "requiresStory": true,
+          "plannedQuest": false,
+          "independentRomance": false,
+          "reward": {
+            "itemId": "frill-yoto-charm",
+            "summary": "阳东校徽挂坠"
+          },
+          "design": {
+            "questId": "char-frill-ruby",
+            "partnerId": "char-oshi-ruby",
+            "partnerName": "星野露比",
+            "title": "阳东一年级的课后约定",
+            "synopsis": "开局在 F01 走散后，芙莉露一直留意公告板与圣钟旧教堂的留言寻找同班同学露比。重逢并肩后，阳东艺能科的闪耀双星在战场上化作极速游击与冷锋收割的默契拍档——露比撕开阵线、芙莉露精准收头，二人约定通关后一定要一起补上那顿错过的放学甜点。",
+            "completionConditions": [
+              "芙莉露与星野露比共同取得至少 3 场合法有效战斗胜利",
+              "完成二人重逢与并肩作战专属剧情"
+            ],
+            "rewardArtifact": {
+              "id": "frill-yoto-charm",
+              "name": "阳东校徽挂坠",
+              "usageRule": "唯一永久保留纪念物，战斗外激活一次后永久生效，仅在芙莉露与星野露比合法同队参战时生效。",
+              "unlockEffect": {
+                "name": "同窗默契",
+                "details": [
+                  "芙莉露攻击露比本回合主动攻击命中过的敌方时，额外获得 +15% 暴击率 与 +10% 物理增伤。",
+                  "芙莉露击杀敌方时，每完整战斗轮首次为星野露比恢复 8 点专注值（同时助推露比的高阶技能消耗与专注档位星光倍率）。"
+                ]
+              }
+            }
+          },
+          "participants": [
+            "char-oshi-ruby"
+          ]
+        },
+        {
+          "id": "char-frill-romance",
+          "characterId": "char-oshi-frill",
+          "title": "镜头之外的直球",
+          "rank": "角色专属",
+          "description": "外人总觉得不知火芙莉露自带神秘滤镜、高不可攀，只有与她并肩跑过一整天迷宫、一起分食黑面包配热蔬菜汤的玩家，才看到她骨子里直白坦率又认真讲义气的一面。在某个安静的夜晚，她用一贯清澈平缓的语调抛出毫无掩饰的直球告白——“在现实里大家都在看屏幕上的我，只有你一直在看站在你身边的我”。双方自愿平等确认恋情，此后以彼此信赖的平等搭档并肩走向第一百层。",
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "count": 5,
+              "kind": "battle-wins"
+            },
+            {
+              "id": "背靠背",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "requiresStory": true,
+          "plannedQuest": false,
+          "independentRomance": true,
+          "reward": {
+            "itemId": "frill-amethyst-hairpin",
+            "summary": "紫晶发夹的回礼"
+          },
+          "design": {
+            "questId": "char-frill-romance",
+            "title": "镜头之外的直球",
+            "gatePolicy": "独立玩家恋情路线：不要求等级、世界阶段、指定楼层、个人成长或露比羁绊前置，不以高阶技能作为隐性门禁；芙莉露为 16 岁高一女生，仅开放同龄适龄非色情恋情，成年玩家角色须待其实际成年。",
+            "synopsis": "外人总觉得不知火芙莉露自带神秘滤镜、高不可攀，只有与她并肩跑过一整天迷宫、一起分食黑面包配热蔬菜汤的玩家，才看到她骨子里直白坦率又认真讲义气的一面。在某个安静的夜晚，她用一贯清澈平缓的语调抛出毫无掩饰的直球告白——“在现实里大家都在看屏幕上的我，只有你一直在看站在你身边的我”。双方自愿平等确认恋情，此后以彼此信赖的平等搭档并肩走向第一百层。",
+            "completionConditions": [
+              "双方在合法、自愿、适龄的前提下实际确立恋情（尊重拒绝与自由选择，不以好感数值或保护行为强行判定）",
+              "与玩家共同取得至少 5 场合法有效战斗胜利",
+              "与玩家完成至少 5 次合法协同攻击或击杀玩家压低血线的敌方目标",
+              "完成「镜头之外的直球坦白」与「平等确认恋情」专属剧情"
+            ],
+            "rewardArtifact": {
+              "id": "frill-amethyst-hairpin",
+              "name": "紫晶发夹的回礼",
+              "usageRule": "唯一永久保留纪念物，战斗外确认激活一次后不消耗、不移除库存、禁止重复叠加；仅在芙莉露与已确认实际恋人玩家合法同队参战且恋情成立时生效。",
+              "unlockEffect": {
+                "name": "背靠背的锋芒",
+                "details": [
+                  "【同频破绽】：每完整战斗轮限 1 次，恋人玩家主动攻击命中敌方后，若该目标已带【破绽】，芙莉露下一次对其攻击的暴击伤害额外 +15%；若未带【破绽】，芙莉露可顺势将【破绽】免费切换至该目标。",
+                  "【护伴断影】：芙莉露位于玩家 3 格内时自身闪避 +10%；芙莉露触发【一击断影】击杀敌方时，每完整战斗轮首次额外为恋人玩家恢复 10 点专注值（遵守全局上限）并赋予玩家下一次主动攻击 +15% 增伤（1 回合）。"
+                ]
+              }
+            },
+            "embeddedWorldbookEntry": {
+              "name": "不知火芙莉露｜专属恋情任务世界书追加条目",
+              "entries": [
+                {
+                  "comment": "【任务·恋情】不知火芙莉露｜镜头之外的直球",
+                  "key": [
+                    "不知火芙莉露",
+                    "芙莉露",
+                    "Frill",
+                    "char-oshi-frill",
+                    "镜头之外的直球",
+                    "紫晶发夹的回礼",
+                    "背靠背的锋芒"
+                  ],
+                  "regex": "(不知火芙莉露|芙莉露|(?<![A-Za-z0-9_-])Frill(?![A-Za-z0-9_-])|char-oshi-frill|镜头之外的直球|紫晶发夹的回礼|背靠背的锋芒)",
+                  "content": "# 不知火芙莉露｜专属恋情任务：镜头之外的直球\n\n* **任务定位**：独立玩家恋情发展路线。让外表清冷神秘、习惯以冷静直球面对世界的不知火芙莉露，在剥离明星光环的异世界里遇到真正注视她本人的平等伴侣。不要求等级、世界阶段、指定楼层、个人成长或露比羁绊任务，不以高阶技能作为隐性门禁。\n* **人物与世界线**：不知火芙莉露，16岁女性、阳东高中艺能科一年级学生（露比同班同学）、全能型新生代多栖艺人。外冷内萌、气场优雅却极其直球，心理素质极佳。遵循本工程世界线：东京巨蛋演出圆满落幕，星野爱健在。尊重她与露比、平冢静及其他伙伴的情谊，不预设既成玩家恋情。\n* **触发与适龄原则**：玩家与芙莉露在日常探索与合法并肩战斗中建立信赖；16岁的芙莉露仅开放同龄适龄非色情恋情，成年玩家角色须等待其实际成年。尊重拒绝与自由选择，不将战友协助或好感数值视作自动恋人关系。\n* **剧情梗概**：外界总是隔着镜头与光环打量不知火芙莉露，只有陪她在艾恩葛朗特脚踏实地攒 Col、分食黑面包与热蔬菜汤、在迷宫里背靠背交托后背的玩家，才看见她不施粉黛却无比鲜活的直率与温柔。在某个安静的夜晚，她一如既往用清澈平缓、绝不拐弯抹角的语调坦白心意——“大家都在看屏幕上的我，只有你一直在看站在你身边的我”。最终由双方自愿平等选择是否确立恋情；确立后继续保留彼此独立空间与好友圈，并肩走向第一百层。具体对白与场景由后续叙事结合实录展开，不得强行预设必定成功。\n* **任务完成条件**：双方合法、自愿且适龄地确立恋情；共同取得至少5场合法有效战斗胜利；完成至少5次合法协同攻击或由芙莉露收割玩家压血的敌方；完成直球坦白与确立恋情专属剧情。\n* **任务奖励**：经确认交付唯一永久纪念道具【紫晶发夹的回礼】（frill-amethyst-hairpin）。战斗外激活一次后不消耗、不移除库存、禁止重复激活，永久解锁固有被动恋情扩展【背靠背的锋芒】（不占主动槽、不新增普通被动、不自动解锁高阶技能），仅在芙莉露与已确认实际恋人玩家合法同队且关系成立时生效：\n  1. **同频破绽**：每完整战斗轮限1次，恋人玩家主动攻击命中敌方后，若目标已带【破绽】，芙莉露下一次对其攻击暴击伤害额外 +15%；若未带【破绽】，可免费将【破绽】切换至该目标。\n  2. **护伴断影**：芙莉露距玩家 ≤3 格时自身闪避 +10%；芙莉露触发【一击断影】击杀时，每完整战斗轮首次额外为玩家恢复 10 点专注值并赋予其下一次主动攻击 +15% 增伤（1回合）。"
+                }
+              ]
+            }
+          },
+          "participants": [
+            "player"
+          ]
+        },
+        {
+          "id": "char-kikuri-weapon",
+          "characterId": "char-kikuri",
+          "title": "浮岛倾覆前的醒酒一刀",
+          "description": "听拍穿防 15%→20%，暴击/失衡回专注上限 1→2 次/回合，醉意上限 6→8 层 且开局自带 1 层。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-kikuri-crescent-blade",
+            "summary": "残月流苏长弯刀"
+          }
+        },
+        {
+          "id": "char-kikuri-romance",
+          "characterId": "char-kikuri",
+          "title": "安静下来也不再害怕的夜晚",
+          "description": "玩家共同参战时，清醒乘区 ×0.5→×0.7；触发「鬼神醒来」锁血额外 +1 临时 AP 且护盾 25%→35%。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-kikuri-braided-ribbon",
+            "summary": "编织酒红发带"
+          }
+        },
+        {
+          "id": "char-hitori-weapon",
+          "characterId": "char-hitori",
+          "title": "墙角的空气拨片与第一声独奏",
+          "description": "开局自带 20 BPM，安全施法涨拍 +15→+20，掉拍 -20→-12，必杀回落底线 20→30。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-hitori-blackgold-guitar",
+            "summary": "黑金星纹电吉他魔导器"
+          }
+        },
+        {
+          "id": "char-hitori-romance",
+          "characterId": "char-hitori",
+          "title": "不用躲进衣柜也能听见你的声音",
+          "description": "玩家共同参战时，站一里周身 1 格内不破坏「独处格」；玩家支援一里或击退/击杀其贴脸敌时，一里立刻 +15 BPM 与 +10 专注（1 次/轮）。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-hitori-haircube",
+            "summary": "蓝黄方块发饰"
+          }
+        },
+        {
+          "id": "char-nijika-weapon",
+          "characterId": "char-nijika",
+          "title": "撕成三段的备忘纸与安可节拍",
+          "description": "音柱上限 3→4 根（必杀邻柱弹射上限同步由 2 次升至 3 次），撞柱重拍倍率 1.15×→1.30×，「立拍定柱」消耗 6→4 MP。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-nijika-starlight-sticks",
+            "summary": "双星光领奏鼓棒"
+          }
+        },
+        {
+          "id": "char-nijika-romance",
+          "characterId": "char-nijika",
+          "title": "不用一直假装元气的夜晚",
+          "description": "对玩家放「暖光托底」护盾 +30% 且虹夏获 50% 共鸣护盾；玩家位移/击退触发撞障重拍时该次伤害 +20% 且双方各回 5 专注（1 次/轮）。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-nijika-ribbon",
+            "summary": "金黄星结发绳"
+          }
+        },
+        {
+          "id": "char-saki-weapon",
+          "characterId": "char-saki",
+          "title": "商业街的冰晶双锋",
+          "description": "须经过正文剧情演绎与真实实战交付：沙希在艾基尔店铺与莉兹贝特工坊攒够正规工费后，与玩家公平分成深入中层迷宫采回高纯冰晶矿材、校平双剑配重并缠紧刃柄布带。解锁【霜晶双剑 · 精校护柄】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-saki-relic-blades",
+            "summary": "霜晶双剑 · 精校护柄"
+          }
+        },
+        {
+          "id": "char-saki-love",
+          "characterId": "char-saki",
+          "title": "不算工钱的针脚",
+          "description": "独立玩家恋情线（不设等级、阶段或楼层门槛，须经过正文剧情演绎）：在真实共战与平等相待后，沙希在灯下把玩家磨松的护腕扣带密密缝紧、破例不收一分 Col，双方自然确认心意。解锁【银纹密缝护腕扣带】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-saki-love-strap",
+            "summary": "银纹密缝护腕扣带"
+          }
+        },
+        {
+          "id": "char-iroha-weapon",
+          "characterId": "char-iroha",
+          "title": "风谷商路的翠玉蝶扇",
+          "description": "须经过正文剧情演绎与真实实战交付：彩羽拿出攒下的小金库与玩家签订公平分成协议，深入中层风谷迷宫采回翠玉蝶晶与轻质风纹扇骨，回商业街工坊定制完成。解锁【金蝶翠玉流苏折扇】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-iroha-relic-fan",
+            "summary": "金蝶翠玉流苏折扇"
+          }
+        },
+        {
+          "id": "char-iroha-love",
+          "characterId": "char-iroha",
+          "title": "这次不发卡，算你赢啦",
+          "description": "独立玩家恋情线（不设等级、阶段或楼层门槛，须经过正文剧情演绎）：历经真实并肩作战后，彩羽在甜品摊旁收起试探性的好人卡、坦白不安，把发侧的金绿玉珠蝶饰亲手交给玩家。解锁【金绿玉珠蝶翼发饰】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-iroha-love-hairpin",
+            "summary": "金绿玉珠蝶翼发饰"
+          }
+        },
+        {
+          "id": "char-yui-weapon",
+          "characterId": "char-yui",
+          "title": "晴原花谷的暖阳花冠",
+          "description": "须经过正文剧情演绎与真实实战交付：结衣在中层野外遇上被困新人小队时不再退缩，与玩家并肩护送伤员脱险并采回暖阳花晶重新镶嵌于法杖顶端。解锁【暖阳红金花冠法杖】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-yui-relic-staff",
+            "summary": "暖阳红金花冠法杖"
+          }
+        },
+        {
+          "id": "char-yui-love",
+          "characterId": "char-yui",
+          "title": "焦边饼干与不假装的笑容",
+          "description": "独立玩家恋情线（不设等级、阶段或楼层门槛，须经过正文剧情演绎）：在不再需要强撑元气笑脸的陪伴中，结衣烤出一袋少了一半焦边的小麦饼干，把米白缎带向日葵发结递给玩家并约定一起回家见萨布雷。解锁【米白缎带向日葵发结】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-yui-love-ribbon",
+            "summary": "米白缎带向日葵发结"
+          }
+        },
+        {
+          "id": "char-shizuka-weapon",
+          "title": "旧教堂的圣纹拳套",
+          "kind": "story",
+          "requiresStory": true,
+          "characterId": "char-shizuka",
+          "summary": "随平冢静巡视旧教堂与夜间街区，完成专属剧情后解锁黑银圣纹露指拳套。",
+          "reward": {
+            "itemId": "artifact-shizuka-relic-gauntlet",
+            "summary": "黑银圣纹露指拳套"
+          },
+          "objectives": [],
+          "independentRomance": false,
+          "description": "随平冢静巡视旧教堂与夜间街区，完成专属剧情后解锁黑银圣纹露指拳套。",
+          "rank": "角色专属"
+        },
+        {
+          "id": "char-shizuka-love",
+          "title": "散步后的温热咖啡",
+          "kind": "romance",
+          "requiresStory": true,
+          "characterId": "char-shizuka",
+          "summary": "与平冢静确立恋爱关系并共度旧教堂夜谈后解锁手磨咖啡礼盒。",
+          "reward": {
+            "itemId": "artifact-shizuka-love-coffee",
+            "summary": "旧教堂温热手磨咖啡"
+          },
+          "objectives": [],
+          "independentRomance": true,
+          "description": "与平冢静确立恋爱关系并共度旧教堂夜谈后解锁手磨咖啡礼盒。",
+          "rank": "角色专属"
+        },
+        {
+          "id": "char-haruno-weapon",
+          "title": "绯月酒廊的折射之镜",
+          "kind": "story",
+          "requiresStory": true,
+          "characterId": "char-haruno",
+          "summary": "与雪之下阳乃完成酒廊试探与镜阵共战剧情后解锁绯月魔镜碎片。",
+          "reward": {
+            "itemId": "artifact-haruno-relic-mirror",
+            "summary": "绯月魔镜碎片"
+          },
+          "objectives": [],
+          "independentRomance": false,
+          "description": "与雪之下阳乃完成酒廊试探与镜阵共战剧情后解锁绯月魔镜碎片。",
+          "rank": "角色专属"
+        },
+        {
+          "id": "char-haruno-love",
+          "title": "摘下完美假面的夜晚",
+          "kind": "romance",
+          "requiresStory": true,
+          "characterId": "char-haruno",
+          "summary": "与雪之下阳乃确立恋爱关系并完成特等席夜谈剧情后解锁绯红流苏耳饰。",
+          "reward": {
+            "itemId": "artifact-haruno-love-earring",
+            "summary": "绯红流苏耳饰"
+          },
+          "objectives": [],
+          "independentRomance": true,
+          "description": "与雪之下阳乃确立恋爱关系并完成特等席夜谈剧情后解锁绯红流苏耳饰。",
+          "rank": "角色专属"
+        },
+        {
+          "id": "char-komachi-weapon",
+          "characterId": "char-komachi",
+          "title": "旅店街的账本与金星吊坠",
+          "description": "须经过正文剧情演绎与真实实战交付：陪小町核对起始之街未成年玩家登记名册，并一起护送迷路新人返回安全区。解锁【双星交叉发卡 · 金星魔导吊坠】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-komachi-relic-pendant",
+            "summary": "双星交叉发卡 · 金星魔导吊坠"
+          }
+        },
+        {
+          "id": "char-komachi-love",
+          "characterId": "char-komachi",
+          "title": "约定好一起回到现实世界",
+          "description": "独立守护约定线（无等级/阶段门槛，须经过正文剧情演绎）：深度信任后在起始之街钟楼夜景下完成“谁都不许擅自丢下彼此”的约定。解锁【留给你的那份热可可星符】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-komachi-love-cocoa",
+            "summary": "留给你的那份热可可星符"
+          }
+        },
+        {
+          "id": "char-yumiko-weapon",
+          "characterId": "char-yumiko",
+          "title": "红宝石的傲气与日冕金杖",
+          "description": "须经过正文剧情演绎与真实实战交付：与优美子完成护送同伴及高强度火法共战剧情，淬炼日冕金杖。解锁【红宝日冕炽金权杖】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-yumiko-relic-scepter",
+            "summary": "红宝日冕炽金权杖"
+          }
+        },
+        {
+          "id": "char-yumiko-love",
+          "characterId": "char-yumiko",
+          "title": "才不是因为担心你才追过来的！",
+          "description": "独立玩家恋情线（无等级/阶段门槛，须经过正文剧情演绎）：确立恋爱关系并完成嘴硬认错与并肩守夜剧情。解锁【金红日纹耳坠】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-yumiko-love-earring",
+            "summary": "金红日纹耳坠"
+          }
+        },
+        {
+          "id": "char-yukino-weapon",
+          "characterId": "char-yukino",
+          "title": "旧活动室窗边的六角霜晶",
+          "description": "须经过正文剧情演绎与真实实战交付：Lv.15 + 阶段 2 后与雪乃在凛冬迷宫共战并校准精密六角棱镜。解锁【银蓝六花冰晶法阵 · 精密棱镜】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-yukino-relic-prism",
+            "summary": "银蓝六花冰晶法阵 · 精密棱镜"
+          }
+        },
+        {
+          "id": "char-yukino-love",
+          "characterId": "char-yukino",
+          "title": "只允许你站在这侧的约定",
+          "description": "独立玩家恋情线（无等级/阶段门槛，须经过正文剧情演绎）：真实恋人关系与深夜坦诚对话后交付纪念物。解锁【深蓝丝绒雪花书签】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-yukino-love-bookmark",
+            "summary": "深蓝丝绒雪花书签"
+          }
+        },
+        {
+          "id": "char-ebina-weapon",
+          "characterId": "char-hina-ebina",
+          "title": "圣钟夜谈与星盘羽笔",
+          "description": "须经过正文剧情演绎与真实实战交付：Lv.15 + 阶段 2 后与海老名完成战术观察手记与共战验证。解锁【绯红镶金羽笔 · 星盘典籍】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-ebina-relic-quill",
+            "summary": "绯红镶金羽笔 · 星盘典籍"
+          }
+        },
+        {
+          "id": "char-ebina-love",
+          "characterId": "char-hina-ebina",
+          "title": "这次不是写别人的故事",
+          "description": "独立玩家恋情线（无等级/阶段门槛，须经过正文剧情演绎）：收起玩笑、认真确认心意并交付夹书扣。解锁【酒红星纹夹书扣】。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [],
+          "reward": {
+            "itemId": "artifact-ebina-love-clasp",
+            "summary": "酒红星纹夹书扣"
+          }
+        },
+        {
+          "id": "char-tomori-weapon",
+          "characterId": "char-tomori",
+          "title": "星图手札与八芒星坠",
+          "rank": "角色专属",
+          "description": "星石上限3→4；拾取额外+4 MP/+4专注；03全队终伤上限+18%→+28%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomori-relic-grimoire",
+            "summary": "星图诗笺手札 · 迷星书签"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-tomori-love",
+          "characterId": "char-tomori",
+          "title": "想和你一起成为一辈子的迷子",
+          "rank": "角色专属",
+          "description": "玩家拾星石增益延至2T+65%护盾；HP≤60%自动凝结1星石+双方回6专注(每轮1)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomori-love-pebble",
+            "summary": "系着星绳的透明小石子"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-soyo-tomori",
+          "characterId": "char-tomori",
+          "title": "不再松开的手",
+          "rank": "角色专属",
+          "description": "素世为灯落锚/治疗灯回+8 MP；灯放群共鸣技素世下次水盾+20%。（char-soyo, char-tomori）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-soyo-tomori-pebble",
+            "summary": "浸过雨水的淡蓝小石"
+          },
+          "participants": [
+            "char-soyo",
+            "char-tomori"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需长崎素世、高松灯中至少 2 人同场。"
+        },
+        {
+          "id": "char-tomori-anon",
+          "characterId": "char-tomori",
+          "title": "把我拉上舞台的那双手",
+          "rank": "角色专属",
+          "description": "爱音拾星石额外1T移动+1/暴击+12%，并为灯回+6专注(每轮1)。（char-tomori, char-anon）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomori-anon-bandaid",
+            "summary": "粉色星星创可贴盒"
+          },
+          "participants": [
+            "char-tomori",
+            "char-anon"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、千早爱音中至少 2 人同场。"
+        },
+        {
+          "id": "char-tomori-taki",
+          "characterId": "char-tomori",
+          "title": "永远在身后打拍子的你",
+          "rank": "角色专属",
+          "description": "立希在灯2格内护卫/破盾时灯在立希旁落1星石并回+6 MP(每轮1)。（char-tomori, char-taki）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomori-taki-notebook",
+            "summary": "写满节拍批注的歌词本"
+          },
+          "participants": [
+            "char-tomori",
+            "char-taki"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、椎名立希中至少 2 人同场。"
+        },
+        {
+          "id": "char-tomori-sakiko",
+          "characterId": "char-tomori",
+          "title": "雨夜与未完的春日影",
+          "rank": "角色专属",
+          "description": "祥子读条时03优先送星石+免减益；祥子咏唱落地回灯+10专注(每轮1)。（char-tomori, char-sakiko）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomori-sakiko-sheet",
+            "summary": "被雨水打湿的旧谱页"
+          },
+          "participants": [
+            "char-tomori",
+            "char-sakiko"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、丰川祥子中至少 2 人同场。"
+        },
+        {
+          "id": "char-tomori-mygo",
+          "characterId": "char-tomori",
+          "title": "迷星叫 · 一辈子的乐队",
+          "rank": "角色专属",
+          "description": "同场≥2名MyGO开战首回合免费落2星石；拾星石全队回+3专注(每轮1)。（MyGO!!!!! 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomori-mygo-star",
+            "summary": "五芒星灯徽章"
+          },
+          "participants": [
+            "char-tomori",
+            "char-soyo",
+            "char-taki",
+            "char-rana",
+            "char-anon"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、长崎素世、椎名立希、要乐奈、千早爱音中至少 2 人同场。"
+        },
+        {
+          "id": "char-soyo-weapon",
+          "characterId": "char-soyo",
+          "title": "银蓝水滴与留驻之杖",
+          "rank": "角色专属",
+          "description": "水影锚点2T→3T、上限1→2；执念救急拉回60%→85%；手动回溯额外+10 MP。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-soyo-relic-staff",
+            "summary": "银蓝水滴晶石长杖 · 溯时之环"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-soyo-love",
+          "characterId": "char-soyo",
+          "title": "不再只是为了过去",
+          "rank": "角色专属",
+          "description": "玩家带锚点双攻+12%/免伤10%；对玩家回溯/清泉首触各回8专注+免常规减益。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-soyo-love-ribbon",
+            "summary": "淡青丝绒蝴蝶发带"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-soyo-anon",
+          "characterId": "char-soyo",
+          "title": "嘴上嫌弃却还是护着你",
+          "rank": "角色专属",
+          "description": "爱音切入后HP≤70%自动补挂1T 65%琉璃水盾(每轮1，不占AP/MP)。（char-soyo, char-anon）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-soyo-anon-tea",
+            "summary": "红茶与草莓气泡水杯垫"
+          },
+          "participants": [
+            "char-soyo",
+            "char-anon"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-tomori",
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需长崎素世、千早爱音中至少 2 人同场。"
+        },
+        {
+          "id": "char-soyo-mygo",
+          "characterId": "char-soyo",
+          "title": "迷子也要一起走下去",
+          "rank": "角色专属",
+          "description": "同场≥2名MyGO开战首回合自动给生命最低MyGO队友落2T水影锚点。（MyGO!!!!! 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-soyo-mygo-compass",
+            "summary": "迷途星辰银怀表"
+          },
+          "participants": [
+            "char-tomori",
+            "char-soyo",
+            "char-taki",
+            "char-rana",
+            "char-anon"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、长崎素世、椎名立希、要乐奈、千早爱音中至少 2 人同场。"
+        },
+        {
+          "id": "char-taki-weapon",
+          "characterId": "char-taki",
+          "title": "紫晶直剑与菱晶鸢盾",
+          "rank": "角色专属",
+          "description": "抗性化刃1.2%→1.6%(上限60%→80%)；03援护成功回+10专注+壁垒延1T。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-taki-relic-aegis",
+            "summary": "紫晶直剑 · 菱晶重鸢盾"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-taki-love",
+          "characterId": "char-taki",
+          "title": "嘴硬心软的守护誓言",
+          "rank": "角色专属",
+          "description": "2格内玩家共享立希35%额外免伤；对玩家援护额外+10专注+1T双攻15%。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-taki-love-drumstick",
+            "summary": "刻着暗纹的紫黑鼓棒吊坠"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-taki-umiri",
+          "characterId": "char-taki",
+          "title": "花咲川的冷静搭档",
+          "rank": "角色专属",
+          "description": "相距≤3格常驻各免伤+8%；一方破盾反击/援护另一方回+6专注(每轮1)。（char-taki, char-umiri）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-taki-umiri-strap",
+            "summary": "花咲川双色琴带扣"
+          },
+          "participants": [
+            "char-taki",
+            "char-umiri"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-tomori",
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需椎名立希、八幡海铃中至少 2 人同场。"
+        },
+        {
+          "id": "char-taki-mygo",
+          "characterId": "char-taki",
+          "title": "撑起节奏的防线",
+          "rank": "角色专属",
+          "description": "同场≥2名MyGO开战首回合立希获2T双防+20%/全免伤+12%。（MyGO!!!!! 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-taki-mygo-emblem",
+            "summary": "紫雷铁壁鼓徽"
+          },
+          "participants": [
+            "char-tomori",
+            "char-soyo",
+            "char-taki",
+            "char-rana",
+            "char-anon"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、长崎素世、椎名立希、要乐奈、千早爱音中至少 2 人同场。"
+        },
+        {
+          "id": "char-rana-weapon",
+          "characterId": "char-rana",
+          "title": "抹茶银锋与猫爪双匕",
+          "rank": "角色专属",
+          "description": "攻「有趣」无视物防30%→40%；随性贴咬95%→120%、上限2→3次。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rana-relic-daggers",
+            "summary": "猫爪双匕 · 异瞳锋刃"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-rana-love",
+          "characterId": "char-rana",
+          "title": "比抹茶芭菲更有趣的人",
+          "rank": "角色专属",
+          "description": "触发贴咬给3格内玩家+6专注/1T速+12%；玩家攻「有趣」伤+15%(每轮1)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rana-love-bell",
+            "summary": "金蓝双色猫铃铛项圈"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-rana-tomori",
+          "characterId": "char-tomori",
+          "title": "有趣的歌声",
+          "rank": "角色专属",
+          "description": "乐奈拾星石额外1T暴伤+25%；灯群共鸣技刷乐奈1次贴咬额度(每轮1)。（char-rana, char-tomori）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rana-tomori-parfait",
+            "summary": "抹茶芭菲玻璃勺"
+          },
+          "participants": [
+            "char-rana",
+            "char-tomori"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需要乐奈、高松灯中至少 2 人同场。"
+        },
+        {
+          "id": "char-rana-taki",
+          "characterId": "char-rana",
+          "title": "别老是喂我糖啊",
+          "rank": "角色专属",
+          "description": "乐奈在立希3格内受击或贴咬后，立希回+6专注并刷35%双防小盾(每轮1)。（char-rana, char-taki）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rana-taki-candy",
+            "summary": "柠檬味抹茶糖盒"
+          },
+          "participants": [
+            "char-rana",
+            "char-taki"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-tomori",
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需要乐奈、椎名立希中至少 2 人同场。"
+        },
+        {
+          "id": "char-rana-mygo",
+          "characterId": "char-rana",
+          "title": "自由落拍的天才吉他手",
+          "rank": "角色专属",
+          "description": "同场≥2名MyGO开战首回合自动免费给敌方最高威胁挂「有趣」。（MyGO!!!!! 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rana-mygo-pick",
+            "summary": "猫爪异色拨片"
+          },
+          "participants": [
+            "char-tomori",
+            "char-soyo",
+            "char-taki",
+            "char-rana",
+            "char-anon"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、长崎素世、椎名立希、要乐奈、千早爱音中至少 2 人同场。"
+        },
+        {
+          "id": "char-anon-weapon",
+          "characterId": "char-anon",
+          "title": "金绯蔷薇与十字发夹",
+          "rank": "角色专属",
+          "description": "03点名额外赋1T暴伤+20%；必杀全队盾升115%且主C主动CD-1(每场1)。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-anon-relic-rapier",
+            "summary": "金绯蔷薇细剑 · 华彩护手"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-anon-love",
+          "characterId": "char-anon",
+          "title": "只属于你的 C 位邀约",
+          "rank": "角色专属",
+          "description": "玩家被点名终伤+12%/75%盾；玩家击杀/破盾回爱音+8专注(每轮1)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-anon-love-hairpin",
+            "summary": "黑金交叉星星发夹"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-anon-mygo",
+          "characterId": "char-anon",
+          "title": "迷子也要一起闪耀",
+          "rank": "角色专属",
+          "description": "同场≥2名MyGO首回合全队MyGO速+10%且爱音获1T「C位冲劲」。（MyGO!!!!! 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-anon-mygo-ribbon",
+            "summary": "粉金安可乐队徽章"
+          },
+          "participants": [
+            "char-tomori",
+            "char-soyo",
+            "char-taki",
+            "char-rana",
+            "char-anon"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需高松灯、长崎素世、椎名立希、要乐奈、千早爱音中至少 2 人同场。"
+        },
+        {
+          "id": "char-sakiko-weapon",
+          "characterId": "char-sakiko",
+          "title": "苍蓝五线谱与弯月琴键",
+          "rank": "角色专属",
+          "description": "展开护盾120%→145%、刷新80%→100%，每场1次硬控豁免；读条落地返12 MP/+12专注并减加速拍1 CD；必杀后下技+18%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sakiko-relic-keyboard",
+            "summary": "弯月古董琴键 · 金纹总谱"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-sakiko-love",
+          "characterId": "char-sakiko",
+          "title": "旧琴房的月光协奏",
+          "rank": "角色专属",
+          "description": "祥子咏唱期间玩家3格内攻击/承伤各回8专注+咏唱暴击+12%；落地给5格内玩家90%盾+15%速。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sakiko-love-cufflink",
+            "summary": "蓝宝石五线谱袖扣"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-sakiko-avemujica",
+          "characterId": "char-sakiko",
+          "title": "假面舞会的绝对指挥",
+          "rank": "角色专属",
+          "description": "同场≥2名乐队成员开战首回合自动免费展开弯月咏唱态；必杀落地全乐队回10专注/8 MP(每场1次)。（Ave Mujica 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sakiko-ave-baton",
+            "summary": "暗金假面指挥胸饰"
+          },
+          "participants": [
+            "char-sakiko",
+            "char-mutsumi",
+            "char-nyamu",
+            "char-uika",
+            "char-umiri"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需丰川祥子、若叶睦、祐天寺若麦、三角初华、八幡海铃中至少 2 人同场。"
+        },
+        {
+          "id": "char-mutsumi-weapon",
+          "characterId": "char-mutsumi",
+          "title": "古铜线轴与双生人偶",
+          "rank": "角色专属",
+          "description": "人偶上限2→3、分担40%→45%；墨提斯首杀/破盾留1具人偶(每回合1次)；掀幕直接获满3层残影。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-mutsumi-relic-spool",
+            "summary": "古铜藤蔓线轴 · 双生迷你偶"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-mutsumi-love",
+          "characterId": "char-mutsumi",
+          "title": "系着绿丝带的小黄瓜",
+          "rank": "角色专属",
+          "description": "睦态满4丝未变身每回合初全队+6专注/+6 MP；断丝落幕多保留1丝。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-mutsumi-love-cucumber",
+            "summary": "系着绿丝带的小黄瓜书签"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-mutsumi-sakiko",
+          "characterId": "char-sakiko",
+          "title": "未断的弦与假面之约",
+          "rank": "角色专属",
+          "description": "祥子咏唱时人偶2格内分担使小睦+1傀丝(每轮1次)；祥子咏唱落地使3格内人偶传导1道弱雷丝震。（char-mutsumi, char-sakiko）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-mutsumi-sakiko-ribbon",
+            "summary": "褪色的青黑琴键丝带"
+          },
+          "participants": [
+            "char-mutsumi",
+            "char-sakiko"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需若叶睦、丰川祥子中至少 2 人同场。"
+        },
+        {
+          "id": "char-mutsumi-soyo",
+          "characterId": "char-mutsumi",
+          "title": "月之森的安静茶会",
+          "rank": "角色专属",
+          "description": "素世为小睦或人偶附近友方套盾/治疗时，睦态额外+1傀丝或刷新人偶持续回合(每轮1次)。（主归属 char-mutsumi｜参与者 char-soyo）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-mutsumi-soyo-teacup",
+            "summary": "月之森双耳陶瓷茶匙"
+          },
+          "participants": [
+            "char-mutsumi",
+            "char-soyo"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-sakiko",
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需若叶睦、长崎素世中至少 2 人同场。"
+        },
+        {
+          "id": "char-mutsumi-avemujica",
+          "characterId": "char-mutsumi",
+          "title": "假面舞会的无言合奏",
+          "rank": "角色专属",
+          "description": "同场≥2名乐队成员人偶替身范围+1格；掀幕时为乐队队友各回+6专注(每场1次)。（Ave Mujica 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-mutsumi-ave-badge",
+            "summary": "Ave Mujica 暗金假面徽章"
+          },
+          "participants": [
+            "char-sakiko",
+            "char-mutsumi",
+            "char-nyamu",
+            "char-uika",
+            "char-umiri"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需丰川祥子、若叶睦、祐天寺若麦、三角初华、八幡海铃中至少 2 人同场。"
+        },
+        {
+          "id": "char-nyamu-weapon",
+          "characterId": "char-nyamu",
+          "title": "紫晶魔镜与聚光假面",
+          "rank": "角色专属",
+          "description": "追击60%→75%、每整轮追击上限3→4；友方焦点触发追击额外回+4专注。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nyamu-relic-mirror",
+            "summary": "浮空银框紫晶镜 · Amoris焦距片"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-nyamu-love",
+          "characterId": "char-nyamu",
+          "title": "只拍你一人的镜头",
+          "rank": "角色专属",
+          "description": "玩家为焦点时终伤+10%、每回合初+6 MP/+6专注；玩家触发追击获70%护盾(每轮1次)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nyamu-love-charm",
+            "summary": "紫晶猫耳镜头吊坠"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-nyamu-sakiko",
+          "characterId": "char-sakiko",
+          "title": "焦点与绝对主奏",
+          "rank": "角色专属",
+          "description": "祥子为友方焦点且读条中时，受盾承伤或推进读条触发1次掩护镜光追击并回祥子+8 MP(每轮1次)。（char-nyamu, char-sakiko）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nyamu-sakiko-lens",
+            "summary": "金边五线谱滤镜"
+          },
+          "participants": [
+            "char-nyamu",
+            "char-sakiko"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需祐天寺若麦、丰川祥子中至少 2 人同场。"
+        },
+        {
+          "id": "char-nyamu-mutsumi",
+          "characterId": "char-nyamu",
+          "title": "撕下假面后的镜头",
+          "rank": "角色专属",
+          "description": "睦态分担触发60%抓拍追击；墨提斯必杀对单斩杀/破盾双方各回+8专注(每轮1次)。（char-nyamu, char-mutsumi）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nyamu-mutsumi-ribbon",
+            "summary": "紫翠双色镜头擦布"
+          },
+          "participants": [
+            "char-nyamu",
+            "char-mutsumi"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-sakiko",
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需祐天寺若麦、若叶睦中至少 2 人同场。"
+        },
+        {
+          "id": "char-nyamu-kana",
+          "characterId": "char-nyamu",
+          "title": "前辈的镜头感教学",
+          "rank": "角色专属",
+          "description": "若麦首次对敌焦点触发追击后，加奈攻该目标伤害+12%且双方各回+4专注(每轮1次)。（char-nyamu, char-oshi-kana）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nyamu-kana-clip",
+            "summary": "星形导演场记发夹"
+          },
+          "participants": [
+            "char-nyamu",
+            "char-oshi-kana"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-sakiko",
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需祐天寺若麦、有马加奈中至少 2 人同场。"
+        },
+        {
+          "id": "char-nyamu-avemujica",
+          "characterId": "char-nyamu",
+          "title": "假面舞台的顶级流量",
+          "rank": "角色专属",
+          "description": "同场≥2名乐队成员开战首回合自动给主攻最高乐队队友挂聚光焦点；必杀后乐队+10%暴击。（Ave Mujica 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nyamu-ave-ticket",
+            "summary": "Amoris 鎏金演出通行证"
+          },
+          "participants": [
+            "char-sakiko",
+            "char-mutsumi",
+            "char-nyamu",
+            "char-uika",
+            "char-umiri"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需丰川祥子、若叶睦、祐天寺若麦、三角初华、八幡海铃中至少 2 人同场。"
+        },
+        {
+          "id": "char-uika-weapon",
+          "characterId": "char-uika",
+          "title": "紫晶长弓与星夜谱签",
+          "rank": "角色专属",
+          "description": "射程常驻+1格；命中星蚀标靶暴伤+25%；03星轨锚定0 CD(每回合限1次免费)。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-uika-relic-bow",
+            "summary": "黑金紫晶长弓 · 星轨弦"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-uika-love",
+          "characterId": "char-uika",
+          "title": "只为你照亮的星空",
+          "rank": "角色专属",
+          "description": "玩家受星轨锚定或4格内时每回合各回6专注；玩家攻星蚀标靶伤害+15%(每轮1次)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-uika-love-pendant",
+            "summary": "金星双羽吊坠"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-sakiko-uika",
+          "characterId": "char-sakiko",
+          "title": "星夜下的共犯之约",
+          "rank": "角色专属",
+          "description": "祥子读条时初华施主动技回祥子+8 MP且当前咏唱+10%终伤；祥子落地回初华+10专注。（char-sakiko, char-uika）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sakiko-uika-star",
+            "summary": "金线星夜胸针"
+          },
+          "participants": [
+            "char-sakiko",
+            "char-uika"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需丰川祥子、三角初华中至少 2 人同场。"
+        },
+        {
+          "id": "char-uika-avemujica",
+          "characterId": "char-uika",
+          "title": "假面穹顶的守望者",
+          "rank": "角色专属",
+          "description": "同场≥2名乐队成员，初华必杀后额外为全队清除1个常规负面。（Ave Mujica 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-uika-ave-crest",
+            "summary": "Doloris 星夜假面胸饰"
+          },
+          "participants": [
+            "char-sakiko",
+            "char-mutsumi",
+            "char-nyamu",
+            "char-uika",
+            "char-umiri"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需丰川祥子、若叶睦、祐天寺若麦、三角初华、八幡海铃中至少 2 人同场。"
+        },
+        {
+          "id": "char-umiri-weapon",
+          "characterId": "char-umiri",
+          "title": "苍青长枪与守阵契约",
+          "rank": "角色专属",
+          "description": "每轮反击额度3→4次；反击倍率85%→110%物攻；必杀后获1T不可被硬控打断。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-umiri-relic-spear",
+            "summary": "苍青银锋长枪 · Timoris护环"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-umiri-love",
+          "characterId": "char-umiri",
+          "title": "永远为你守住的前线",
+          "rank": "角色专属",
+          "description": "海铃在玩家3格内时玩家免伤+12%；玩家受直击触发1次免费拦截反击(每轮1次)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-umiri-love-band",
+            "summary": "银蓝编织腕带"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-umiri-nyamu",
+          "characterId": "char-umiri",
+          "title": "冷面贝斯与吵闹鼓手",
+          "rank": "角色专属",
+          "description": "海铃反击命中敌方焦点时为若麦回+6专注，若麦下次追击失衡+6(每轮1次)。（char-umiri, char-nyamu）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-umiri-nyamu-pick",
+            "summary": "双色金属拨片"
+          },
+          "participants": [
+            "char-umiri",
+            "char-nyamu"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-sakiko",
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需八幡海铃、祐天寺若麦中至少 2 人同场。"
+        },
+        {
+          "id": "char-umiri-avemujica",
+          "characterId": "char-umiri",
+          "title": "绝不失守的舞台",
+          "rank": "角色专属",
+          "description": "同场≥2名乐队成员开战首回合自动展开2T冷锋警戒区。（Ave Mujica 5人）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-umiri-ave-pin",
+            "summary": "Timoris 银枪假面领针"
+          },
+          "participants": [
+            "char-sakiko",
+            "char-mutsumi",
+            "char-nyamu",
+            "char-uika",
+            "char-umiri"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需丰川祥子、若叶睦、祐天寺若麦、三角初华、八幡海铃中至少 2 人同场。"
+        },
+        {
+          "id": "char-nina-weapon",
+          "characterId": "char-nina",
+          "title": "赤红直意重剑与不肯低头的第一声",
+          "rank": "角色专属",
+          "description": "「灼刺」倍率45%→60%；03提前结算效率70%→90%，满5种DoT增伤+50%→+70%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nina-crimson-greatsword",
+            "summary": "赤红直意重剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-nina-love",
+          "characterId": "char-nina",
+          "title": "绝不吞下敷衍，也愿意对你笑的夜晚",
+          "rank": "角色专属",
+          "description": "玩家攻击带「灼刺」目标额外+12%终伤；仁菜为玩家挡下畏缩/敷衍类负面(每轮1次)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nina-scarf-pin",
+            "summary": "赤红微光别针"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-momoka-weapon",
+          "characterId": "char-momoka",
+          "title": "银灰雕花长剑与重新拨响的弦音",
+          "rank": "角色专属",
+          "description": "「弦颤」传导次数上限2→3；复制扩散持续1T→2T，暴击+20%→+28%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-momoka-silver-sword",
+            "summary": "银灰雕花单手长剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-momoka-love",
+          "characterId": "char-momoka",
+          "title": "先吃饭吧，剩下的路一起走",
+          "rank": "角色专属",
+          "description": "与玩家距离≤3格时双方每回合初自回8%HP与+5专注；传导优先锁定玩家攻击目标。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-momoka-pick-charm",
+            "summary": "磨圆边角的旧拨片吊坠"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-subaru-weapon",
+          "characterId": "char-subaru",
+          "title": "双持精致细剑与不愿当调停者的锋芒",
+          "rank": "角色专属",
+          "description": "「蚀锋」倍率42%→55%；延长上限3T→4T，绕侧/背命中额外偷取+6 MP。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-subaru-twin-rapiers",
+            "summary": "双持精致细剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-subaru-love",
+          "characterId": "char-subaru",
+          "title": "拐进小巷后只给你看的那张脸",
+          "rank": "角色专属",
+          "description": "与玩家夹击同一敌人时双方闪避+15%且自动延长目标1种DoT(+1T，每轮1次)。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-subaru-alley-ring",
+            "summary": "银色细环发扣"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-tomo-weapon",
+          "characterId": "char-tomo",
+          "title": "便携魔导键盘与零误差冰霜音域",
+          "rank": "角色专属",
+          "description": "「霜蚀音域」上限1→2处；音域内DoT终伤+25%→+38%，跳伤回蓝上限12→18。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomo-frost-keyboard",
+            "summary": "便携冰晶魔导键盘"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-tomo-love",
+          "characterId": "char-tomo",
+          "title": "慢了半拍的纠偏与不再怀疑的诚意",
+          "rank": "角色专属",
+          "description": "玩家站在「霜蚀音域」内每回合初获+6 MP与15%冰盾；智优先清玩家身上的负面。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomo-metronome-key",
+            "summary": "冰蓝节拍琴键吊坠"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-rupa-weapon",
+          "characterId": "char-rupa",
+          "title": "金叶纹大盾与温暖有界的守护",
+          "rank": "角色专属",
+          "description": "「震裂」倍率38%→52%；「界线震盾」岩盾45%→65%，回血增幅上限+50%→+75%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rupa-golden-shield",
+            "summary": "金叶纹单手斧与大盾"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-rupa-love",
+          "characterId": "char-rupa",
+          "title": "一杯暖身姜汁与不必再逞强的深夜",
+          "rank": "角色专属",
+          "description": "玩家HP≤65%时RUPA自动补发35%岩盾与+20%HP治疗(每场1次)；双方攻击震裂目标回血+15%。（真实恋人关系（无等级门槛））",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rupa-ginger-cup",
+            "summary": "绘着金叶的陶制暖杯"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "coop-togenashi-dot-symphony",
+          "characterId": "char-nina",
+          "title": "五色棘刺 · 不被吞咽的五重余震",
+          "rank": "角色专属",
+          "description": "同场≥3名刺刺成员时，开局敌方核心自动挂随机1种DoT(2T)；目标同时存在≥4种DoT时全队对其终伤+15%。（char-nina, char-momoka, char-subaru, char-tomo, char-rupa（≥3人同场））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-togenashi-emblem",
+            "summary": "赤黑棘刺五芒乐队徽"
+          },
+          "participants": [
+            "char-nina",
+            "char-momoka",
+            "char-subaru",
+            "char-tomo",
+            "char-rupa"
+          ],
+          "minParticipants": 3,
+          "groupProof": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由任一达标成员成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、河原木桃香、安和昴、海老塚智、RUPA中至少 3 人同场。"
+        },
+        {
+          "id": "band-nina-voice",
+          "characterId": "char-nina",
+          "title": "不肯拐弯的第一个音符",
+          "rank": "角色专属",
+          "description": "作为刺刺主唱/破局者：与≥2名刺刺成员同场时，「灼刺」初始持续+1T(至3T)且必杀引爆效率+10%。（char-nina + 刺刺团员≥2）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-nina-band-badge",
+            "summary": "赤红竖指乐队铭章"
+          },
+          "participants": [
+            "char-nina",
+            "char-momoka",
+            "char-subaru",
+            "char-tomo",
+            "char-rupa"
+          ],
+          "minParticipants": 3,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、河原木桃香、安和昴、海老塚智、RUPA中至少 3 人同场。"
+        },
+        {
+          "id": "band-momoka-road",
+          "characterId": "char-momoka",
+          "title": "不再退缩的街头第一排",
+          "rank": "角色专属",
+          "description": "与≥2名刺刺成员同场时，「弦颤」传导距离2→3格，每回合首次传导额外回+4专注。（char-momoka + 刺刺团员≥2）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-momoka-band-strap",
+            "summary": "旧皮吉他背带扣"
+          },
+          "participants": [
+            "char-nina",
+            "char-momoka",
+            "char-subaru",
+            "char-tomo",
+            "char-rupa"
+          ],
+          "minParticipants": 3,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、河原木桃香、安和昴、海老塚智、RUPA中至少 3 人同场。"
+        },
+        {
+          "id": "band-subaru-stage",
+          "characterId": "char-subaru",
+          "title": "不必迎合任何人的鼓点与刀光",
+          "rank": "角色专属",
+          "description": "与≥2名刺刺成员同场时，自身绕后成功可为全队最高攻友方提供+8%暴击(1T)。（char-subaru + 刺刺团员≥2）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-subaru-band-pin",
+            "summary": "双星裂痕胸针"
+          },
+          "participants": [
+            "char-nina",
+            "char-momoka",
+            "char-subaru",
+            "char-tomo",
+            "char-rupa"
+          ],
+          "minParticipants": 3,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、河原木桃香、安和昴、海老塚智、RUPA中至少 3 人同场。"
+        },
+        {
+          "id": "band-tomo-chord",
+          "characterId": "char-tomo",
+          "title": "挑剔到最后一拍的绝对音准",
+          "rank": "角色专属",
+          "description": "与≥2名刺刺成员同场时，「霜蚀音域」范围内刺刺成员全属性技能MP消耗-15%。（char-tomo + 刺刺团员≥2）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomo-band-tuner",
+            "summary": "银蓝音叉发夹"
+          },
+          "participants": [
+            "char-nina",
+            "char-momoka",
+            "char-subaru",
+            "char-tomo",
+            "char-rupa"
+          ],
+          "minParticipants": 3,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、河原木桃香、安和昴、海老塚智、RUPA中至少 3 人同场。"
+        },
+        {
+          "id": "band-rupa-hearth",
+          "characterId": "char-rupa",
+          "title": "守住每个人的饭点与底线",
+          "rank": "角色专属",
+          "description": "与≥2名刺刺成员同场时，全队开局自带20%金叶岩盾且异常抵抗+15%。（char-rupa + 刺刺团员≥2）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-rupa-band-apron",
+            "summary": "金叶刺绣护腕巾"
+          },
+          "participants": [
+            "char-nina",
+            "char-momoka",
+            "char-subaru",
+            "char-tomo",
+            "char-rupa"
+          ],
+          "minParticipants": 3,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、河原木桃香、安和昴、海老塚智、RUPA中至少 3 人同场。"
+        },
+        {
+          "id": "duo-nina-momoka",
+          "characterId": "char-nina",
+          "title": "街头雨夜的第一声和鸣",
+          "rank": "角色专属",
+          "description": "仁菜与桃香同场：桃香传导「弦颤」后，仁菜下一次引爆技能伤害+18%且不耗专注。（主归属 char-nina｜参与者 char-momoka）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-nina-momoka",
+            "summary": "雨夜双色拨片扣"
+          },
+          "participants": [
+            "char-nina",
+            "char-momoka"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、河原木桃香中至少 2 人同场。"
+        },
+        {
+          "id": "duo-tomo-rupa",
+          "characterId": "char-tomo",
+          "title": "冰蓝琴键与温热姜汁的合奏室",
+          "rank": "角色专属",
+          "description": "智与RUPA同场：RUPA护盾存在期间站在智音域内每回合回8%HP，智额外获+4 MP。（主归属 char-tomo｜参与者 char-rupa）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-tomo-rupa",
+            "summary": "同住钥匙金叶铃"
+          },
+          "participants": [
+            "char-tomo",
+            "char-rupa"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需海老塚智、RUPA中至少 2 人同场。"
+        },
+        {
+          "id": "duo-nina-subaru",
+          "characterId": "char-nina",
+          "title": "炸毛直球与笑面顶刺的互拆",
+          "rank": "角色专属",
+          "description": "仁菜与昴同场：昴延长目标DoT时自动帮仁菜刷新「灼刺」至2T；仁菜引爆时昴获+6专注。（主归属 char-nina｜参与者 char-subaru）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-nina-subaru",
+            "summary": "红紫交织腕带"
+          },
+          "participants": [
+            "char-nina",
+            "char-subaru"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、安和昴中至少 2 人同场。"
+        },
+        {
+          "id": "duo-momoka-rupa",
+          "characterId": "char-momoka",
+          "title": "年长组不用说出口的默契托底",
+          "rank": "角色专属",
+          "description": "桃香与RUPA同场：双方距离≤3格时受击减伤+12%，RUPA治疗时桃香传导上限+1。（主归属 char-momoka｜参与者 char-rupa）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-momoka-rupa",
+            "summary": "铜色开瓶器挂坠"
+          },
+          "participants": [
+            "char-momoka",
+            "char-rupa"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需河原木桃香、RUPA中至少 2 人同场。"
+        },
+        {
+          "id": "duo-subaru-tomo",
+          "characterId": "char-subaru",
+          "title": "笑脸吐槽与冷脸纠偏的直球对撞",
+          "rank": "角色专属",
+          "description": "昴与智同场：处于音域内的敌人受昴「蚀锋」穿防提升至30%，智对其暴击+12%。（主归属 char-subaru｜参与者 char-tomo）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-subaru-tomo",
+            "summary": "双色节拍耳夹"
+          },
+          "participants": [
+            "char-subaru",
+            "char-tomo"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需安和昴、海老塚智中至少 2 人同场。"
+        },
+        {
+          "id": "duo-nina-tomo",
+          "characterId": "char-nina",
+          "title": "不肯低头与绝不将就的正面碰撞",
+          "rank": "角色专属",
+          "description": "仁菜与智同场：仁菜在智音域内攻击目标时，目标身上「霜蚀」额外跳伤1次(60%)。（主归属 char-nina｜参与者 char-tomo）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-nina-tomo",
+            "summary": "赤蓝双弦音标"
+          },
+          "participants": [
+            "char-nina",
+            "char-tomo"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、海老塚智中至少 2 人同场。"
+        },
+        {
+          "id": "cross-nina-hitori",
+          "characterId": "char-nina",
+          "title": "两种不合群的声音，同样震耳欲聋",
+          "rank": "角色专属",
+          "description": "仁菜与后藤一里同场：一里BPM≥40时仁菜终伤+15%；仁菜引爆DoT为一里额外回+10 BPM。（主归属 char-nina｜参与者 char-hitori（孤独摇滚））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-nina-hitori",
+            "summary": "红粉拨片交换盒"
+          },
+          "participants": [
+            "char-nina",
+            "char-hitori"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需井芹仁菜、后藤一里中至少 2 人同场。"
+        },
+        {
+          "id": "cross-momoka-kikuri",
+          "characterId": "char-momoka",
+          "title": "落魄前辈组的廉价罐啤与自由节拍",
+          "rank": "角色专属",
+          "description": "桃香与广井菊理同场：双方攻击带异常/DoT敌人时各自暴击+15%，桃香每轮多传导1次。（主归属 char-momoka｜参与者 char-kikuri（孤独摇滚））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-momoka-kikuri",
+            "summary": "刻字铝罐拉环徽"
+          },
+          "participants": [
+            "char-momoka",
+            "char-kikuri"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需河原木桃香、广井菊理中至少 2 人同场。"
+        },
+        {
+          "id": "cross-tomo-pasan",
+          "characterId": "char-tomo",
+          "title": "绝对音准与调音台的零误差对话",
+          "rank": "角色专属",
+          "description": "智与PA小姐同场：「霜蚀音域」DoT易伤再+10%，PA小姐为智回复MP效率+25%。（主归属 char-tomo｜参与者 char-pa-san（孤独摇滚））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-tomo-pasan",
+            "summary": "紫冰双晶校准器"
+          },
+          "participants": [
+            "char-tomo",
+            "char-pa-san"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需海老塚智、PA小姐中至少 2 人同场。"
+        },
+        {
+          "id": "char-kirito-weapon",
+          "characterId": "char-kirito",
+          "title": "黑铁试作剑与第二条退路",
+          "rank": "角色专属",
+          "description": "「第二退路」上限1→2；实测样本暴击+18%→+25%；必杀破韧后额外返还15专注。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-kirito-iron-blade",
+            "summary": "黑铁实测单手剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-kirito-bond",
+          "characterId": "char-kirito",
+          "title": "草坡边不再独自折返的背影",
+          "rank": "角色专属",
+          "description": "与男主同场时：两人互相共享「实测样本」加成，男主触发险情时桐人03切步无视CD援助1次(每场1)。（固定男主独立挚友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-kirito-bread-charm",
+            "summary": "草坡分享的半块干面包护符"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-klein-weapon",
+          "characterId": "char-klein",
+          "title": "红头巾与不散场的野太刀",
+          "rank": "角色专属",
+          "description": "「同伴先于冲级」分担减伤提升至30%；03换位护盾由35%→50%，反击次数+1。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-klein-red-katana",
+            "summary": "红带粗锻野太刀"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-klein-bond",
+          "characterId": "char-klein",
+          "title": "凉掉的现实披萨与酒馆圆桌",
+          "rank": "角色专属",
+          "description": "与男主同场时：克莱因与男主距离≤3格即视为触发「并肩热浪」，双方每场首次濒死获35%火盾。（固定男主独立挚友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-klein-pizza-ticket",
+            "summary": "欠一顿热披萨的酒馆兑换券"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-agil-weapon",
+          "characterId": "char-agil",
+          "title": "商业街的第一杆公平秤",
+          "rank": "角色专属",
+          "description": "「明账估价」全队物伤+14%→+20%；破盾效率+45%→+65%，商行红利返蓝+4。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-agil-scale-axe",
+            "summary": "精算铜秤双刃战斧"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-agil-bond",
+          "characterId": "char-agil",
+          "title": "关灯核账后的那盏夜灯",
+          "rank": "角色专属",
+          "description": "与男主同场时：艾基尔战后补给药水消耗减半；男主攻击「明账估价」目标额外回+6 MP。（固定男主独立商友/前辈线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-agil-ledger-seal",
+            "summary": "商业街长期赊账信用印"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-diabel-weapon",
+          "characterId": "char-diabel",
+          "title": "蓝银骑士剑与第一声整队",
+          "rank": "角色专属",
+          "description": "「前线令旗」上限1→2；令旗双防光环+15%→+22%，行动排程额外+5%终伤。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-diabel-banner-sword",
+            "summary": "蓝银指挥骑士剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-diabel-bond",
+          "characterId": "char-diabel",
+          "title": "空台阶上不用修饰的演讲稿",
+          "rank": "角色专属",
+          "description": "与男主同场时：男主响应「行动排程」时双方各回+6专注，令旗2格内男主受控时间-1T。（固定男主独立战友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-diabel-draft-notes",
+            "summary": "折角涂改的演讲草稿"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-kibaou-weapon",
+          "characterId": "char-kibaou",
+          "title": "公允价目牌与破壁阔剑",
+          "rank": "角色专属",
+          "description": "「摊牌质询」物防削减-18%→-25%，剥离增益数1→2，反震失衡+10→+16。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-kibaou-fair-blade",
+            "summary": "公允铭文重阔剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-kibaou-bond",
+          "characterId": "char-kibaou",
+          "title": "闷声改口后的那杯麦酒",
+          "rank": "角色专属",
+          "description": "与男主同场时：牙王嘲讽期间男主对被质询目标暴击+18%；男主替牙王补防时牙王回+10专注。（固定男主独立宿敌化友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-kibaou-ale-mug",
+            "summary": "磕掉一角的公平麦酒杯"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-heathcliff-weapon",
+          "characterId": "char-heathcliff",
+          "title": "试作十字盾与凡人剑理",
+          "rank": "角色专属",
+          "description": "正面格挡减伤22%→30%，「观察格挡」反击伤害80%→115%且附+12失衡。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-heathcliff-cross-shield",
+            "summary": "红白纹章试作十字盾"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-heathcliff-bond",
+          "characterId": "char-heathcliff",
+          "title": "铁匠铺炉火与平等对弈",
+          "rank": "角色专属",
+          "description": "与男主同场时：希兹克利夫格挡成功时同步给予男主1次「观察样本」(下击必中+15%终伤)。（固定男主独立对弈知己线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-heathcliff-ember-piece",
+            "summary": "炉火余烬黑曜棋子"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-keita-weapon",
+          "characterId": "char-keita",
+          "title": "黑猫账本与白蜡长棍",
+          "rank": "角色专属",
+          "description": "「点名连线」上限2→3人；公共备用金回蓝+6→+10，护盾由15%→25%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-keita-ledger-staff",
+            "summary": "黑猫木雕账本长棍"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-keita-bond",
+          "characterId": "char-keita",
+          "title": "分装五份的零钱与平安夜",
+          "rank": "角色专属",
+          "description": "与男主同场时：男主自动免费纳入「点名连线」不占名额，连线内受控时启太立即清1负面。（固定男主独立挚友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-keita-five-pouch",
+            "summary": "五格帆布住宿零钱袋"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-tetsuo-weapon",
+          "characterId": "char-tetsuo",
+          "title": "实心铆钉锤与稳脚扎根",
+          "rank": "角色专属",
+          "description": "原地未移物防+22%→+30%，「搭手顶上」岩盾45%→65%且反震+18失衡。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tetsuo-rivet-mace",
+            "summary": "实心铆钉铁包锤"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-tetsuo-bond",
+          "characterId": "char-tetsuo",
+          "title": "半车木料与不用独自守夜的门闩",
+          "rank": "角色专属",
+          "description": "与男主同场时：铁雄在男主2格内时男主免疫击退且物防+12%，铁雄代承伤后自身回12%HP。（固定男主独立挚友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tetsuo-hemp-wrap",
+            "summary": "防滑麻绳搬运护腕"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-sasamaru-weapon",
+          "characterId": "char-sasamaru",
+          "title": "刻度轻枪与零误差控距",
+          "rank": "角色专属",
+          "description": "2格精准带终伤+20%→+28%，「标距刺击」倍率65%→90%且附2T减速。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sasamaru-vernier-spear",
+            "summary": "刻度游标轻长枪"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-sasamaru-bond",
+          "characterId": "char-sasamaru",
+          "title": "标红说明书与说出口的那一枪",
+          "rank": "角色专属",
+          "description": "与男主同场时：男主使用任意恢复/增益技时笹丸同步获+6专注，且双方2格内夹击+15%破韧。（固定男主独立挚友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sasamaru-red-manual",
+            "summary": "红笔批注的药水说明书"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-ducker-weapon",
+          "characterId": "char-ducker",
+          "title": "双刃勘探匕与归队哨",
+          "rank": "角色专属",
+          "description": "「探险标险」上限2→3枚；友方踩过标险额外回15%HP与+4 MP。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-ducker-scout-daggers",
+            "summary": "双刃勘察短匕"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-ducker-bond",
+          "characterId": "char-ducker",
+          "title": "忍住没碰的盲盒与差价本",
+          "rank": "角色专属",
+          "description": "与男主同场时：男主拾取/踩过「探险标险」额外获得1T闪避+15%，达卡绕后暴击+12%。（固定男主独立挚友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-ducker-sealed-ledger",
+            "summary": "贴着封条的差价记事本"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-tomoya-weapon",
+          "characterId": "char-tomoya",
+          "title": "零号白纸企划与分镜魔导书",
+          "rank": "角色专属",
+          "description": "「主角聚光」同时可覆盖2名友方，减CD次数2→3次，回蓝+8→+12。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomoya-pitch-book",
+            "summary": "白纸企划原案魔导书"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-tomoya-bond",
+          "characterId": "char-tomoya",
+          "title": "尊重每个人节奏的第一场合作",
+          "rank": "角色专属",
+          "description": "与男主同场时：男主作为「主角聚光」目标时全伤额外+10%，伦也释放调度技后自身获30%光盾。（固定男主独立搭档线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-tomoya-sticky-folder",
+            "summary": "贴满便利贴的跨界情报夹"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-iori-weapon",
+          "characterId": "char-iori",
+          "title": "红黑筹码杖与对等履约",
+          "rank": "角色专属",
+          "description": "「对等筹码」可置换至多2个增益，负面引爆上限+54%→+72%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-iori-chip-staff",
+            "summary": "红黑筹码晶纹短杖"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-iori-bond",
+          "characterId": "char-iori",
+          "title": "算盘之外留给同伴的余地",
+          "rank": "角色专属",
+          "description": "与男主同场时：伊织置换筹码后默认同步给予男主+12%增伤与+6 MP，男主攻击「成本透支」目标+12%暴击。（固定男主独立盟友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-iori-fair-contract",
+            "summary": "不把人当数字的对等契约"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-hachiman-weapon",
+          "characterId": "char-hachiman",
+          "title": "MAX咖啡终端与底线破局",
+          "rank": "角色专属",
+          "description": "「底线反制」倍率110%→145%且附2T易伤+15%；护盾由40%→55%。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-hachiman-max-terminal",
+            "summary": "MAX咖啡罐改制战术终端"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-hachiman-bond",
+          "characterId": "char-hachiman",
+          "title": "不用独自当恶人的第二种解法",
+          "rank": "角色专属",
+          "description": "与男主同场时：八幡开启「恶人诱饵」时男主立即获+10专注与15%破甲，且男主可替八幡分担20%反制承伤。（固定男主独立损友/知己线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-hachiman-sweet-can",
+            "summary": "拉环未丢的温热甜饮罐"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-saika-weapon",
+          "characterId": "char-saika",
+          "title": "缠带训练细剑与底线清风",
+          "rank": "角色专属",
+          "description": "「完美步法」闪避+25%→+35%，「清风连拍」追击倍率45%→65%且附+12失衡。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-saika-grip-rapier",
+            "summary": "网球握柄缠带细剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-saika-bond",
+          "characterId": "char-saika",
+          "title": "清晨木栅边的并肩挥剑",
+          "rank": "角色专属",
+          "description": "与男主同场时：两人每回合首次夹击同一目标必触发1次60%清风协攻，且双方移动+1(首回合)。（固定男主独立挚友/球友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-saika-drill-timer",
+            "summary": "清晨双人训练计时表"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-zaimokuza-weapon",
+          "characterId": "char-zaimokuza",
+          "title": "黑布阔刃与剑豪真意",
+          "rank": "角色专属",
+          "description": "「剑豪宣言」护盾40%→55%，「务实核验」双防+20%→+30%并附加每回合回10%HP。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-zaimokuza-true-blade",
+            "summary": "黑布缠柄“真·魔剑”阔刃"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-zaimokuza-bond",
+          "characterId": "char-zaimokuza",
+          "title": "被认真读完的设定草稿本",
+          "rank": "角色专属",
+          "description": "与男主同场时：材木座护卫男主后双方各获+10专注，男主击破被威吓敌人时材木座重置宣言护盾。（固定男主独立挚友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-zaimokuza-draft-book",
+            "summary": "翻皱的奇幻设定草稿本"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-hayato-weapon",
+          "characterId": "char-hayato",
+          "title": "白银手半剑与果断报位",
+          "rank": "角色专属",
+          "description": "「众望护幕」与被动上限+24%→+32%，「急救报位」护盾40%→55%且额外回15%HP。（requiresStory: true）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-hayato-silver-sword",
+            "summary": "白银礼仪手半剑"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-hayato-bond",
+          "characterId": "char-hayato",
+          "title": "卸下完美微笑的深夜真话",
+          "rank": "角色专属",
+          "description": "与男主同场时：叶山对男主释放「急救报位」时冷却-1且双方获2T+12%终伤；允许叶山把防线托付给男主。（固定男主独立挚友/平级战友线（非恋情））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-hayato-wrist-band",
+            "summary": "退场后卸下的深蓝护腕"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "coop-sao-vanguard-pact",
+          "characterId": "char-kirito",
+          "title": "起始之街先遣互助协定",
+          "rank": "角色专属",
+          "description": "同场≥2名SAO先遣男角色时：开局全队获+15%首回合护盾，破盾/破韧全队回+4专注。（char-kirito, char-klein, char-agil, char-diabel, char-kibaou, char-heathcliff（任选≥3人+男主））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sao-vanguard-badge",
+            "summary": "起始之街联防铜徽"
+          },
+          "withPlayer": true,
+          "participants": [
+            "char-kirito",
+            "char-klein",
+            "char-agil",
+            "char-diabel",
+            "char-kibaou",
+            "char-heathcliff"
+          ],
+          "minParticipants": 3,
+          "groupProof": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由任一达标成员成功施放技能或普攻，按场次与行动编号去重。 需桐人、克莱因、艾基尔、迪亚贝尔、牙王、希兹克利夫中至少 3 人同场。 需玩家共同出战。"
+        },
+        {
+          "id": "coop-blackcat-safe-return",
+          "characterId": "char-keita",
+          "title": "五份零钱与全员平安归队",
+          "rank": "角色专属",
+          "description": "同场≥2名黑猫男角色时：连线分摊上限提高至25%，全员异常抵抗+15%，战后回血+10%。（char-keita, char-tetsuo, char-sasamaru, char-ducker（≥2人+男主））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-blackcat-bell",
+            "summary": "平安夜归队铜铃"
+          },
+          "withPlayer": true,
+          "participants": [
+            "char-keita",
+            "char-tetsuo",
+            "char-sasamaru",
+            "char-ducker"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-kirito",
+          "groupProof": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由任一达标成员成功施放技能或普攻，按场次与行动编号去重。 需启太、铁雄、笹丸、达卡中至少 2 人同场。 需玩家共同出战。"
+        },
+        {
+          "id": "coop-sobu-saekano-table",
+          "characterId": "char-hachiman",
+          "title": "底线、企划与算盘的跨界圆桌",
+          "rank": "角色专属",
+          "description": "同场≥2名春物/路人男角色时：全队技能MP消耗-10%，每回合首次驱散/解控全队回+6专注。（char-hachiman, char-hayato, char-saika, char-zaimokuza, char-tomoya, char-iori（≥2人+男主））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-roundtable-note",
+            "summary": "跨界战术推演备忘录"
+          },
+          "withPlayer": true,
+          "participants": [
+            "char-hachiman",
+            "char-hayato",
+            "char-saika",
+            "char-zaimokuza",
+            "char-tomoya",
+            "char-iori"
+          ],
+          "minParticipants": 2,
+          "previousOwnerId": "char-kirito",
+          "groupProof": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由任一达标成员成功施放技能或普攻，按场次与行动编号去重。 需比企谷八幡、叶山隼人、户冢彩加、材木座义辉、安艺伦也、波岛伊织中至少 2 人同场。 需玩家共同出战。"
+        },
+        {
+          "id": "duo-kirito-klein",
+          "characterId": "char-kirito",
+          "title": "说好了不散伙，就真的一起打到前排",
+          "rank": "角色专属",
+          "description": "桐人与克莱因同场：克莱因触发「并肩热浪」时桐人同步获+10%暴击与+6专注。（主归属 char-kirito｜参与者 char-klein）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-kirito-klein",
+            "summary": "黑红交叉护腕带"
+          },
+          "participants": [
+            "char-kirito",
+            "char-klein"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需桐人、克莱因中至少 2 人同场。"
+        },
+        {
+          "id": "duo-kirito-agil",
+          "characterId": "char-kirito",
+          "title": "封测笔记与商业街明账的长期交换",
+          "rank": "角色专属",
+          "description": "桐人与艾基尔同场：桐人攻击「明账估价」目标时破韧+25%，艾基尔获得+10%减伤。（主归属 char-kirito｜参与者 char-agil）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-kirito-agil",
+            "summary": "钢印情报交换牌"
+          },
+          "participants": [
+            "char-kirito",
+            "char-agil"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需桐人、艾基尔中至少 2 人同场。"
+        },
+        {
+          "id": "duo-kirito-heathcliff",
+          "characterId": "char-kirito",
+          "title": "剑速与盾理的凡人切磋",
+          "rank": "角色专属",
+          "description": "桐人与希兹克利夫同场：桐人绕后命中后，希兹克利夫下次正面格挡反击伤害+20%。（主归属 char-kirito｜参与者 char-heathcliff）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-kirito-heathcliff",
+            "summary": "试作双剑纹铁徽"
+          },
+          "participants": [
+            "char-kirito",
+            "char-heathcliff"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需桐人、希兹克利夫中至少 2 人同场。"
+        },
+        {
+          "id": "duo-diabel-kibaou",
+          "characterId": "char-diabel",
+          "title": "台阶上吵完一架，还是把账本摊开",
+          "rank": "角色专属",
+          "description": "迪亚贝尔与牙王同场：令旗范围内牙王「摊牌质询」额外延长1T，迪亚贝尔双防+10%。（主归属 char-diabel｜参与者 char-kibaou）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-diabel-kibaou",
+            "summary": "蓝红双签公示牌"
+          },
+          "participants": [
+            "char-diabel",
+            "char-kibaou"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需迪亚贝尔、牙王中至少 2 人同场。"
+        },
+        {
+          "id": "duo-diabel-klein",
+          "characterId": "char-diabel",
+          "title": "前线排程与热情破冰的双核配合",
+          "rank": "角色专属",
+          "description": "迪亚贝尔与克莱因同场：克莱因使用换位掩护后，令旗2格内友方同步回+5专注。（主归属 char-diabel｜参与者 char-klein）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-diabel-klein",
+            "summary": "铜制集合哨"
+          },
+          "participants": [
+            "char-diabel",
+            "char-klein"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需迪亚贝尔、克莱因中至少 2 人同场。"
+        },
+        {
+          "id": "duo-keita-tetsuo",
+          "characterId": "char-keita",
+          "title": "一个算清五份账，一个扛起半车料",
+          "rank": "角色专属",
+          "description": "启太与铁雄同场：铁雄处于「稳脚扎根」时启太连线分摊减伤额外+10%。（主归属 char-keita｜参与者 char-tetsuo）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-keita-tetsuo",
+            "summary": "黑猫双结麻绳"
+          },
+          "participants": [
+            "char-keita",
+            "char-tetsuo"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需启太、铁雄中至少 2 人同场。"
+        },
+        {
+          "id": "duo-keita-sasamaru",
+          "characterId": "char-keita",
+          "title": "不会漏掉任何一条说明书的复盘搭档",
+          "rank": "角色专属",
+          "description": "启太与笹丸同场：启太释放恢复技时，笹丸2格精准带暴击+12%(1T)。（主归属 char-keita｜参与者 char-sasamaru）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-keita-sasamaru",
+            "summary": "双页药水清单"
+          },
+          "participants": [
+            "char-keita",
+            "char-sasamaru"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需启太、笹丸中至少 2 人同场。"
+        },
+        {
+          "id": "duo-sasamaru-ducker",
+          "characterId": "char-sasamaru",
+          "title": "踩刹车的人与探路的人",
+          "rank": "角色专属",
+          "description": "笹丸与达卡同场：敌方踩中达卡「探险标险」时，笹丸可免费补1次2格精准刺击(每轮1)。（主归属 char-sasamaru｜参与者 char-ducker）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-sasamaru-ducker",
+            "summary": "黄绿双色路标"
+          },
+          "participants": [
+            "char-sasamaru",
+            "char-ducker"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需笹丸、达卡中至少 2 人同场。"
+        },
+        {
+          "id": "duo-tetsuo-ducker",
+          "characterId": "char-tetsuo",
+          "title": "闷头干活的前排与嘴快心细的侦察",
+          "rank": "角色专属",
+          "description": "铁雄与达卡同场：达卡触发闪避后铁雄获20%岩盾，达卡对铁雄击退敌人+15%终伤。（主归属 char-tetsuo｜参与者 char-ducker）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-tetsuo-ducker",
+            "summary": "铁扣探险腰包"
+          },
+          "participants": [
+            "char-tetsuo",
+            "char-ducker"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需铁雄、达卡中至少 2 人同场。"
+        },
+        {
+          "id": "duo-hachiman-komachi",
+          "characterId": "char-hachiman",
+          "title": "不用你操心，但哥哥今天也没乱来",
+          "rank": "角色专属",
+          "description": "八幡与小町同场：小町HP≤70%时八幡闪避+20%并免费刷新03拉仇护盾(每场1次)。（主归属 char-hachiman｜参与者 char-komachi（春物））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-hachiman-komachi",
+            "summary": "小町编的深青幸运绳"
+          },
+          "participants": [
+            "char-hachiman",
+            "char-komachi"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需比企谷八幡、比企谷小町中至少 2 人同场。"
+        },
+        {
+          "id": "duo-hachiman-hayato",
+          "characterId": "char-hachiman",
+          "title": "最烦彼此的解法，偏偏最懂对方",
+          "rank": "角色专属",
+          "description": "八幡与叶山同场：叶山对八幡施放「急救报位」后双方均获+15%终伤与免控1T。（主归属 char-hachiman｜参与者 char-hayato）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-hachiman-hayato",
+            "summary": "黑白对折战术纸"
+          },
+          "participants": [
+            "char-hachiman",
+            "char-hayato"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需比企谷八幡、叶山隼人中至少 2 人同场。"
+        },
+        {
+          "id": "duo-hachiman-saika",
+          "characterId": "char-hachiman",
+          "title": "清晨网球场外的真心喘息",
+          "rank": "角色专属",
+          "description": "八幡与彩加同场：彩加触发「清风连拍」时八幡回+6专注，夹击暴击再+10%。（主归属 char-hachiman｜参与者 char-saika）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-hachiman-saika",
+            "summary": "白绿双色护腕"
+          },
+          "participants": [
+            "char-hachiman",
+            "char-saika"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需比企谷八幡、户冢彩加中至少 2 人同场。"
+        },
+        {
+          "id": "duo-hachiman-zaimokuza",
+          "characterId": "char-hachiman",
+          "title": "两个怪人的无声默契",
+          "rank": "角色专属",
+          "description": "八幡与材木座同场：材木座切入「务实核验」时八幡暗伤+18%(2T)并回+6 MP。（主归属 char-hachiman｜参与者 char-zaimokuza）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-hachiman-zaimokuza",
+            "summary": "写满批注的废稿纸"
+          },
+          "participants": [
+            "char-hachiman",
+            "char-zaimokuza"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需比企谷八幡、材木座义辉中至少 2 人同场。"
+        },
+        {
+          "id": "duo-hayato-saika",
+          "characterId": "char-hayato",
+          "title": "平等对练里不用装完美的时刻",
+          "rank": "角色专属",
+          "description": "叶山与彩加同场：双方开局移动+1，彩加闪避反刺后叶山同步获15%光盾。（主归属 char-hayato｜参与者 char-saika）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-hayato-saika",
+            "summary": "双线训练秒表"
+          },
+          "participants": [
+            "char-hayato",
+            "char-saika"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需叶山隼人、户冢彩加中至少 2 人同场。"
+        },
+        {
+          "id": "duo-tomoya-iori",
+          "characterId": "char-tomoya",
+          "title": "热血企划书与冷静供货单的拉锯",
+          "rank": "角色专属",
+          "description": "伦也与伊织同场：伊织置换筹码后，伦也「主角聚光」额外为目标+8 MP。（主归属 char-tomoya｜参与者 char-iori）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-tomoya-iori",
+            "summary": "双栏预算企划夹"
+          },
+          "participants": [
+            "char-tomoya",
+            "char-iori"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需安艺伦也、波岛伊织中至少 2 人同场。"
+        },
+        {
+          "id": "duo-iori-izumi",
+          "characterId": "char-iori",
+          "title": "算清全世界的账，只想护妹妹周全",
+          "rank": "角色专属",
+          "description": "伊织与出海同场：出海攻击带「成本透支」目标终伤+16%，伊织为出海套盾效率+25%。（主归属 char-iori｜参与者 char-izumi（路人女主））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-duo-iori-izumi",
+            "summary": "银边速写书签"
+          },
+          "participants": [
+            "char-iori",
+            "char-izumi"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需波岛伊织、波岛出海中至少 2 人同场。"
+        },
+        {
+          "id": "cross-kirito-hachiman",
+          "characterId": "char-kirito",
+          "title": "两种孤行者的底线交汇",
+          "rank": "角色专属",
+          "description": "桐人与八幡同场：两人各自独立触发「孤行闪避/底线反制」时，相互为对方回+8专注。（主归属 char-kirito（SAO）｜参与者 char-hachiman（春物））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-kirito-hachiman",
+            "summary": "灰黑双环定位牌"
+          },
+          "participants": [
+            "char-kirito",
+            "char-hachiman"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需桐人、比企谷八幡中至少 2 人同场。"
+        },
+        {
+          "id": "cross-agil-iori",
+          "characterId": "char-agil",
+          "title": "老练掌柜与精明少年的供货圆桌",
+          "rank": "角色专属",
+          "description": "艾基尔与伊织同场：双方技能破盾/剥益成功时全队共同回+6 MP。（主归属 char-agil（SAO）｜参与者 char-iori（路人女主））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-agil-iori",
+            "summary": "双印记交易契约"
+          },
+          "participants": [
+            "char-agil",
+            "char-iori"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需艾基尔、波岛伊织中至少 2 人同场。"
+        },
+        {
+          "id": "cross-diabel-hayato",
+          "characterId": "char-diabel",
+          "title": "想让所有人满意的领队们",
+          "rank": "角色专属",
+          "description": "迪亚贝尔与叶山同场：双方全队护盾与异常抵抗光环叠加+10%。（主归属 char-diabel（SAO）｜参与者 char-hayato（春物））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-diabel-hayato",
+            "summary": "银蓝双翼徽章"
+          },
+          "participants": [
+            "char-diabel",
+            "char-hayato"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需迪亚贝尔、叶山隼人中至少 2 人同场。"
+        },
+        {
+          "id": "cross-zaimokuza-ducker",
+          "characterId": "char-zaimokuza",
+          "title": "中二传说与差价账本的奇异合拍",
+          "rank": "角色专属",
+          "description": "材木座与达卡同场：达卡放置「探险标险」后材木座移动+1并刷新宣言护盾。（主归属 char-zaimokuza（春物）｜参与者 char-ducker（SAO））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-zaimokuza-ducker",
+            "summary": "手绘藏宝设定图"
+          },
+          "participants": [
+            "char-zaimokuza",
+            "char-ducker"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需材木座义辉、达卡中至少 2 人同场。"
+        },
+        {
+          "id": "cross-tomoya-hitori",
+          "characterId": "char-tomoya",
+          "title": "尊重创作者节奏的第一场观众",
+          "rank": "角色专属",
+          "description": "伦也与后藤一里同场：伦也给一里挂「主角聚光」时额外+15 BPM，不强迫组队。（主归属 char-tomoya（路人女主）｜参与者 char-hitori（孤独摇滚））",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-cross-tomoya-hitori",
+            "summary": "空白乐谱手账页"
+          },
+          "participants": [
+            "char-tomoya",
+            "char-hitori"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需安艺伦也、后藤一里中至少 2 人同场。"
+        },
+        {
+          "id": "char-asuna-weapon",
+          "characterId": "char-asuna",
+          "title": "记账本与第一柄好剑",
+          "rank": "角色专属",
+          "description": "requiresStory: true · 「空隙标定」破盾+12%→+20%；每回合首次 Switch 后亚丝娜与换位友方各回+6专注；必杀终伤+15%→+25%。 · Lv.30 / 阶段 3（中层推进后）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-asuna-relic-rapier",
+            "summary": "闪烁之光 · 细剑护手铭牌"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-asuna-love",
+          "characterId": "char-asuna",
+          "title": "四柯尔的奶油面包",
+          "rank": "角色专属",
+          "description": "真实恋人关系（平等自愿） · 玩家位于亚丝娜3格内时双方命中+10%/暴击+8%；亚丝娜触发闪避/换位后为玩家回+6专注。 · 无等级/阶段门槛",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-asuna-love-pin",
+            "summary": "白金细纹发夹"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-asuna-lisbeth",
+          "characterId": "char-asuna",
+          "title": "剑匠与细剑客的约定",
+          "rank": "角色专属",
+          "description": "同场时亚丝娜获「临时韧化」追加暴伤+12%；莉兹贝特破盾后为亚丝娜减主技1 CD(每场1次)。 · 本局真实结识并共同3胜后解锁",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-asuna-lisbeth-tag",
+            "summary": "双锤与细剑合金铭签"
+          },
+          "participants": [
+            "char-asuna",
+            "char-lisbeth"
+          ],
+          "minParticipants": 2,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需亚丝娜、莉兹贝特中至少 2 人同场。"
+        },
+        {
+          "id": "char-argo-weapon",
+          "characterId": "char-argo",
+          "title": "三道胡须与完全攻略册",
+          "rank": "角色专属",
+          "description": "requiresStory: true · 「悬赏核验」可揭示额外弱点并使全队击中回+4→+6专注；烟雾粉范围友方闪避+12%。 · Lv.30 / 阶段 3",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-argo-relic-ledger",
+            "summary": "磨损的封测皮面情报本"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-argo-love",
+          "characterId": "char-argo",
+          "title": "不收钱的最后一条提示",
+          "rank": "角色专属",
+          "description": "真实恋人关系（平等自愿） · 阿尔戈标记敌方后玩家首击享同样暴伤+18%；每场首次玩家濒危时阿尔戈自动抛送1次无消耗脱身步。 · 无等级/阶段门槛",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-argo-love-coin",
+            "summary": "刻有鼠印的旧银币"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-sachi-weapon",
+          "characterId": "char-sachi",
+          "title": "不再害怕的清晨钟声",
+          "rank": "角色专属",
+          "description": "requiresStory: true · 「守望微光」护盾60%→80%；「定心」持续时间1T→2T且额外提供+8%全抗性。 · Lv.30 / 阶段 3（非黑猫团悲剧线）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sachi-relic-charm",
+            "summary": "冰蓝玻璃小钟吊坠"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-sachi-love",
+          "characterId": "char-sachi",
+          "title": "长椅尽头的温热牛奶",
+          "rank": "角色专属",
+          "description": "真实恋人关系（平等自愿） · 幸处于距敌≥2格时与玩家互相每回合回+4专注；必杀额外为玩家提供1层抗硬控缓冲。 · 无等级/阶段门槛",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sachi-love-scarf",
+            "summary": "淡蓝细织小围巾"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-lisbeth-weapon",
+          "characterId": "char-lisbeth",
+          "title": "铁砧边不灭的炉火",
+          "rank": "角色专属",
+          "description": "requiresStory: true · 炉火余温开局1→2、上限3→4；「急修补钉」额外返还4 MP并强化破甲至20%。 · Lv.30 / 阶段 3",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-lisbeth-relic-hammer",
+            "summary": "精淬赤铁锻造徽印"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-lisbeth-love",
+          "characterId": "char-lisbeth",
+          "title": "烤肉面包抵账的夜晚",
+          "rank": "角色专属",
+          "description": "真实恋人关系（平等自愿） · 玩家受莉兹贝特「临时韧化」期间物伤+10%；莉兹贝特受击反震时玩家2格内回+5专注。 · 无等级/阶段门槛",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-lisbeth-love-ring",
+            "summary": "手敲素面赤铜戒"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-silica-weapon",
+          "characterId": "char-silica",
+          "title": "自己背起的小行李",
+          "rank": "角色专属",
+          "description": "requiresStory: true · 「同行信号」闪避与移速加成提升；「影缝协击」追击倍率250%→290%且必退安全格。 · Lv.30 / 阶段 3（独立成长线）",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-silica-relic-whistle",
+            "summary": "红丝带铜制同行哨"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-silica-trust",
+          "characterId": "char-silica",
+          "title": "蜂蜜面包与晴天约定",
+          "rank": "角色专属",
+          "description": "可靠伙伴信赖关系（非恋情） · 西莉卡与「同行信号」伙伴均获得范围伤-8%；面包分享额外提供1T「精神安定」。 · 无等级/阶段门槛",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-silica-trust-ribbon",
+            "summary": "酒红蝴蝶结平安结"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-sao-girls-bell",
+          "characterId": "char-asuna",
+          "title": "第一声钟后的各自选择",
+          "rank": "角色专属",
+          "description": "同场≥3名 SAO 女角时开战全员获+10专注与1T「稳阵」（全防+8%），每场限触发1次。 · 本局真实结识≥3人且共战后解锁",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-sao-firstbell-emblem",
+            "summary": "起始之街五色纪念章"
+          },
+          "participants": [
+            "char-asuna",
+            "char-argo",
+            "char-sachi",
+            "char-lisbeth",
+            "char-silica"
+          ],
+          "minParticipants": 3,
+          "groupProof": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由任一达标成员成功施放技能或普攻，按场次与行动编号去重。 需亚丝娜、阿尔戈、幸、莉兹贝特、西莉卡中至少 3 人同场。"
+        },
+        {
+          "id": "char-mana-weapon",
+          "characterId": "char-mana",
+          "title": "空一格的点心盒",
+          "rank": "角色专属",
+          "description": "真奈亲自挑选装点星杖的半环扣，用自己的方案将新烤的点心分送给巡夜队。 · 糖霜印拾取与送达回复量提高至 80% 魔攻，额外恢复 4 MP。 · Lv.30 · 阶段 3",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-mana-relic-star",
+            "summary": "双翼杖 · 半环星扣"
+          },
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-mana-friend",
+          "characterId": "char-mana",
+          "title": "不是代答的那一封",
+          "rank": "角色专属",
+          "description": "帮真奈找到安静写回信的位置。两封信分别由本人落款，不代替失散的伙伴作答。 · 每回合第一次分享触发时，真奈和接受分享的伙伴各额外回复 3 专注。 · 真实结识并共同 3 胜",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 3
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-mana-half-note",
+            "summary": "两张手写回信"
+          },
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-ryo-weapon",
+          "characterId": "char-ryo",
+          "title": "圣钟外廊的试音木与定制弓弦",
+          "description": "山田凉达到Lv.30、世界阶段≥3，结合圣钟旧教堂外廊木料听声与真实实战交付凭证完成。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-ryo-silver-string",
+            "summary": "定制银蓝弓弦"
+          },
+          "bookEntry": 2687,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-ikuyo-weapon",
+          "characterId": "char-ikuyo",
+          "title": "不再逃跑的聚光灯与第一声和弦",
+          "description": "喜多郁代达到Lv.30、世界阶段≥3，结合起始之街新人互助与一次不退缩的高压实战守护凭证完成（正文中直面曾想逃避的心理阴影并稳住全队防线）。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-ikuyo-treble-brooch",
+            "summary": "曜金高音谱号徽章"
+          },
+          "bookEntry": 2688,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-seika-weapon",
+          "characterId": "char-seika",
+          "title": "未曾熄灭的星门｜STARRY 的第十一盏灯",
+          "description": "伊地知星歌达到Lv.30、世界阶段≥3，结合起始之街商队护卫、圣钟旧教堂后门门闩联防与街角食摊热汤线索，完成一场高压力守线实战交付凭证与深夜交心剧情（严守游戏内无现成STARRY场地边界）。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-seika-starry-key",
+            "summary": "STARRY 复古黄铜钥匙扣"
+          },
+          "bookEntry": 2689,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-pa-san-weapon",
+          "characterId": "char-pa-san",
+          "title": "断电后的第一段试音｜没有线缆的声场",
+          "description": "PA小姐达到Lv.30、世界阶段≥3，结合巷口拍手听回声、圣钟旧教堂隔音动线整理与一场高压多蓄力强敌控场实战凭证完成（严禁编造本名、严守不造现代电子器材边界）。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-pa-san-amethyst-fader",
+            "summary": "刻痕紫晶备用推键"
+          },
+          "bookEntry": 2690,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-ryo-romance",
+          "characterId": "char-ryo",
+          "title": "焦边黑面包与第一段独奏低音",
+          "description": "独立玩家恋情线，不设等级、世界阶段、指定楼层或常规成长门槛；须符合角色实际年龄与自愿原则，完成真实协战（5胜、5次协同/协助）与深夜记谱坦露专属剧情。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-ryo-silver-clip",
+            "summary": "银色侧发夹"
+          },
+          "bookEntry": 2687,
+          "proofMode": "pair",
+          "withPlayer": true,
+          "proofHint": "玩家与本人之间的有效协助、治疗、代为承伤或协同攻击，每个行动只计一次。 需玩家共同出战。"
+        },
+        {
+          "id": "char-ikuyo-romance",
+          "characterId": "char-ikuyo",
+          "title": "卸下元气面具后的悄悄话",
+          "description": "独立玩家恋情线，不设等级、世界阶段、指定楼层或常规成长门槛；须符合角色实际年龄与自愿原则，完成真实协战（5胜、5次协同/协助）与承认自己也会害怕、却愿意牵手站上舞台的专属剧情。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-ikuyo-ribbon",
+            "summary": "淡红蝴蝶结丝带"
+          },
+          "bookEntry": 2688,
+          "proofMode": "pair",
+          "withPlayer": true,
+          "proofHint": "玩家与本人之间的有效协助、治疗、代为承伤或协同攻击，每个行动只计一次。 需玩家共同出战。"
+        },
+        {
+          "id": "char-seika-romance",
+          "characterId": "char-seika",
+          "title": "打烊后的星轨咖啡｜只为你留的吧台位",
+          "description": "独立玩家恋情线，不设等级、世界阶段、指定楼层或常规成长门槛；须双方实际、自愿确立恋情，完成真实协战（5胜、5次协同/协助）与打烊后并排喝完热咖啡、愿意把防线后背托付给彼此的专属剧情。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-seika-star-ribbon",
+            "summary": "暗红金纹星芒领结扣"
+          },
+          "bookEntry": 2689,
+          "proofMode": "pair",
+          "withPlayer": true,
+          "proofHint": "玩家与本人之间的有效协助、治疗、代为承伤或协同攻击，每个行动只计一次。 需玩家共同出战。"
+        },
+        {
+          "id": "char-pa-san-romance",
+          "characterId": "char-pa-san",
+          "title": "移离桌沿的热咖啡｜只有两个人能听清的安静",
+          "description": "独立玩家恋情线，不设等级、世界阶段、指定楼层或常规成长门槛；须双方实际、自愿确立恋情，完成真实协战（5胜、5次协同/协助）与静夜递出波形紫晶饰扣、坦言「把后背和节奏交给你这件事我做得到」的专属剧情。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 5
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 5
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-pa-san-waveform-charm",
+            "summary": "银纹波形紫晶链扣"
+          },
+          "bookEntry": 2690,
+          "proofMode": "pair",
+          "withPlayer": true,
+          "proofHint": "玩家与本人之间的有效协助、治疗、代为承伤或协同攻击，每个行动只计一次。 需玩家共同出战。"
+        },
+        {
+          "id": "char-eriri-weapon",
+          "characterId": "char-eriri",
+          "title": "酸雾湿壁的淬金画笔",
+          "description": "英梨梨在 F24 苍须酸雾湿壁与泉脉雷晶腔采风时画笔受损，与玩家协力击退 苍须泉鲵 与 泉脉晶寄虫、回收酸泉腺与脉晶核，将耐酸晶丝重新淬入画笔法杖，完成《浮游城生存手记》F24 实测地形速写。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-eriri-relic-brush",
+            "summary": "酸雾淬金画笔·写生匣"
+          },
+          "bookEntry": 2691,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-eriri-love",
+          "characterId": "char-eriri",
+          "title": "私藏的第一张原画",
+          "description": "以世界书日常微情境 【私下给出原画】 为核心锚点——一向嘴硬好胜、不肯让外人随意评价草稿的英梨梨，在真实并肩作战与彼此尊重的日常中卸下防备，亲手把压平四角、绝不给别人看的第一张原画递给玩家，双方自愿确认心意。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-eriri-love-ribbon",
+            "summary": "蓝缎发带·私藏第一张原画"
+          },
+          "bookEntry": 2692,
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-utaha-weapon",
+          "characterId": "char-utaha",
+          "title": "空树洞外的未完断章",
+          "description": "诗羽在 F26 苍吻空树洞与沉根缠枝林下搜集《浮游城生存手记》林下素材时陷入合围，与玩家协力斩断 沉根寄生蔓 并击退 苍吻潜林鳄，找回浸透冷墨的初稿残页并以苍吻潜林鳄喉甲与沉根韧须重铸钢笔与初稿匣。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-utaha-relic-fountain-pen",
+            "summary": "暗红蔷薇钢笔·浮游城初稿匣"
+          },
+          "bookEntry": 2693,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-utaha-love",
+          "characterId": "char-utaha",
+          "title": "留给你的空白页",
+          "description": "以世界书日常微情境 【深夜承认删稿】 为情感主线——习惯以毒舌与小说家审视视角作为安全距离的诗羽，在深夜灯下把《浮游城生存手记》之外那页删过三次、不敢把门留空的私人手记递给玩家，坦承自己并非永远从容，双方平等自愿地确认恋情。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-utaha-love-bookmark",
+            "summary": "留给你的空白书签"
+          },
+          "bookEntry": 2694,
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-megumi-weapon",
+          "characterId": "char-megumi",
+          "title": "浮根心岛的平淡回声",
+          "description": "加藤惠在 F22 浮根拟草心岛与红颈沼鹮觅汊核对采集路径时遭缠足突袭，与玩家并肩破除 浮根拟人草 根网、击退 红颈沼鹮，回收红颈沼鹮赤颈羽与心纤维，并完成《浮游城生存手记》F22 采集价格与安全退路校勘。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-megumi-relic-beret",
+            "summary": "纯白贝雷帽扣·浮根采价簿"
+          },
+          "bookEntry": 2695,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-megumi-love",
+          "characterId": "char-megumi",
+          "title": "这一次，先问过我吧",
+          "description": "以世界书微情境 【巡逻名单漏写她】 与 【深夜谈不愿回想的一天】 为核心情感主线——总是习惯先顾全大家、不被当作理所当然却也极少主动抱怨的加藤惠，在一次次被玩家平等询问与稳稳看见的冒险里，终于笑着把两只错开杯口的热茶推向玩家，认真确认彼此的心意。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-megumi-love-notebook",
+            "summary": "留给你的那只热茶杯"
+          },
+          "bookEntry": 2696,
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-izumi-weapon",
+          "characterId": "char-izumi",
+          "title": "双流苏星花的初版绘卷",
+          "description": "出海为了不总依赖前辈的现成画材，与玩家结伴前往花林遗迹采集绯樱、芽青、鎏金三色矿粉并击退偷窃画囊的雾林魔物，最终亲手系上红绿双流苏，完成初版星花绘卷轴。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-izumi-relic-scroll",
+            "summary": "双流苏星花初版绘卷轴"
+          },
+          "bookEntry": 2697,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-izumi-love",
+          "characterId": "char-izumi",
+          "title": "别在鬓角的五瓣樱花",
+          "description": "在一次并肩通关后的傍晚画摊，出海鼓起勇气把画满两人冒险小插图的纪念折页递给玩家，玩家为她挑了一枚精致的五瓣樱花发夹别在鬓角，约定无论在浮游城还是回到现实都要继续一起画完未来的故事。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-izumi-love-hairclip",
+            "summary": "五瓣樱花发夹"
+          },
+          "bookEntry": 2698,
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
+        },
+        {
+          "id": "char-michiru-weapon",
+          "characterId": "char-michiru",
+          "title": "即兴电弧的紫晶拨片",
+          "description": "美智留在雷鸣回廊听见共振雷晶发出的奇妙节奏，拉着玩家冲进峡谷迎战蓄力狂雷魔像，用即兴穿阵打断敌方重蓄并采回紫晶共振核，打磨成挂在刃柄上的 icy tail 紫晶拨片护符。",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": false,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-michiru-relic-pick",
+            "summary": "icy tail 紫晶拨片护符"
+          },
+          "bookEntry": 2699,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。"
+        },
+        {
+          "id": "char-michiru-love",
+          "characterId": "char-michiru",
+          "title": "同频加速的双色护腕",
+          "description": "在一次街头即兴弹唱与实战演练后，美智留罕见地收起玩笑，认真地把亲手缝上蓝紫电波纹样的成对护腕系在玩家腕间——「这次可不是气氛组哦，往后每一拍都要跟你一起跑在最前面！」",
+          "rank": "角色专属",
+          "requiresStory": true,
+          "independentRomance": true,
+          "objectives": [
+            {
+              "id": "并肩胜利",
+              "kind": "battle-wins",
+              "count": 1
+            },
+            {
+              "id": "实战凭证",
+              "kind": "character-proof",
+              "count": 1
+            }
+          ],
+          "reward": {
+            "itemId": "artifact-michiru-love-wristband",
+            "summary": "蓝紫波形双色护腕"
+          },
+          "bookEntry": 2700,
+          "withPlayer": true,
+          "proofMode": "skill",
+          "proofHint": "胜利前由本人成功施放技能或普攻，按场次与行动编号去重。 需玩家共同出战。"
         }
       ]
     }

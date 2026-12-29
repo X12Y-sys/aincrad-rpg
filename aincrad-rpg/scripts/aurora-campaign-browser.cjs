@@ -1,0 +1,82 @@
+// Uses the RP-Hub template service and the shipped campaign module in a disposable browser profile.
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const url=process.env.AINCRAD_URL||'http://127.0.0.1:8765',fail=[]
+;(async()=>{
+const b=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,headless:true})
+try{
+const p=await b.newPage({viewport:{width:1360,height:875},reducedMotion:'reduce'})
+p.setDefaultTimeout(6000)
+p.on('pageerror',e=>{fail.push(e.message);console.log('PAGE',e.stack?.slice(0,420))})
+p.on('response',e=>{if(e.status()>=400&&!e.url().includes('favicon'))fail.push(e.status()+e.url().slice(-128))})
+p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,120))})
+const shot=tag=>p.screenshot({path:(process.env.AURORA_SHOTS||'.')+'/ar-party-'+tag+'.png',animations:'disabled'})
+await p.route('**/isolated-roster',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><main id="app"></main><style>body{background:#211e29}</style>'}))
+try{
+await p.goto(url+'/isolated-roster')
+for(const name of ['built-in-content','core-utils','api-utils','data-services'])await p.addScriptTag({url:url+'/assets/js/'+name+'.js'})
+const file=require('node:path').resolve(__dirname,'../../../本地测试/AINCRAD-local.json')
+const {id,name,variableSchema,initialVariableState}=JSON.parse(require('node:fs').readFileSync(file,'utf8')).data.uiTemplates[0]
+await p.evaluate(async template=>{
+ const hero=await (await fetch('/runtime/data-schemas/characters.json')).json()
+ const roster=Object.keys(hero.characters).filter(k=>hero.characters[k].combatEnabled)
+ const rel=Object.fromEntries(roster.map(k=>[k,{level:49,met:true}]))
+ const state={...template.initialVariableState,relationship_records:rel,world_stage:'阶段四',player_quests:[],player_inventory:{},player_level:49,character_artifact_unlocks:{},character_artifact_claims:{}}
+ const t={...template,enabled:true,variableState:structuredClone(state)}
+ document.querySelector('#app').__vue_app__={}
+ window.trainingDemo={currentCharacter:{uuid:'preview-only',uiTemplates:[t]},isConversationBusy:false,currentStoryBranch:{id:'local'},chatHistory:[]}
+ const {mount}=await import('/runtime/bridge/campaign.js')
+ await mount(trainingDemo)
+},{id,name,variableSchema,initialVariableState})
+const click=name=>p.getByRole('button',{name,exact:true}).first().click()
+await click('队伍与训练')
+await click('角色任务')
+await p.waitForSelector('.task-card')
+assert.equal(await p.locator('.task-card').count(),6)
+assert((await p.innerText('#campaign')).includes('202 项任务'))
+await click('下一页')
+assert((await p.innerText('#campaign')).includes('第 2 /'))
+const search=p.getByRole('searchbox',{name:'查找角色任务'})
+await search.fill('亚丝娜')
+await p.waitForTimeout(170)
+await shot('tasks')
+assert(await p.getByText('记账本与第一柄好剑',{exact:true}).count())
+await search.fill('不应存在的角色名')
+assert.equal(await p.locator('.task-card').count(),0)
+await search.fill('记账本')
+await click('接取 · 记账本与第一柄好剑')
+await p.waitForSelector('.task-card .flag[data-phase=active]')
+assert.equal(await p.evaluate(()=>trainingDemo.currentCharacter.uiTemplates[0].variableState.player_quests[0].id),'char-asuna-weapon')
+await p.getByRole('combobox',{name:'任务进度'}).selectOption('active')
+await click('返回队伍')
+await click('已学技能装卸')
+await p.getByRole('combobox',{name:'装卸技能的角色'}).selectOption('char-silica')
+await shot('equip')
+const first=p.locator('.gear-card button').first()
+await first.click()
+await p.waitForFunction(()=>document.querySelector('.gear-card button')?.textContent==='装备')
+await p.locator('.gear-card button').first().click()
+await p.waitForFunction(()=>document.querySelector('.gear-card button')?.textContent==='卸下')
+await click('返回队伍')
+await click('正式战棋 · 黎明草海')
+await p.waitForSelector('.crew button')
+assert.equal(await p.locator('.crew button').count(),67)
+for(const id of ['asuna','silica','lisbeth','sachi','argo','tomori','soyo','mutsumi','nyamu','uika','hina-ebina','pa-san','michiru','oshi-miyako'])await p.locator('.crew [data-member=char-'+id+']').click()
+assert.equal(await p.locator('.crew [aria-pressed=true]').count(),14)
+await p.locator('.row input[type=search]').fill('亚丝娜')
+assert.equal(await p.locator('.crew button:visible').count(),1)
+await p.locator('.row input[type=search]').fill('')
+await p.locator('#campaign').evaluate(el=>el.scrollTop=0)
+await shot('crew')
+await click('确认出战')
+await p.waitForSelector('#game')
+await p.waitForTimeout(650)
+await shot('battle')
+await click('关闭正式战棋')
+assert.equal(await p.locator('#game').count(),0)
+assert.deepEqual(fail,[])
+console.log('PASS RP-Hub · 202 tasks · accept · equip/unequip · 67 party choices · 14-person tactical start')
+}catch(e){
+ console.log('WARN',await p.locator('.warn').allTextContents());console.log('DIALOG',await p.locator('#campaign').innerText({timeout:800}).then(s=>s.slice(0,409)).catch(()=>''));await shot('err');throw e
+}
+}finally{await b.close()}
+})().catch(e=>{console.error(e,fail);process.exitCode=1})

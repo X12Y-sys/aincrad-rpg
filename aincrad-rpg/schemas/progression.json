@@ -73,12 +73,6 @@
       "everyLevels": 8,
       "cap": 9,
       "formula": "min(9,3+floor((L-1)/8))"
-    },
-    "passive": {
-      "base": 1,
-      "everyLevels": 15,
-      "cap": 4,
-      "formula": "min(4,1+floor((L-1)/15))"
     }
   },
   "proficiency": {
@@ -183,28 +177,24 @@
     {
       "id": "default",
       "label": "默认旅者",
-      "src": "../assets/portraits/placeholder-player.svg",
       "width": 512,
       "height": 768
     },
     {
       "id": "character",
       "label": "艾恩葛朗特人物",
-      "src": "../assets/portraits/placeholder-character.svg",
       "width": 512,
       "height": 768
     },
     {
       "id": "enemy",
       "label": "怪物占位",
-      "src": "../assets/portraits/placeholder-enemy.svg",
       "width": 512,
       "height": 768
     },
     {
       "id": "boss",
       "label": "守层Boss占位",
-      "src": "../assets/portraits/placeholder-boss.svg",
       "width": 512,
       "height": 768
     }
@@ -292,15 +282,11 @@
       }
     },
     "skills": [
-      "basic-strike"
+      "basic-strike",
+      "starter-slash"
     ],
     "proficiency": {
-      "basic-strike": 0
+      "剑": 0
     }
-  },
-  "initialAllocation": {
-    "total": 60,
-    "min": 1,
-    "max": 20
   }
 }

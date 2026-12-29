@@ -34,7 +34,7 @@
   border: 1px solid var(--panel-border);
   background: var(--panel-bg);
   box-shadow: var(--panel-inset), var(--panel-shadow);
-  backdrop-filter: var(--glass-blur, blur(16px) saturate(155%));
+  
 }
 
 .rpg-panel-card::before {

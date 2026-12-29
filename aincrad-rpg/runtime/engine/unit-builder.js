@@ -98,17 +98,36 @@ export class UnitBuilder {
 
   normalizeAttributes(facts = {}) {
     const source = facts.六维 || facts.attributes || facts.四维 || facts.属性 || {};
-    const attrs = {};
+    const attrs = {}; let complete = true;
     for (const [code, label] of DIMENSIONS) {
       const legacy = code === 'INT' ? ['魔力', 'magic'] : code === 'WIL' ? ['精神', '意志', 'will'] : [];
       const value = pick(source, code, code.toLowerCase(), label, ...legacy);
+      if (!Number.isSafeInteger(value) || value < 0) complete = false;
       attrs[code] = Math.max(0, Math.floor(value ?? 10));
+    }
+    const profile = this.characters?.[facts.档案ID || facts.id]?.combatProfile?.growthV07 ?? this.characters?.[facts.档案ID || facts.id]?.growthV07;
+    if (!profile) return attrs;
+    const [base, weights, main, secondary] = profile;
+    const level = Math.max(1, Math.floor(Number(facts.等级 ?? facts.level) || 1));
+    if (!Number.isSafeInteger(level) || level > 100000) throw Error('等级越界');
+    const prior = complete ? facts.growthLevel ?? level : 1;
+    const keys = DIMENSIONS.map(([key]) => key);
+    const order = [...new Set([main, secondary, ...keys])].map(k => keys.indexOf(k)).filter(i=>weights[i]>0);
+    if (!order.length || weights.some(w=>!Number.isFinite(w)||w<0)) throw Error("无效成长权重");
+    const total = weights.reduce((a,b)=>a+b);
+    const used = weights.map(()=>0);
+    if (!complete) keys.forEach((k,i)=>attrs[k]=base[i]);
+    for (let n=1;n<=5*(level-1);n++) {
+      const deficit = i => n*weights[i]-total*used[i];
+      const best = order.reduce((a,b)=>deficit(b)>deficit(a)?b:a);
+      used[best]++;
+      if (n>5*(prior-1)) attrs[keys[best]]++;
     }
     return attrs;
   }
 
   deriveStats(facts = {}) {
-    if (facts.常态数值) return clone(facts.常态数值);
+    if (facts.常态数值 && !(facts.growthV07 && facts.growthLevel && facts.growthLevel < (facts.等级??facts.level))) return clone(facts.常态数值);
     const a = this.normalizeAttributes(facts);
     const E = Object.fromEntries(Object.entries(a).map(([k, v]) => [k, effective(v)]));
     const level = Math.max(1, Number(facts.等级 || facts.level) || 1);
@@ -121,7 +140,7 @@ export class UnitBuilder {
     const proficiency = facts.武器熟练度 || facts.proficiency || {};
     const weaponType = facts.武器类型 || facts.weaponType || equipment?.weapon?.weaponType || equipment?.weapon?.武器类型 || '剑';
     const weaponProf = pick(proficiency, weaponType, `weapon:${weaponType}`, 'weapon', '近战') ?? 0;
-    const magicProf = pick(proficiency, 'magic', '魔法', '法术') ?? 0;
+    const magicProf = pick(proficiency, 'magic', '魔法', '法术', ...(weaponType === '法杖' || weaponType?.endsWith?.('法杖') ? [weaponType, `weapon:${weaponType}`] : [])) ?? 0;
     const weaponAttack = pick(gear, 'weaponAttack', 'weapon_attack', '武器攻击') ?? 0;
     const magicAttack = pick(gear, 'magicAttack', 'magic_attack', '法器攻击') ?? 0;
     const armorPhysical = pick(gear, 'armorPhysical', 'physicalDefense', '物理防御') ?? 0;
@@ -137,11 +156,15 @@ export class UnitBuilder {
     const pdef = Math.floor(Math.max(0, 5 + 0.75 * E.VIT + 0.25 * E.STR + 0.4 * (level - 1) + armorPhysical));
     const mdef = Math.floor(Math.max(0, 5 + 0.75 * E.WIL + 0.25 * E.INT + 0.4 * (level - 1) + armorMagic));
     const acc = 1.2 * E.DEX + 0.3 * E.AGI + 4 * Math.log(1 + weaponProf / 100) + accuracyBonus;
+    const critRateBonus=pick(gear,'critRate','暴击率')??0,critDamageBonus=pick(gear,'critDamage','暴击伤害')??0
+    const CRIT_RATE=Math.max(0,Math.min(1,.05+Math.round(acc*100)*.000035+critRateBonus))
+    const CRIT_DMG=Math.min(2.2,1.35+Math.round(acc*100)*.000035)+critDamageBonus
     const eva = 1.2 * E.AGI + 0.3 * E.DEX + evasionBonus;
     return {
       最大生命: hp, 最大魔力: mp, 最大专注值: 100,
       攻击: patk, 防御: pdef, 魔攻: matk, 抗性: mdef,
       速度: Math.max(1, Math.floor(E.AGI)),
+      暴击率:CRIT_RATE,暴击伤害:CRIT_DMG,CRIT_RATE,CRIT_DMG,critRateBonus,critDamageBonus,
       命中: Math.round(acc * 100) / 100, 闪避: Math.round(eva * 100) / 100,
       P_ATK: patk, M_ATK: matk, P_DEF: pdef, M_DEF: mdef,
       ACC: Math.round(acc * 100) / 100, EVA: Math.round(eva * 100) / 100
@@ -150,10 +173,39 @@ export class UnitBuilder {
 
   build(spec, side = (typeof spec === 'object' ? spec?.阵营 : null) || '敌方') {
     const facts = this.resolve(spec);
-    const stats = { ...this.deriveStats(facts), ...(facts.常态数值 || {}) };
-    const skillIds = facts.技能ID || facts.skillIds || [];
-    const rawSkills = [...skillIds.map(id => this.skills[id]).filter(Boolean), ...(facts.技能 || [])];
-    const fixed = repairSkillList(rawSkills.length ? rawSkills : [this.defaultAttack()]).skills;
+    const stats = this.deriveStats(facts);
+    let skillIds = facts.equippedSkillIds ?? facts.技能ID ?? facts.skillIds ?? [];
+    const bandBasic={'char-kikuri':'basic-kikuri-curved-blade','char-hitori':'basic-hitori-electric-guitar','char-nijika':'basic-nijika-starlight-drumsticks'}[facts.档案ID] ?? facts.basicAttackId
+    const free=id=>this.skills[id]?.slotCost===0&&this.skills[id]?.ownerId===facts.档案ID||this.skills[id]?.标签?.includes('03专属技')||id===bandBasic||/^(char-(ryo|ikuyo|seika|pa-san|eriri|izumi|michiru)|skill-(utaha|megumi))-/.test(id)&&this.skills[id]?.slotCost===0||id?.startsWith('passive-')||['char-kikuri-small-sip','char-kikuri-full-drink','char-hitori-hide-corner','char-nijika-place-pillar'].includes(id)
+    if(bandBasic&&!facts.equippedSkillIds){const lv=facts.等级??facts.level??1;let slots=3+Math.floor((lv-1)/8);skillIds=skillIds.filter(id=>(this.skills[id]?.minLevel??1)<=lv&&(free(id)||slots-->0))} 
+    const learned=facts.learnedSkillIds??(facts.档案ID==='char-oshi-mem'?['char-oshi-mem-full-cheer','char-oshi-mem-prank']:facts.技能ID??facts.skillIds??[])
+    if(facts.growthV07&&new Set(skillIds).size!==skillIds.length)throw Error('技能重复装配')
+    if(skillIds.some(id=>!learned.includes(id)||this.skills[id]?.minLevel>(facts.等级||facts.level||1)||(!this.skills[id]&&side==='己方'&&facts.equippedSkillIds)))throw Error('未学习或不满足等级')
+    
+    if(skillIds.some(id=>this.skills[id]?.ownerId && this.skills[id].ownerId!==facts.档案ID))throw Error('角色不匹配')
+    if(bandBasic){
+      const innate=(this.characters?.[facts.档案ID]?.combatProfile?.技能ID||[]).filter(id=>{
+        const sk=this.skills[id]
+        return sk&&id!==bandBasic&&free(id)&&!id.startsWith('ult-')&&sk.用途!=='必杀'&&
+          (sk.minLevel??1)<=(facts.等级??facts.level??1)&&(sk.用途==='被动'||sk.标签?.includes('03专属技')||learned.includes(id)||sk.slotCost===0&&sk.ownerId===facts.档案ID)
+      })
+      skillIds=[...new Set([...innate,...skillIds])]
+    }
+    const rawSkills = [...skillIds.map(id => this.skills[id]).filter(Boolean), ...(facts.技能 || []).filter(s=>s.equipped!==false)];
+    const eqWeapon=facts.equipment?.weapon??facts.装备?.weapon
+    const weapon=facts.equippedWeapon??facts.武器??facts.weapon??({'char-akane':'魔导书','char-oshi-ai':'金色星芒心形权杖','char-oshi-ruby':'金纹星芒单手细剑','char-oshi-aqua':'单手直剑','char-oshi-kana':'单手长剑'})[facts.档案ID]??(eqWeapon&&eqWeapon.id!=='unarmed'?eqWeapon:undefined)
+    const kind=typeof weapon==='string'?weapon:weapon?.武器类型??weapon?.weaponType??weapon?.name
+    const customWeapon = spec?.equippedWeapon !== undefined || spec?.武器 !== undefined || spec?.weapon !== undefined;
+    const oshiOverride = customWeapon && /^char-(oshi-|akane-)/.test(bandBasic || '');
+    const basic=weapon?.basicAttackId ?? (oshiOverride ? undefined : bandBasic) ?? (kind==='绯金契约镯'?'char-oshi-miyako-basic-bangle':kind==='紫晶银弧曲刀'?'char-oshi-frill-basic-blade':kind?.endsWith?.('短法杖')?'char-oshi-mem-basic-wand':kind?.endsWith?.('魔导书')?'char-akane-basic-grimoire':kind?.endsWith?.('权杖')?'char-oshi-ai-basic-scepter':(kind==='法杖'||kind?.endsWith?.('法杖'))?'basic-staff-strike':(kind==='弓'||kind?.endsWith?.('弓'))?'basic-bow-shot':kind?.endsWith?.('剑')?'basic-strike':undefined)
+    const actual=weapon?rawSkills.filter(s=>s.名称!=='普通武器攻击'):rawSkills
+    if(weapon){
+      const strike=this.skills[basic]??rawSkills.find(s=>s.id===basic&&basic)
+      if(strike?.名称==='普通武器攻击')actual.push(strike)
+      else if(basic==='basic-strike')actual.push(this.defaultAttack())
+      else throw Error('武器缺少已确认普攻配置')
+    }
+    const fixed=repairSkillList(actual.length?actual:[this.defaultAttack()]).skills;
     const current = facts.当前资源 || {};
     const resource = (key, fallback) => {
       const v = Number(current[key] ?? fallback);
@@ -178,15 +230,10 @@ export class UnitBuilder {
     const permanentlyDead = facts.永久死亡 === true || facts.permanentDeath === true;
     const downed = !permanentlyDead && (facts.濒死 === true || facts.downed === true || Number(current.生命 ?? stats.最大生命) <= 0);
     const status = clone(facts.初始状态 || []);
-    const activeUsed = fixed.filter(skill => skill.用途 !== '被动').length;
-    const passiveUsed = fixed.filter(skill => skill.用途 === '被动').length;
+    const activeUsed = fixed.filter(skill => !free(skill.id)&&skill.用途 !== '被动'&&!['普通武器攻击','防御架势','处决'].includes(skill.名称)&&!['char-akane-enact','char-akane-analyze','kana-stage-switch'].includes(skill.id)).length;
     const activeCapacity = Math.min(9, 3 + Math.floor((Math.max(1, Number(facts.等级 || facts.level) || 1) - 1) / 8));
-    const passiveCapacity = Math.min(4, 1 + Math.floor((Math.max(1, Number(facts.等级 || facts.level) || 1) - 1) / 15));
-    const skillSlots = {
-      active: { used: activeUsed, capacity: activeCapacity, remaining: Math.max(0, activeCapacity - activeUsed) },
-      passive: { used: passiveUsed, capacity: passiveCapacity, remaining: Math.max(0, passiveCapacity - passiveUsed) },
-      ...(facts.技能槽 || facts.skillSlots || {})
-    };
+    if(side==='己方'&&activeUsed>activeCapacity)throw Error('普通主动技能超槽')
+    const skillSlots={...(facts.growthV07?{innate:{used:1,capacity:1,remaining:0}}:{}),active:{used:activeUsed,capacity:activeCapacity,remaining:Math.max(0,activeCapacity-activeUsed)}}
     if (downed && !status.some(s => (typeof s === 'string' ? s : s?.名称) === '濒死')) status.push('濒死');
     const unit = {
       出场称呼: String(facts.出场称呼 || facts.name || facts.名称 || facts.id || 'Unit'),
@@ -196,9 +243,9 @@ export class UnitBuilder {
       footprint: clone(facts.footprint || { width: facts.体型 === 2 ? 2 : 1, height: facts.体型 === 2 ? 2 : 1 }),
       等阶: facts.等阶 || facts.tier || '普通',
       层级: facts.层级 || facts.floorId || 'F01',
-      等级: level,
+      等级: level, ...(facts.growthV07 ? {growthLevel:level}:{}),
       档案ID: facts.档案ID || facts.id || null,
-      characterArtifactUnlocks: clone(this.characterArtifactUnlocks!==null?(this.characterArtifactUnlocks[facts.档案ID||facts.id]||{}):(facts.characterArtifactUnlocks || facts.character_artifact_unlocks?.[facts.档案ID || facts.id] || {})),
+      characterArtifactUnlocks: clone(this.characterArtifactUnlocks!==null?(this.characterArtifactUnlocks[facts.档案ID||facts.id]||{}):(facts.characterArtifactUnlocks || facts.character_artifact_unlocks?.[facts.档案ID || facts.id] || (Array.isArray(facts.unlockedArtifacts)?Object.fromEntries(facts.unlockedArtifacts.map(k=>[k,true])):facts.unlockedArtifacts) || {})),
       ...((facts.档案ID || facts.id)==='char-akane'&&this.skills['char-akane-enact']?{akaneEnactDefinition:clone(this.skills['char-akane-enact'])}:{}),
       档案类型: facts.档案类型 || null,
       tags: clone(asTagList(facts.tags ?? facts.标签 ?? facts.档案标签)),
@@ -219,7 +266,8 @@ export class UnitBuilder {
       移动额度上限: move, 当前移动额度: Math.max(0, Number(facts.当前移动额度 ?? move) || 0),
       移动: move,
       武器熟练度: clone(facts.武器熟练度 || facts.proficiency || {}),
-      技能槽: clone(skillSlots),
+      技能槽: clone(skillSlots), learnedSkillIds:clone(learned),武器:weapon,
+      ...(facts.固有被动?{固有被动:facts.固有被动}:{}),...(facts.专属机制?{专属机制:facts.专属机制}:{}),memBreakout:false,
       技能: fixed,
       初始状态: status,
       mentalTendencies: clone(facts.mentalTendencies || []),
@@ -382,7 +430,7 @@ export class UnitBuilder {
 
   defaultAttack() {
     return {
-      名称: '普通武器攻击', 用途: '攻击', 行动消耗: 2,
+      名称: '普通武器攻击', 用途: '攻击', 行动消耗: 1,
       资源消耗: { 魔力: 0, 专注值: 0 }, 目标: '敌方单体', 射程: 1,
       范围: { 形状: '单体' },
       效果: [{ 类型: '造成伤害', 伤害类型: '物理', 元素: '无', 数值来源: '攻击', 威力: 1, 段数: 1, 失衡增加: 10 }],

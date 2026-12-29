@@ -1,7 +1,7 @@
 /* Generic non-combat RPG panel kit. Encounter, shop and quest panels share one Bridge contract. */
 import { PortraitManager } from '../portrait/portrait-manager.js';
 import { cropSvg } from '../portrait/svg-cropper.js';
-import { loadArtifactCatalog, acceptArtifactQuest, claimArtifactQuest } from '../engine/character-artifacts.js';
+import { syncArtifactStories, loadArtifactCatalog, acceptArtifactQuest, claimArtifactQuest } from '../engine/character-artifacts.js';
 
 const make = (tag, cls = '', text = '') => {
   const node = document.createElement(tag);
@@ -251,6 +251,7 @@ export class QuestPanel extends InteractivePanel {
   async afterMount() {
     try {
       this.artifactCatalog=await loadArtifactCatalog();
+      await syncArtifactStories(this.bridge,this.artifactCatalog).catch(()=>{});
       if(this.payload.id==='f01-start-town-board'){
         const known=new Set(this.quests.map(q=>q.id));
         const additions=this.artifactCatalog.quests.filter(q=>q.characterId&&!known.has(q.id));
@@ -263,6 +264,12 @@ export class QuestPanel extends InteractivePanel {
         if(this.artifactCatalog.quests.some(q=>q.id===quest.id&&q.characterId))quest.status=record?.status||'available';
         else if(record&&['available',''].includes(String(quest.status||'available')))quest.status=record.status||'accepted';
         const label=this.list?.querySelector(`[data-quest-id="${CSS.escape(quest.id)}"] .rpg-quest-card__select`);
+        if(label&&record&&quest.objectives){
+          const progress=document.createElement('small')
+          progress.textContent=quest.objectives.map(o=>(o.event||o.id)+' '+(record.counts?.[o.id]??(record.evidence?.includes(o.id)?1:0))+'/'+(o.count||1)).join(' · ')+(quest.requiresStory?' · 需真实剧情凭证':'')
+          label.parentElement.querySelector('.mem-progress')?.remove()
+          progress.className='mem-progress';label.after(progress)
+        }
         if(label?.lastChild)label.lastChild.textContent=quest.status==='completed'?'已领取':quest.status==='ready'?'可交付':quest.status==='accepted'?'进行中':'可接取';
       }
     } catch {}

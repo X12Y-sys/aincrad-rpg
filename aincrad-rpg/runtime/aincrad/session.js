@@ -30,7 +30,8 @@ export function fillComposer(host, text) {
 export function makeBridge({ readonly, battleId }) {
   const host = hostWindow();
   const rp = createRPBridge({ templateName: 'AINCRAD · 状态与交接' });
-  if (rp.adapter.host() && !rp.adapter.host().template) rp.adapter.templateName = null;
+  if (!rp.adapter.host()?.template) rp.adapter.templateName = 'AINCRAD · 星夜琉璃';
+  if (!rp.adapter.host()?.template) rp.adapter.templateName = null;
   const rpHost = rp.adapter.host()?.template ? rp : null;
   const context = () => host?.SillyTavern?.getContext?.();
   const st = context();
@@ -44,6 +45,7 @@ export function makeBridge({ readonly, battleId }) {
   try { storage = host?.localStorage || window.localStorage; } catch {}
   const variables = new NamespaceStorage(namespace, storage);
   const adapter = {
+    ...(rpHost?{host:()=>rpHost.adapter.host(),hasReceipt:e=>rpHost.adapter.hasReceipt(e)}:{}),
     getScope: () => scope,
     getDocument: () => host?.document || document,
     isGenerating: () => !!(rpHost?.isGenerating() || host?.document.querySelector('#stop_but')?.getClientRects().length),
@@ -76,6 +78,7 @@ export function makeBridge({ readonly, battleId }) {
   const battleNamespace = battleId ? namespace + '.battle.' + Array.from(battleId, c => c.codePointAt(0).toString(16)).join('_') : namespace;
   const bridge = new HostBridge({ namespace: battleNamespace, adapter });
   bridge.storage = new NamespaceStorage(battleNamespace, storage);
+  bridge.campaignStorage=rpHost?.storage||variables
   // Expose only the existing variable bridge surface so RP-Hub regex scripts can
   // persist world_flags through the same scoped adapter as the battle host.
   const exposedBridge = Object.freeze({
