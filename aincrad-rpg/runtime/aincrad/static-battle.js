@@ -1,11 +1,12 @@
 import { mountBattle } from '../ui/battle-host.js';
 import { createRewardResolver } from '../engine/reward-resolver.js';
 import UnitBuilder from '../engine/unit-builder.js';
+import { hydratePlayerRoster, getPlayerPortrait } from './player-sync.js';
 import { repairJSON } from '../engine/repair.js';
 import { loadDictionaries, makeBridge } from './session.js';
 
 export async function mountStatic({ root, payload, kind, readonly, showEncounter = false }) {
-  const input = repairJSON(payload);
+  let input = repairJSON(payload);
   const id = String(input.战斗ID || input.战斗名称 || '').trim();
   if (!id || id.length > 160) throw new Error('战斗缺少有效的战斗ID或战斗名称。');
   const bridge = makeBridge({ readonly, battleId: id });
@@ -19,7 +20,12 @@ export async function mountStatic({ root, payload, kind, readonly, showEncounter
   dictionaries.player_inventory = structuredClone(variables.player_inventory ?? {});
   dictionaries.character_artifact_unlocks = variables.character_artifact_unlocks || {};
   const resume = continuing ? saved : null;
+  if (variables.player_created && dictionaries.portraits?.portraits) {
+    const portrait = await getPlayerPortrait(variables);
+    dictionaries.portraits.portraits.player = {id:'player',name:String(variables.player_name||'玩家'),src:portrait,width:1024,height:1536,avatar:[0.30,0.03,0.40,0.27],eye:[0.34,0.10,0.32,0.08]};
+  }
   if (!saved && !continuing && input.装载用途 !== '接续') {
+    input = hydratePlayerRoster(input, variables, dictionaries);
     const builder = new UnitBuilder(dictionaries);
     function applyCharacterLevel(spec) {
       const facts = builder.resolve(spec);

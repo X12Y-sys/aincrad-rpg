@@ -80,7 +80,8 @@
     "../engine/reward-resolver.js": "runtime/engine/reward-resolver.js",
     "../engine/repair.js": "runtime/engine/repair.js",
     "./session.js": "runtime/aincrad/session.js",
-    "../engine/unit-builder.js": "runtime/engine/unit-builder.js"
+    "../engine/unit-builder.js": "runtime/engine/unit-builder.js",
+    "./player-sync.js": "runtime/aincrad/player-sync.js"
   },
   "runtime/ui/panel-host.js": {
     "../portrait/portrait-manager.js": "runtime/portrait/portrait-manager.js",
@@ -129,5 +130,8 @@
   "runtime/effects/role-score.js": {},
   "runtime/effects/rose-field.js": {},
   "runtime/engine/expansion31.js": {},
-  "runtime/aincrad/skill-forms.js": {}
+  "runtime/aincrad/skill-forms.js": {},
+  "runtime/aincrad/player-sync.js": {
+    "../engine/unit-builder.js": "runtime/engine/unit-builder.js"
+  }
 }

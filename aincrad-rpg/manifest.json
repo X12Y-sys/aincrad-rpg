@@ -62,11 +62,6 @@
   },
   "files": [
     {
-      "path": "README.md",
-      "size_bytes": 15488,
-      "sha256": "e0c68ad137f976e648d68ea542fede19c1af4df77979465ffffab0b1fe92327f"
-    },
-    {
       "path": "assets/effects/gallery/agil.webp",
       "size_bytes": 27982,
       "sha256": "c5b033bfe6452e432c212dec90e16fe03a3b2d49b8d596efc8bd9cb5733889b6"
@@ -1272,11 +1267,6 @@
       "sha256": "eff27752443bdc6e1d2890bb387556d3b92936cef5a3a4fd13782dd7b5fb994e"
     },
     {
-      "path": "assets/portraits/char-kikuri.webp",
-      "size_bytes": 122434,
-      "sha256": "75133337bbab82b0f7cf92b2d8115fa653bc208d021bf52c931c534482bddb10"
-    },
-    {
       "path": "assets/portraits/char-kikuri__drunk.webp",
       "size_bytes": 152886,
       "sha256": "00aa8382c3ee52115714752dfbd71025f0c0d9aa78e0038855147d82f4e028a2"
@@ -1285,6 +1275,11 @@
       "path": "assets/portraits/char-kikuri__tipsy.webp",
       "size_bytes": 125012,
       "sha256": "6528d6e8f73e00b639c5a47f71ed10ae151e12c67ad3f4e016afa96321c40293"
+    },
+    {
+      "path": "assets/portraits/char-kikuri.webp",
+      "size_bytes": 122434,
+      "sha256": "75133337bbab82b0f7cf92b2d8115fa653bc208d021bf52c931c534482bddb10"
     },
     {
       "path": "assets/portraits/char-kirito.webp",
@@ -1327,14 +1322,14 @@
       "sha256": "3de16e7a50a39bc0ba15291b7a057186f1c9bbacd29de8884791d2e56c7c3c57"
     },
     {
-      "path": "assets/portraits/char-mutsumi.webp",
-      "size_bytes": 118122,
-      "sha256": "516372e31bedc21546604a553b11d8bcc1ed02659f72dad5569295ae9d2c3469"
-    },
-    {
       "path": "assets/portraits/char-mutsumi__mortis.webp",
       "size_bytes": 149138,
       "sha256": "302411c87c255fe389d75af7f83421e048a6e1814a42208870bee06a372f8b70"
+    },
+    {
+      "path": "assets/portraits/char-mutsumi.webp",
+      "size_bytes": 118122,
+      "sha256": "516372e31bedc21546604a553b11d8bcc1ed02659f72dad5569295ae9d2c3469"
     },
     {
       "path": "assets/portraits/char-nijika.webp",
@@ -1347,14 +1342,14 @@
       "sha256": "c4b8a6ff551779f20ea2d17bc2f77b6334523b584c5e15a34b8fff7416939110"
     },
     {
-      "path": "assets/portraits/char-nyamu.webp",
-      "size_bytes": 127266,
-      "sha256": "5bd482378a987b88371e572e6fc0f13689a25d19eb501a426f280b827c8bedab"
-    },
-    {
       "path": "assets/portraits/char-nyamu__daily.webp",
       "size_bytes": 95754,
       "sha256": "c7c8edfbd13eed2187f7269b5f410bc0c52dc155c9f9a76752b81981688a4cf5"
+    },
+    {
+      "path": "assets/portraits/char-nyamu.webp",
+      "size_bytes": 127266,
+      "sha256": "5bd482378a987b88371e572e6fc0f13689a25d19eb501a426f280b827c8bedab"
     },
     {
       "path": "assets/portraits/char-oshi-ai.webp",
@@ -1442,24 +1437,19 @@
       "sha256": "20c080f22c5038c21a9560be6afe0fcd211b5a5d04d1cfbafd5b6c500a1fd07c"
     },
     {
-      "path": "assets/portraits/char-shizuka.webp",
-      "size_bytes": 95980,
-      "sha256": "01adb961efda7a5f2fbabf4951f6c410071e0af531c3df0fbf62eff13f147a3e"
-    },
-    {
       "path": "assets/portraits/char-shizuka__daily.webp",
       "size_bytes": 67136,
       "sha256": "e50745f21fde1b424f62c31728bf4fc90d45c06c29e6f20bcfa97f9bf18d2d4e"
     },
     {
+      "path": "assets/portraits/char-shizuka.webp",
+      "size_bytes": 95980,
+      "sha256": "01adb961efda7a5f2fbabf4951f6c410071e0af531c3df0fbf62eff13f147a3e"
+    },
+    {
       "path": "assets/portraits/char-silica.webp",
       "size_bytes": 76228,
       "sha256": "e94e77c9c40b75f674946d8321f051a93b8f30559cf41ca935d0944a2c8ed77d"
-    },
-    {
-      "path": "assets/portraits/char-soyo.webp",
-      "size_bytes": 111100,
-      "sha256": "457774811c23955193a7bfabe72d6a41d052b68468a631d986e99f2657b6c6ee"
     },
     {
       "path": "assets/portraits/char-soyo__daily.webp",
@@ -1470,6 +1460,11 @@
       "path": "assets/portraits/char-soyo__home.webp",
       "size_bytes": 105974,
       "sha256": "9ac3e1a3030b2e581daeded50b9eddf0a86be6573605ec3bbd96fdcc5aced36e"
+    },
+    {
+      "path": "assets/portraits/char-soyo.webp",
+      "size_bytes": 111100,
+      "sha256": "457774811c23955193a7bfabe72d6a41d052b68468a631d986e99f2657b6c6ee"
     },
     {
       "path": "assets/portraits/char-subaru.webp",
@@ -1507,11 +1502,6 @@
       "sha256": "920abc17d617155bfd0bd094953e9da00c091b185780441ffe501a13baf50b4c"
     },
     {
-      "path": "assets/portraits/char-umiri.webp",
-      "size_bytes": 59816,
-      "sha256": "30abfb0769d7856de24e76e78a93f1af97ef40bfd0014da3088bec5890ab8bc4"
-    },
-    {
       "path": "assets/portraits/char-umiri__daily.webp",
       "size_bytes": 52812,
       "sha256": "9697c58f5f2236a806fd0480153461696a34e45aa30925ecfadddd8cb6c2dfc0"
@@ -1520,6 +1510,11 @@
       "path": "assets/portraits/char-umiri__home.webp",
       "size_bytes": 58286,
       "sha256": "e7e17d883b133b518cbe0270315a9063bd953021defab758e8207d0d831379a6"
+    },
+    {
+      "path": "assets/portraits/char-umiri.webp",
+      "size_bytes": 59816,
+      "sha256": "30abfb0769d7856de24e76e78a93f1af97ef40bfd0014da3088bec5890ab8bc4"
     },
     {
       "path": "assets/portraits/char-utaha.webp",
@@ -1592,14 +1587,24 @@
       "sha256": "fb33e68f849483b9fd3b3dc2cceb055ec2f5ac46e463e391ea161e51ceffb7fa"
     },
     {
+      "path": "README.md",
+      "size_bytes": 15488,
+      "sha256": "e0c68ad137f976e648d68ea542fede19c1af4df77979465ffffab0b1fe92327f"
+    },
+    {
       "path": "runtime/aincrad/debug-sandbox.js",
       "size_bytes": 37559,
       "sha256": "74ee61fe52993551fdcb4ca37ee8f2be063c76754407a4d171858ababaa46a45"
     },
     {
       "path": "runtime/aincrad/module-graph.json",
-      "size_bytes": 6259,
-      "sha256": "0628f57690116e89b80f317c4a1b69e0ffa018cf824cf73d5f912d09d7c8c031"
+      "size_bytes": 6426,
+      "sha256": "51d413f90bd7068ba5cc02da012aecb9d675837aeb993fa4781bdf3a31b9338f"
+    },
+    {
+      "path": "runtime/aincrad/player-sync.js",
+      "size_bytes": 5740,
+      "sha256": "981b3cd9bcc3324bd1c88ba46f96527b90584bbf4f42a44bc223e4bef52cd1c5"
     },
     {
       "path": "runtime/aincrad/sao-theme.css",
@@ -1623,8 +1628,8 @@
     },
     {
       "path": "runtime/aincrad/static-battle.js",
-      "size_bytes": 3029,
-      "sha256": "de788bb7ad4fe3725210d8b5f3f4e6b607a909ddeb7b2066c69917833798da83"
+      "size_bytes": 3496,
+      "sha256": "eef4fac2d1a66cf3f7c60298ddf67ee9f3caefe80f2830cfdb6ececce2a54be2"
     },
     {
       "path": "runtime/aincrad/static-panel.js",
@@ -2130,6 +2135,11 @@
       "path": "scripts/regressions-oshi-basic1ap.mjs",
       "size_bytes": 10716,
       "sha256": "3b035b2036dfdd6689243028e667fb86c78dfd415fe31032747e17f0cf971eab"
+    },
+    {
+      "path": "scripts/regressions-player-sync.mjs",
+      "size_bytes": 2758,
+      "sha256": "c779341836f5de3e173cc466e669dc19c063af6e5b5cf1d12b9c56514e241b64"
     },
     {
       "path": "scripts/regressions-saekano3.mjs",
