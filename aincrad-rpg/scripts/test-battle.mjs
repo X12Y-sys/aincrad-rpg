@@ -13,16 +13,16 @@ for(const preset of ['base','upgraded','prepared']){
   assert.deepEqual(restored.获取状态(),engine.获取状态());
   for(const [id,name] of testRoster.slice(0,6)){
     const actual=restored._单位(name).技能;
-    const expected=testSkillIds(dict,id);
-    assert.equal(actual.length,expected.length+1);
+    const expected=testSkillIds(dict,id).filter(k=>!dict[k]?.ordinary);
+    assert.deepEqual(actual.filter(x=>x.ordinary).map(x=>x.id),['discipline-'+id.slice(5)]);assert.equal(actual.filter(x=>!x.ordinary).length,expected.length+1);
     assert.deepEqual(new Set(actual.map(s=>s.id).filter(id=>expected.includes(id))),new Set(expected));
     if(preset==='base')skillCount+=expected.length;
   }
   for(const [id,name] of testRoster.slice(6,8)){
     const u=restored._单位(name)
-    assert.equal(u.技能.length,8)
+    assert.equal(u.技能.filter(x=>!x.ordinary).length,8);assert.equal(u.技能槽.passive.used,1)
     assert.equal(u.技能槽.active.used,6)
-    assert.equal(u.技能.filter(s=>dict[s.id]?.slotCost===1).length,6)
+    assert.equal(u.技能.filter(s=>!s.ordinary&&dict[s.id]?.slotCost===1).length,6)
     assert.equal(u.技能槽.innate.used,1)
     assert.equal(id.endsWith('miyako')?u.windPlus:u.edgePlus,preset!=='base')
   }

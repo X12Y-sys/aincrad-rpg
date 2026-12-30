@@ -1,10 +1,10 @@
+import * as Loadout from '../engine/loadout.js';
+export * from '../engine/loadout.js';
 import UnitBuilder from '../engine/unit-builder.js';
 
 const clone = x => structuredClone(x);
 const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
 const number = (x, fallback=0) => Number.isFinite(Number(x)) ? Number(x) : fallback;
-const idOf = x => typeof x === 'string' ? x : x?.id || x?.item_id || x?.skillId || x?.技能ID;
-const basic = sk => !!sk && (sk.type === 'basic' || sk.名称 === '普通武器攻击' || sk.标签?.includes('basic'));
 export function isPlayerSpec(spec, variables) {
   const raw = typeof spec === 'string' ? {出场称呼:spec} : obj(spec);
   const id = raw.档案ID || raw.id || raw.characterId;
@@ -13,53 +13,21 @@ export function isPlayerSpec(spec, variables) {
 }
 // Join instance records by their stable ID only. A read never grants equipment,
 // creates stock, or converts a different item with a similar display name.
-export function carriedItems(variables,dictionaries={}) {
-  const source=variables?.player_inventory||{}, dict=dictionaries.items?.items||dictionaries.items||{};
-  return Object.entries(source).flatMap(([key,raw])=>{
-    const id=idOf(raw)||(Array.isArray(source)?'':key);
-    const quantity=Number(typeof raw==='number'?raw:raw?.quantity??raw?.count??raw?.数量);
-    if (!id||!Number.isInteger(quantity)||quantity<=0) return [];
-    return [{...obj(dict[id]),...obj(raw),id,quantity}];
-  });
-}
-export function equippedItems(variables,dictionaries={}) {
-  const items=dictionaries.items?.items||dictionaries.items||{};
-  const held=new Map(carriedItems(variables,dictionaries).map(x=>[x.id,x]));
-  const equipment={};
-  for (const [slot,raw] of Object.entries(obj(variables?.player_equipment))) {
-    if (!raw||raw==='未装备'||raw==='none'||raw==='unarmed')continue;
-    const id=idOf(raw);
-    if(!id)continue;
-    const row={...obj(items[id]),...obj(held.get(id)),...obj(raw),id};
-    const bonuses=obj(raw?.bonuses||raw?.属性加成||raw?.bonus||row.bonuses||row.属性加成||row.bonus);
-    if(Object.keys(bonuses).length)row.bonuses=bonuses;
-    if (row.name||row.名称||row.bonuses||row.属性加成)equipment[slot]=clone(row);
-  }
-  return equipment;
-}
+export const carriedItems=(v,dict={})=>Loadout.owningView(v,dict).items;
+export const equippedItems=(v,dict={})=>Loadout.activeGear(v,dict);
 export function playerCombatFacts(variables, dictionaries) {
   if (!variables?.player_created) throw Error('请先完成玩家建档，再建立正式战斗。');
-  const skills = dictionaries.skills?.skills || dictionaries.skills || {};
   const equipment = equippedItems(variables,dictionaries);
-  const rows = Array.isArray(variables.player_skills) ? variables.player_skills : Object.entries(obj(variables.player_skills)).map(([id,r])=>typeof r==='object'?{id,...r}:id);
-  const learned = [], selected = [], custom = [], visible = [];
-  for (const raw of rows) {
-    const def = raw?.skill || raw?.技能 || raw;
-    const id = idOf(def) || idOf(raw);
-    if (!id) continue;
-    const sk = skills[id] || (typeof def==='object' && def?.用途 && Array.isArray(def?.效果) ? def : null);
-    if (!sk || basic(sk)) continue;
-    if (!learned.includes(id)) learned.push(id);
-    const equipped = typeof raw === 'string' || raw.equipped === true || raw.已装备 === true || (raw.equipped !== false && raw.已装备 !== false && raw.status==='equipped');
-    if (equipped && !selected.includes(id) && skills[id]) selected.push(id);
-    if (equipped && !skills[id] && !custom.some(x=>x.id===id)) custom.push({...clone(sk),id,equipped:true});
-    if (!visible.some(x=>x.id===id)) visible.push({...clone(sk),id,equipped});
-  }
+  const {learned,equipped:selected,custom,visible,caps,occupied}=Loadout.playerLibrary(variables,dictionaries,equipment);
+  const gearEffects=Loadout.equipmentTraits(equipment,dictionaries.items?.items||dictionaries.items||{});
+  custom.push(...gearEffects);
+  visible.push(...gearEffects.map(x=>({...x,equipped:true})));
   const level = Math.max(1, Math.floor(number(variables.player_level,1)));
   const facts = {档案ID:'player',档案类型:'player',出场称呼:'玩家',显示名称:String(variables.player_name||'玩家'),等级:level,
     六维:clone(obj(variables.player_attributes)),装备:equipment,武器熟练度:clone(obj(variables.player_proficiency)),
     equippedSkillIds:selected,learnedSkillIds:learned,技能:custom,立绘ID:'player',操控:'是',
     精神创伤:clone(variables.player_mental_trauma||[]),永久死亡:variables.player_permanent_death===true};
+  if (!equipment.weapon) {facts.武器类型='徒手';facts.equippedWeapon={name:'徒手',weaponType:'徒手',basicAttackId:'basic-unarmed'}};
   const builder = new UnitBuilder(dictionaries);
   const trace = {};
   const stats = builder.deriveStats(facts,trace);
@@ -68,9 +36,9 @@ export function playerCombatFacts(variables, dictionaries) {
     魔力:Math.max(0, Math.min(stats.最大魔力,number(r.mp,stats.最大魔力))),
     专注值:Math.max(0, Math.min(stats.最大专注值,number(r.will,stats.最大专注值)))};
   const unit = builder.build(facts,'己方');
-  const weaponBasic = unit.技能.find(basic);
+  const weaponBasic = unit.技能.find(Loadout.isBasic);
   if (weaponBasic) visible.unshift({...clone(weaponBasic),equipped:true,weaponBasic:true});
-  return {facts,stats,trace,unit,skills:visible,equipment};
+  return {facts,stats,trace,unit,skills:visible,equipment,caps,occupied};
 }
 export function hydratePlayerSpec(spec,variables,dictionaries) {
   if (!isPlayerSpec(spec,variables)) return spec;

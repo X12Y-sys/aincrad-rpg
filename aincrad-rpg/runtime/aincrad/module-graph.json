@@ -8,7 +8,8 @@
   "runtime/engine/unit-builder.js": {
     "./aincrad-wire.js": "runtime/engine/aincrad-wire.js",
     "./battlefield-size.js": "runtime/engine/battlefield-size.js",
-    "./repair.js": "runtime/engine/repair.js"
+    "./repair.js": "runtime/engine/repair.js",
+    "./loadout.js": "runtime/engine/loadout.js"
   },
   "runtime/engine/mental-statuses.js": {},
   "runtime/engine/akane.js": {
@@ -25,7 +26,8 @@
     "./oregairu.js": "runtime/engine/oregairu.js",
     "./expansion31.js": "runtime/engine/expansion31.js",
     "./repair.js": "runtime/engine/repair.js",
-    "./seven.js": "runtime/engine/seven.js"
+    "./seven.js": "runtime/engine/seven.js",
+    "./loadout.js": "runtime/engine/loadout.js"
   },
   "runtime/engine/ai.js": {},
   "runtime/engine/character-artifacts.js": {
@@ -65,7 +67,8 @@
     "../effects/effect-atlas.js": "runtime/effects/effect-atlas.js",
     "./resource-hud.js": "runtime/ui/resource-hud.js",
     "../effects/rose-field.js": "runtime/effects/rose-field.js",
-    "../aincrad/skill-forms.js": "runtime/aincrad/skill-forms.js"
+    "../aincrad/skill-forms.js": "runtime/aincrad/skill-forms.js",
+    "../engine/loadout.js": "runtime/engine/loadout.js"
   },
   "runtime/engine/reward-resolver.js": {},
   "runtime/bridge/rp-hub-adapter.js": {
@@ -83,7 +86,8 @@
     "./session.js": "runtime/aincrad/session.js",
     "../engine/unit-builder.js": "runtime/engine/unit-builder.js",
     "./player-sync.js": "runtime/aincrad/player-sync.js",
-    "./encounter.js": "runtime/aincrad/encounter.js"
+    "./encounter.js": "runtime/aincrad/encounter.js",
+    "../engine/loadout.js": "runtime/engine/loadout.js"
   },
   "runtime/ui/panel-host.js": {
     "../portrait/portrait-manager.js": "runtime/portrait/portrait-manager.js",
@@ -95,7 +99,8 @@
     "../engine/repair.js": "runtime/engine/repair.js",
     "./session.js": "runtime/aincrad/session.js",
     "./encounter.js": "runtime/aincrad/encounter.js",
-    "./static-battle.js": "runtime/aincrad/static-battle.js"
+    "./static-battle.js": "runtime/aincrad/static-battle.js",
+    "./workshop-panel.js": "runtime/aincrad/workshop-panel.js"
   },
   "runtime/ui/character-sheet.js": {
     "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
@@ -136,10 +141,22 @@
   "runtime/engine/expansion31.js": {},
   "runtime/aincrad/skill-forms.js": {},
   "runtime/aincrad/player-sync.js": {
-    "../engine/unit-builder.js": "runtime/engine/unit-builder.js"
+    "../engine/unit-builder.js": "runtime/engine/unit-builder.js",
+    "../engine/loadout.js": "runtime/engine/loadout.js"
   },
   "runtime/aincrad/encounter.js": {
-    "../engine/battlefield-size.js": "runtime/engine/battlefield-size.js"
+    "../engine/battlefield-size.js": "runtime/engine/battlefield-size.js",
+    "../engine/loadout.js": "runtime/engine/loadout.js"
   },
-  "runtime/engine/seven.js": {}
+  "runtime/engine/seven.js": {},
+  "runtime/aincrad/workshop.js": {
+    "../engine/loadout.js": "runtime/engine/loadout.js",
+    "./player-sync.js": "runtime/aincrad/player-sync.js",
+    "../engine/rules-and-grid.js": "runtime/engine/rules-and-grid.js"
+  },
+  "runtime/aincrad/workshop-panel.js": {
+    "./workshop.js": "runtime/aincrad/workshop.js",
+    "../engine/loadout.js": "runtime/engine/loadout.js"
+  },
+  "runtime/engine/loadout.js": {}
 }

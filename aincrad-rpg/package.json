@@ -17,7 +17,8 @@
     "test:aurora:browser": "node scripts/aurora-input-browser.cjs && node scripts/aurora-gallery-browser.cjs && node scripts/aurora-campaign-browser.cjs",
     "test:aurora:frames": "node scripts/board-canvas.mjs",
     "test:links": "node scripts/regressions-aurora-links.mjs",
-    "test:links:browser": "node scripts/aurora-links-browser.cjs"
+    "test:links:browser": "node scripts/aurora-links-browser.cjs",
+    "test:free-build": "node scripts/regressions-free-build-npcs.mjs --all && node scripts/regressions-free-build.mjs && node scripts/regressions-free-build-triggers.mjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",

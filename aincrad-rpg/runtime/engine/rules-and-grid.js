@@ -1,3 +1,4 @@
+import * as Loadout from './loadout.js';
 import { repairSkillList } from './repair.js';
 import {sevenRules} from './seven.js'
 import {bandRules} from './bocchi.js'
@@ -2713,7 +2714,7 @@ class 效果结算部分 {
       const allowed = k => dict[k]?.ownerId === key;
       const known = Array.isArray(record.learnedSkillIds) ? record.learnedSkillIds : [];
       const selected = Array.isArray(record.equippedSkillIds) ? record.equippedSkillIds : [];
-      const fixed=s=>s.slotCost===0&&!s.id?.startsWith('ult-')&&!s.chapterQuest&&!s.标签?.includes('必杀')
+      const fixed=s=>Loadout.ordinaryPassive(s)||s.slotCost===0&&!s.id?.startsWith('ult-')&&!s.chapterQuest&&!s.标签?.includes('必杀')
       const keep=unit.技能.filter(s=>dict[s.id]?.ownerId!==key||fixed(s))
       let used=keep.filter(s=>s.用途!=='被动'&&s.slotCost!==0&&!['普通武器攻击','处决','防御架势','分析','演绎','临场切换'].includes(s.名称)).length
       const capacity=unit.技能槽.active.capacity
@@ -2751,7 +2752,7 @@ class 效果结算部分 {
     const cap=u.技能槽.active.capacity
     if (used > cap) onInvalid?.(u,'跳过超出主动槽的装配')
     const next=chosen.slice(0, Math.max(0, cap - (used - chosen.length))).map(k=>规范技能(dict[k]))
-    u.技能=[...rest,...next];u.learnedSkillIds=learned
+    u.技能=[...rest,...next];u.learnedSkillIds=[...new Set([...learned,...(u.learnedSkillIds||[]).filter(k=>Loadout.ordinaryPassive(dict[k]))])]
     u.冷却=Object.fromEntries(u.技能.map(s=>[s.名称,u.冷却[s.名称]??0]))
     u.技能槽.active={used:Math.min(used,cap),capacity:cap,remaining:Math.max(0,cap-used)}
   }
@@ -4883,10 +4884,16 @@ class 战斗引擎 {
       if(!v.武器||v.武器==='金红星芒恶魔短法杖')要求(strike.id==='char-oshi-mem-basic-wand'&&strike.射程===4&&strike.效果[0].元素==='雷'&&strike.效果[0].伤害类型==='魔法','短法杖基础行动不匹配')
     }
     const active=技能.filter(k=>!(k.slotCost===0&&(k.标签?.includes('03专属技')||k.id?.startsWith('ult-')||k.ownerId===v.档案ID&&/^(?:char|skill)-/.test(k.id)))&&!/^char-(ryo|ikuyo|seika|pa-san)-/.test(k.id)&&k.用途!=='被动'&&!['普通武器攻击','防御架势','处决'].includes(k.名称)&&k.id!==enactId&&k.id!==analyzeId&&k.id!=='kana-stage-switch'&&!['char-kikuri-small-sip','char-kikuri-full-drink','char-hitori-hide-corner','char-nijika-place-pillar'].includes(k.id))
-    const capacity=Math.min(9,3+Math.floor((Math.max(1,Number(v.等级)||1)-1)/8))
     if(v.阵营==='己方'){
-      要求(active.length<=capacity,'普通主动技能超槽')
-      v.技能槽={...(v.技能槽||{}),active:{used:active.length,capacity,remaining:capacity-active.length}}
+      const cap=Loadout.capacity(v.等级),passive=技能.filter(Loadout.ordinaryPassive);
+      要求(active.length<=cap.active,'普通主动技能超槽');
+      要求(passive.length<=cap.passive,'普通被动技能超槽');
+      if(v.档案ID==='player')for(const s of 技能)要求(!Loadout.weaponIssue(s,{weapon:v.武器}),'当前武器不满足使用条件');
+      for(const k of passive){
+        要求(!k.ownerId||k.ownerId===v.档案ID,'该被动不属于当前角色');
+        要求(v.learnedSkillIds?.includes(k.id)&&(k.minLevel||1)<=(v.等级||1),'普通被动未学会或等级不足');
+      }
+      v.技能槽={...(v.技能槽||{}),active:Loadout.meter(active.length,cap.active),passive:Loadout.meter(passive.length,cap.passive)}
     }
     for(const k of active)if(memIndex(k)){
       要求(v.档案ID==='char-oshi-mem'&&(v.等级||1)>=[0,1,1,5,8,12,16,20,25][memIndex(k)]&&

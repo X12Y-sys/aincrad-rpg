@@ -33,7 +33,24 @@ export class RPHubAdapter{
     const shape={...t,initialVariableState:{...t.initialVariableState,relationship_records:{},legacy_artifact_receipts:{}}}
     const updates=utils.normalizeUiTemplateUpdateList(utils.parseUiTemplateUpdates(JSON.stringify(patch),[shape]),[shape]);
     const turns=h.w.RPHubContextUtils?.buildConversationTurnSnapshot?.(unwrap(h.p.chatHistory)||[])?.turns?.length||0;
-    utils.applyUiTemplateUpdateListToTemplate(t,updates,{turn:turns,source:'generic-rpg-ui'});
+    const meta={turn:turns,source:'generic-rpg-ui'};
+    // The classic host merges nested objects. Its updater cannot remove
+    // stale fields when a weapon is swapped, or a slot/inventory key vanishes.
+    // Stage only versioned full-map transfers, with one reversible log entry.
+    const stamp=patch?.world_flags?.['loadout-version'];
+    if(stamp&&stamp.event_id!==t.variableState?.world_flags?.['loadout-version']?.event_id){
+      const version=Number(t.variableState?.world_flags?.['loadout-version']?.value||0);
+      if(!Number.isSafeInteger(version)||stamp.value!==version+1||stamp.event_id!=='loadout-'+stamp.value)throw Error('配装版本已变更，请刷新。');
+      const maps=['player_equipment','player_inventory','player_proficiency','world_flags'].filter(k=>Object.hasOwn(patch,k));
+      const prior=clone(t.variableState||{}),draft={...t,variableState:{...prior},changeLog:[]};
+      for(const k of maps)draft.variableState[k]=null;
+      utils.applyUiTemplateUpdateListToTemplate(draft,updates,meta);
+      const change=draft.changeLog[0];
+      if(!change||maps.some(k=>!change.changes[k]||JSON.stringify(draft.variableState[k])!==JSON.stringify(patch[k])))throw Error('宿主未完整接受配装，未扣款。');
+      for(const k of maps)change.changes[k].from=prior[k];
+      t.variableState=draft.variableState;
+      t.changeLog=[change,...(t.changeLog||[])].slice(0,50);
+    }else utils.applyUiTemplateUpdateListToTemplate(t,updates,meta);
     // Keep a full baseline in the bounded host change log, matching the source bridge's rollback strategy.
     const log=t.changeLog||[];if(log.length&&!log.slice(0,10).some(x=>x.全量)){const first=log[0],full=Object.fromEntries(Object.keys(t.variableState||{}).map(k=>[k,{to:clone(t.variableState[k])}]));t.changeLog=[first,{id:(first.id||'')+'-snapshot',time:first.time,source:'generic-rpg-snapshot',model:'',turn:first.turn,changes:full,全量:true},...log.slice(1)].slice(0,50);}
     const scope=this.getScope().scopeId;t.runtimeByCharacter=t.runtimeByCharacter||{};t.runtimeByCharacter[scope]={variableState:clone(t.variableState),changeLog:clone(t.changeLog||[])};h.character.uiTemplates=[...(h.character.uiTemplates||[])];

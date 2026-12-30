@@ -1,3 +1,4 @@
+import * as Loadout from './loadout.js';
 import { normalizeAincradWire } from './aincrad-wire.js';
 import { BATTLEFIELD_SIZE } from './battlefield-size.js';
 import { repairSkillList } from './repair.js';
@@ -232,12 +233,12 @@ export class UnitBuilder {
     }
     const hp = stat('最大生命',90,{VIT:7},6,['hp','生命','HP'],null,'floor',1);
     const mp = stat('最大魔力',20,{INT:3,WIL:1.5},2.5,['mp','魔力','MP']);
-    const will = stat('最大专注值',100,{},0,[]);
-    const patk = stat('攻击',8,{STR:2.2,DEX:.45},.65,['weaponAttack','weapon_attack','武器攻击','P_ATK'],weaponProf);
-    const matk = stat('魔攻',8,{INT:2.2,WIL:.45},.65,['magicAttack','magic_attack','法器攻击','M_ATK'],magicProf);
-    const pdef = stat('防御',5,{VIT:.75,STR:.25},.4,['armorPhysical','physicalDefense','物理防御','P_DEF']);
-    const mdef = stat('抗性',5,{WIL:.75,INT:.25},.4,['armorMagic','magicDefense','魔法防御','M_DEF']);
-    const speed = stat('速度',0,{AGI:1},0,[],null,'floor',1);
+    const will = stat('最大专注值',100,{},0,['will','专注值','最大专注值']);
+    const patk = stat('攻击',8,{STR:2.2,DEX:.45},.65,['weaponAttack','weapon_attack','武器攻击','攻击','P_ATK'],weaponProf);
+    const matk = stat('魔攻',8,{INT:2.2,WIL:.45},.65,['magicAttack','magic_attack','法器攻击','魔攻','M_ATK'],magicProf);
+    const pdef = stat('防御',5,{VIT:.75,STR:.25},.4,['armorPhysical','physicalDefense','物理防御','防御','P_DEF']);
+    const mdef = stat('抗性',5,{WIL:.75,INT:.25},.4,['armorMagic','magicDefense','魔法防御','抗性','M_DEF']);
+    const speed = stat('速度',0,{AGI:1},0,['speed','速度'],null,'floor',1);
     const acc = stat('命中',0,{DEX:1.2,AGI:.3},0,['accuracy','命中','ACC'],weaponProf,'hundredth');
     const eva = stat('闪避',0,{AGI:1.2,DEX:.3},0,['evasion','闪避','EVA'],null,'hundredth');
     const critRateBonus=gear('critRate','暴击率','CRIT_RATE').reduce((n,x)=>n+x.value,0);
@@ -268,7 +269,8 @@ export class UnitBuilder {
     const bandBasic={'char-kikuri':'basic-kikuri-curved-blade','char-hitori':'basic-hitori-electric-guitar','char-nijika':'basic-nijika-starlight-drumsticks'}[facts.档案ID] ?? facts.basicAttackId
     const free=id=>this.skills[id]?.slotCost===0&&this.skills[id]?.ownerId===facts.档案ID||this.skills[id]?.标签?.includes('03专属技')||id===bandBasic||/^(char-(ryo|ikuyo|seika|pa-san|eriri|izumi|michiru)|skill-(utaha|megumi))-/.test(id)&&this.skills[id]?.slotCost===0||id?.startsWith('passive-')||['char-kikuri-small-sip','char-kikuri-full-drink','char-hitori-hide-corner','char-nijika-place-pillar'].includes(id)
     if(bandBasic&&!facts.equippedSkillIds){const lv=facts.等级??facts.level??1;let slots=3+Math.floor((lv-1)/8);skillIds=skillIds.filter(id=>(this.skills[id]?.minLevel??1)<=lv&&(free(id)||slots-->0))} 
-    const learned=facts.learnedSkillIds??(facts.档案ID==='char-oshi-mem'?['char-oshi-mem-full-cheer','char-oshi-mem-prank']:facts.技能ID??facts.skillIds??[])
+    const initialLearned=facts.learnedSkillIds??(facts.档案ID==='char-oshi-mem'?['char-oshi-mem-full-cheer','char-oshi-mem-prank']:facts.技能ID??facts.skillIds??[])
+    const learned=[...initialLearned];
     if(facts.growthV07&&new Set(skillIds).size!==skillIds.length)throw Error('技能重复装配')
     if(skillIds.some(id=>!learned.includes(id)||this.skills[id]?.minLevel>(facts.等级||facts.level||1)||(!this.skills[id]&&side==='己方'&&facts.equippedSkillIds)))throw Error('未学习或不满足等级')
     
@@ -295,6 +297,7 @@ export class UnitBuilder {
       else if(basic==='basic-strike')actual.push(this.defaultAttack())
       else throw Error('武器缺少已确认普攻配置')
     }
+    Loadout.applyCompanionPassive(facts,this.skills,this.characters?.[facts.档案ID],weapon,actual,learned,side);
     const fixed=repairSkillList(actual.length?actual:[this.defaultAttack()]).skills;
     const current = facts.当前资源 || {};
     const resource = (key, fallback) => {
@@ -321,9 +324,10 @@ export class UnitBuilder {
     const downed = !permanentlyDead && (facts.濒死 === true || facts.downed === true || Number(current.生命 ?? stats.最大生命) <= 0);
     const status = clone(facts.初始状态 || []);
     const activeUsed = fixed.filter(skill => !free(skill.id)&&skill.用途 !== '被动'&&!['普通武器攻击','防御架势','处决'].includes(skill.名称)&&!['char-akane-enact','char-akane-analyze','kana-stage-switch'].includes(skill.id)).length;
-    const activeCapacity = Math.min(9, 3 + Math.floor((Math.max(1, Number(facts.等级 || facts.level) || 1) - 1) / 8));
-    if(side==='己方'&&activeUsed>activeCapacity)throw Error('普通主动技能超槽')
-    const skillSlots={...(facts.growthV07?{innate:{used:1,capacity:1,remaining:0}}:{}),active:{used:activeUsed,capacity:activeCapacity,remaining:Math.max(0,activeCapacity-activeUsed)}}
+    const caps=Loadout.capacity(level), passiveUsed=fixed.filter(Loadout.ordinaryPassive).length;
+    if(side==='己方'&&activeUsed>caps.active)throw Error('普通主动技能超槽');
+    if(side==='己方'&&passiveUsed>caps.passive)throw Error('普通被动技能超槽');
+    const skillSlots={...(facts.growthV07?{innate:{used:1,capacity:1,remaining:0}}:{}),active:Loadout.meter(activeUsed,caps.active),...(side==='己方'?{passive:Loadout.meter(passiveUsed,caps.passive)}:{})};
     if (downed && !status.some(s => (typeof s === 'string' ? s : s?.名称) === '濒死')) status.push('濒死');
     const unit = {
       出场称呼: String(facts.出场称呼 || facts.name || facts.名称 || facts.id || 'Unit'),

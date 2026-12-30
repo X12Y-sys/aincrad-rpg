@@ -30,7 +30,7 @@ export async function mountStatic({root,payload,kind,readonly=()=>false,messageK
   if(type==='shop'){
     merged.currency='Col';
     const quotes=merged.items||(merged.itemIds||[]).map(id=>({id}));
-    merged.items=quotes.map(item=>({...data.items.items[item.id],...item})).filter(item=>item.id&&Number.isFinite(item.price));
+    merged.items=quotes.map(item=>({...data.items.items[item.id],...item})).filter(item=>item.id&&Number.isFinite(item.price)&&!data.items.items[item.id]?.starter&&!data.items.items[item.id]?.notForSale);
   }
   if(type==='quest')merged.currency='Col';
   const panelRoot=document.createElement('div');
@@ -38,6 +38,10 @@ export async function mountStatic({root,payload,kind,readonly=()=>false,messageK
   const panel=mountInteractivePanel({root:panelRoot,payload:merged,bridge:panelBridge});
   let board=null, destroyed=false, loading=false, visible=true, queued='';
   const locked=()=>destroyed||!root.isConnected||readonly();
+  if(type==='shop'&&input.id==='f01-start-town-system-shop'&&preset.workshopIds?.length){
+    try{const {mountWorkshop}=await import('./workshop-panel.js');await mountWorkshop(root,panelBridge,data,locked)}
+    catch(err){panel.status.textContent='工坊暂不可用 · '+err.message}
+  }
   function usable(){
     if(locked())throw Error('历史记录仅供查阅。');
     if(panelBridge.isGenerating())throw Error('正文仍在生成，请稍候再操作。');

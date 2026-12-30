@@ -31,6 +31,17 @@
             "accessory"
           ]
         }
+      ],
+      "workshopIds": [
+        "dawn-edge",
+        "dawn-circlet",
+        "reed-bow",
+        "ink-rod",
+        "rowan-buckler",
+        "trail-coat",
+        "mist-sigil",
+        "trail-ring",
+        "coarse-iron-ore"
       ]
     }
   },

@@ -117,7 +117,7 @@ for(const name of ['远','玩家','敌']){
  const bad=build('player','测试',1);bad.等级=1;bad.技能=Array.from({length:9},(_,i)=>({...skills['basic-strike'],名称:'招'+i}))
  assert.throws(()=>new Engine({单位:[bad,build('monster','敌',4,'敌方')]}),/超槽/)
  const initial=build(mid,'MEM',1,'己方',{learnedSkillIds:ids})
- assert.equal(initial.技能.length,3)
+ assert.equal(initial.技能.filter(x=>!x.ordinary).length,3);assert.deepEqual(initial.技能.filter(x=>x.ordinary).map(x=>x.id),['discipline-oshi-mem']);assert.equal(initial.技能槽.passive.used,1);assert.equal(initial.技能槽.active.used,2)
  console.log('阻挡 / 换剑 / 未定义武器 / 双入口9比3 / 已学未装 PASS')
 }
 {

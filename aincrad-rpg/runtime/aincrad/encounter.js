@@ -1,3 +1,4 @@
+import * as Loadout from '../engine/loadout.js';
 // Convert one displayed contact to one board. Never use the model's provisional stats,
 // player inventory or reward suggestions as authority for a registered unit.
 import { BATTLEFIELD_SIZE } from '../engine/battlefield-size.js';
@@ -156,11 +157,11 @@ export function battleFromContact(contact,variables,data) {
   const matches=(x,k)=>keyOf(x)===k||nameOf(x)===k;
   const player=rows.find(x=>['player','char-self','char-player','玩家',variables.player_name].some(k=>matches(x,k)));
   const allies=[{档案ID:'player',出场称呼:'玩家',操控:'是',位置:player?.位置,面向:player?.面向}];
-  const confirmed=Object.entries(variables.relationship_records||{}).filter(([,r])=>r?.in_party===true&&!r.permanent_death&&!r.permanentDeath&&!r.永久死亡);
+  const confirmed=Object.entries(variables.relationship_records||{}).filter(([id,r])=>r?.in_party===true&&!Loadout.deadCompanion(variables,id));
   for(const [key,r] of confirmed){
     if(['char-self','char-player','player'].includes(key))continue;
     const character=data.characters?.characters?.[key];
-    if(!character||character.combatEnabled===false)throw Error('队员档案暂不可用：'+(r.name||key));
+    if(!character||character.combatEnabled!==true)throw Error('队员档案暂不可用：'+(r.name||key));
     const ref=rows.find(row=>matches(row,key)||matches(row,character.name));
     if(allies.length>=5)throw Error('同队人数超过五人，请先核对编队。');
     allies.push({档案ID:key,出场称呼:character.name,显示名称:character.name,操控:ref?.操控==='是'?'是':'否',

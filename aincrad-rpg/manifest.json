@@ -4312,8 +4312,8 @@
     },
     {
       "path": "package.json",
-      "size_bytes": 2297,
-      "sha256": "fb33e68f849483b9fd3b3dc2cceb055ec2f5ac46e463e391ea161e51ceffb7fa"
+      "size_bytes": 2469,
+      "sha256": "135aab49412147c8bf7e827ff4995340a0862de1ae54caa1db3fffd99d02a9d2"
     },
     {
       "path": "ping.txt",
@@ -4332,18 +4332,18 @@
     },
     {
       "path": "runtime/aincrad/encounter.js",
-      "size_bytes": 11644,
-      "sha256": "274a3e264b2a37e9346e149e3a03996e1e85c08e4464664ad9beb426d17c8be4"
+      "size_bytes": 11676,
+      "sha256": "5183e95335afbfc2976e31e3a25c0c71775f57d4715efb23e88beb934410c3d5"
     },
     {
       "path": "runtime/aincrad/module-graph.json",
-      "size_bytes": 6789,
-      "sha256": "fe099b5f3f5da3de0e0a8d40dda2c23d4552d1038ffa0a4feaef64af3633ef23"
+      "size_bytes": 7593,
+      "sha256": "ed4ee56c66d9a7ca6c6e23933f7e67539b040f8303dbfee72b6db45b54edaae8"
     },
     {
       "path": "runtime/aincrad/player-sync.js",
-      "size_bytes": 6916,
-      "sha256": "f234927751a0be72813d7c04f63f3bd261c75d35334a7eb2343d0700e73ce3f3"
+      "size_bytes": 5048,
+      "sha256": "29ea54b6ad5791743897f6690a0c0e45b82e1dcf912d36fe9dd393fe5cab94d8"
     },
     {
       "path": "runtime/aincrad/sao-theme.css",
@@ -4367,13 +4367,13 @@
     },
     {
       "path": "runtime/aincrad/static-battle.js",
-      "size_bytes": 6362,
-      "sha256": "9050ae1500ebf3a7fba531682c7622bef6ed78ff15c4ca3116060601240ead98"
+      "size_bytes": 6678,
+      "sha256": "fce43ff632ceb405f3547b82b31ed1513b325750384b2b870f6be7155ddc89df"
     },
     {
       "path": "runtime/aincrad/static-panel.js",
-      "size_bytes": 5519,
-      "sha256": "a4b36d48e1721b49b2a48e1b248e9ab6f16a771a9505109303ddb39d5c92b800"
+      "size_bytes": 5885,
+      "sha256": "fe4b61c6b9a0088b125980c865f48aec6e2d8f7a88dd8882cf04d3d473d011ec"
     },
     {
       "path": "runtime/aincrad/static-sheet.js",
@@ -4384,6 +4384,16 @@
       "path": "runtime/aincrad/test-battle.js",
       "size_bytes": 5764,
       "sha256": "f0e4816358a303f4bcfb3e73010b3aca1259386ae7a37ce61f9c1090db9349db"
+    },
+    {
+      "path": "runtime/aincrad/workshop-panel.js",
+      "size_bytes": 5182,
+      "sha256": "cc6fa21d7692ce015887b1eff4aa48ed1a3cd1ff13e0c28bf7cc8897b6a61164"
+    },
+    {
+      "path": "runtime/aincrad/workshop.js",
+      "size_bytes": 23174,
+      "sha256": "2ba737fd7696a654f4d0a9535914a92f66f8ead0c89163905fd4376b4c336dd0"
     },
     {
       "path": "runtime/bridge/bridge.js",
@@ -4397,8 +4407,8 @@
     },
     {
       "path": "runtime/bridge/rp-hub-adapter.js",
-      "size_bytes": 9397,
-      "sha256": "fc019ed2ab30bb60feb67a8bf677001a8ab34dbc09e0411d21b9c02e1727021f"
+      "size_bytes": 10781,
+      "sha256": "6d01d0ebc110f77092568c6848967080be927cca28806940041baa6505e89f7f"
     },
     {
       "path": "runtime/data-schemas/atlases.json",
@@ -4432,8 +4442,8 @@
     },
     {
       "path": "runtime/data-schemas/items.json",
-      "size_bytes": 556715,
-      "sha256": "34a2611b853f5a971f2a39094f48b981cec2e6f875a7e9e5509956b8795e76b1"
+      "size_bytes": 562410,
+      "sha256": "1aae84069c33180a3e4f42b717cf890f4fd90f872b3951d0eff0d36f9fa9781e"
     },
     {
       "path": "runtime/data-schemas/maps.json",
@@ -4447,8 +4457,8 @@
     },
     {
       "path": "runtime/data-schemas/progression.json",
-      "size_bytes": 6577,
-      "sha256": "1f8ac1f976ef23f2b2eb8a936f14eed28d70fe8302f089839ec9f0fdc72847d8"
+      "size_bytes": 7344,
+      "sha256": "0d3520aadd5210a95e9eaea9b49039c9a49886b6a65b1917973e2048fdf23baa"
     },
     {
       "path": "runtime/data-schemas/quests.json",
@@ -4462,13 +4472,13 @@
     },
     {
       "path": "runtime/data-schemas/shops.json",
-      "size_bytes": 957,
-      "sha256": "d6fa7979254f50e1abde26e86921e15d12cf00cd450b4d5e430ac391dce00f1f"
+      "size_bytes": 1190,
+      "sha256": "f46dae3160073c5626ae529d20838c57e5ebb714c096831a9de299cfe66b39cc"
     },
     {
       "path": "runtime/data-schemas/skills.json",
-      "size_bytes": 2406858,
-      "sha256": "887bcf3eee1e2114c58516f8b533a23a545c2a68dba1658225aaa2dcc0182148"
+      "size_bytes": 2537947,
+      "sha256": "206ccf92508c5281faf5e4edf8f3e12975e6c397a4714e3fc88cedea97f2f019"
     },
     {
       "path": "runtime/data-schemas/statuses.json",
@@ -4541,6 +4551,11 @@
       "sha256": "e2cda233470c58e36741338941bd5caf6f7bd1f32359a8d398018eb680e470fd"
     },
     {
+      "path": "runtime/engine/loadout.js",
+      "size_bytes": 15365,
+      "sha256": "b8cd09580dfb29e1b5a3211211316daefe7d4eaf9463c3f12eb8ba279618afd3"
+    },
+    {
       "path": "runtime/engine/mental-statuses.js",
       "size_bytes": 15915,
       "sha256": "67e6bbf5521dcc711f3e421cf8ea2ce1d22caa82c0b5c59d59b728c876ddf08c"
@@ -4562,8 +4577,8 @@
     },
     {
       "path": "runtime/engine/rules-and-grid.js",
-      "size_bytes": 419641,
-      "sha256": "030766072cd422968be41b3fa7af88fc16c3dce0f54fe942b75d5b7b08357bb0"
+      "size_bytes": 420294,
+      "sha256": "eb6102724d5e5ed0454fae932d3e8229f2952a587d82d4173f4c1c5925a3ed56"
     },
     {
       "path": "runtime/engine/saekano.js",
@@ -4577,8 +4592,8 @@
     },
     {
       "path": "runtime/engine/unit-builder.js",
-      "size_bytes": 36029,
-      "sha256": "e91c827ed07a988911a9192afd9232de6c456220f8d92ff3515f624f019ea2cc"
+      "size_bytes": 36407,
+      "sha256": "fd0486e9618d3ee0dc29624f6c5e90ee05f2f8264ab7c4d275cf498d13f5ded0"
     },
     {
       "path": "runtime/portrait/portrait-manager.js",
@@ -4592,8 +4607,8 @@
     },
     {
       "path": "runtime/ui/battle-host.js",
-      "size_bytes": 338296,
-      "sha256": "a7f4bbc9ac2931dcdfea70e97b7a368cea668c784cc8a4ec053048717e909004"
+      "size_bytes": 338590,
+      "sha256": "ef6f6fa0e333146290aa9ba4ec86f42207dc599ab9e879aa4e16c88042550a0b"
     },
     {
       "path": "runtime/ui/battle-theme.css",
@@ -4842,13 +4857,13 @@
     },
     {
       "path": "scripts/mem.mjs",
-      "size_bytes": 11150,
-      "sha256": "03fb7dc9cc7725c23f461d84a2323c716b3230bb0de3ca58916ee28717debebe"
+      "size_bytes": 11358,
+      "sha256": "35d50b939c6c8c714e843ebd30f3b772617d0feb03e1496ed03f42eae7327fba"
     },
     {
       "path": "scripts/protocol.mjs",
-      "size_bytes": 2259,
-      "sha256": "c2c11f3a378e31d6d09e3d31c6fb00a11e090ccde255b47bed0aca6e5a9258ae"
+      "size_bytes": 2544,
+      "sha256": "6064b9e8b3739a35c521c8e6dc3a1d592d7a14422752f80ae7033ecc106d0ddc"
     },
     {
       "path": "scripts/regressions-27.mjs",
@@ -4926,6 +4941,21 @@
       "sha256": "20f5e4eff2948167e2d626badbf7f5c5944ad139d3a7f2f113b3b77d489545cf"
     },
     {
+      "path": "scripts/regressions-free-build-npcs.mjs",
+      "size_bytes": 2387,
+      "sha256": "dad139b2dd5b2fa83b389e5f935fa715fa035409bf100bc324c9e2c7511062d9"
+    },
+    {
+      "path": "scripts/regressions-free-build-triggers.mjs",
+      "size_bytes": 2490,
+      "sha256": "4922cefae55ee1ac9ede3dd8573a4b1b30f351eb4ba1193446192454daf27519"
+    },
+    {
+      "path": "scripts/regressions-free-build.mjs",
+      "size_bytes": 8166,
+      "sha256": "aa32fac54788e0de976736f8a71b36e8442c9efb4ad2061e0334f589ae3f365d"
+    },
+    {
       "path": "scripts/regressions-hud29.mjs",
       "size_bytes": 3874,
       "sha256": "9c1977c9f6c0c33f1f28f502972dfb5ec0cdd7ec667daff0cc54e4425470b52e"
@@ -4987,8 +5017,8 @@
     },
     {
       "path": "scripts/test-battle.mjs",
-      "size_bytes": 3217,
-      "sha256": "01f05415a1417730e6827769faec85afbff5bce77850d320d219e7dad85853ee"
+      "size_bytes": 3435,
+      "sha256": "a01c23394deb91d810419ad477b00da87bef65aff1c8a7cb7ba1661e94bcb30f"
     },
     {
       "path": "scripts/wind-arc.mjs",

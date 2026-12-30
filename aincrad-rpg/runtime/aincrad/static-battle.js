@@ -1,3 +1,4 @@
+import * as Loadout from '../engine/loadout.js';
 import { contactId, describeEncounter, resolveFoe } from './encounter.js';
 import { mountBattle } from '../ui/battle-host.js';
 import { createRewardResolver } from '../engine/reward-resolver.js';
@@ -70,10 +71,11 @@ export async function mountStatic({ root, payload, kind, readonly, showEncounter
       const profile = builder.characters?.[characterId]?.combatProfile;
       const record = variables.relationship_records?.[characterId];
       const level = Number(record?.level ?? record?.等级);
-      if (!profile?.growthV07 || !Number.isSafeInteger(level) || level < 1) return spec;
+      if (!profile||spec?.阵营==='敌方')return spec;
+      if (Loadout.deadCompanion(variables,characterId)) throw Error('永久死亡角色无法再次出战。');
+      if (variables.player_created&&record?.in_party!==true)throw Error('同伴尚未正式入队，请先核对编队。');
       const unit = typeof spec === 'string' ? {出场称呼:spec} : spec;
-      if (unit.阵营 === '敌方') return spec;
-      return {...unit, 档案ID:characterId, 等级:level};
+      return {...unit,档案ID:characterId,...(profile.growthV07&&Number.isSafeInteger(level)&&level>=1?{等级:level}:{}),ordinaryPassiveIds:record?.ordinaryPassiveIds};
     }
     for (const key of ['己方','同伴','友方','单位']) {
       if (Array.isArray(input[key])) input[key] = input[key].map(applyCharacterLevel);

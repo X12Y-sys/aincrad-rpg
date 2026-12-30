@@ -1,3 +1,4 @@
+import * as Loadout from '../engine/loadout.js';
 import {formBook,variants} from '../aincrad/skill-forms.js';
 import {roseLayer,roseForecast} from '../effects/rose-field.js';
 import { roleInk, readMeter, renderMeter, refreshMeter, styleActor } from './resource-hud.js';
@@ -2914,6 +2915,8 @@ export class BattleHost {
       const {生命:hp,魔力:mp,专注值:will}=unit.当前资源;
       const patch={player_resources:{hp,mp,will},world_flags:{...vars.world_flags,
         [flag]:{value:report.战斗结果,event_id:id,scope:'battle',source:'battle',updated_at:new Date().toISOString()}}};
+      const practice=Loadout.practiceReceipt(report,this.state());
+      if (practice) patch.world_flags['practice-'+this.battleId]={value:JSON.stringify(practice),event_id:id,scope:'battle',source:'battle',updated_at:new Date().toISOString()};
       if (unit.永久死亡) patch.player_permanent_death=true;
       if (this.destroyed||this.bridge.readonly?.()) throw Error('原战斗不在当前对话。');
       await this.bridge.patchVariables(patch);

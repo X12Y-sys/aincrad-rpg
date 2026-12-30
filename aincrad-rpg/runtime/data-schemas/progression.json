@@ -73,12 +73,25 @@
       "everyLevels": 8,
       "cap": 9,
       "formula": "min(9,3+floor((L-1)/8))"
+    },
+    "passive": {
+      "base": 1,
+      "everyLevels": 20,
+      "cap": 4,
+      "formula": "min(4,1+floor((L-1)/20))"
     }
   },
   "proficiency": {
     "growthFormula": "deltaP = basePoints / (1 + P/200)",
     "attackBonus": "floor(4*ln(1+P/100))",
-    "sourceUID": 2006
+    "sourceUID": 2006,
+    "practice": {
+      "perUse": 1,
+      "capPerBattle": 5,
+      "evolutionPoints": 10,
+      "minLevel": 3,
+      "description": "按战斗回执中的实际使用次数登记待确认练习，按现有递减式结算。"
+    }
   },
   "stats": {
     "hp": {
@@ -149,6 +162,23 @@
       "label": "武器",
       "accepts": [
         "weapon"
+      ]
+    },
+    {
+      "id": "sub",
+      "label": "副手",
+      "accepts": [
+        "shield",
+        "sub",
+        "offhand",
+        "weapon"
+      ]
+    },
+    {
+      "id": "head",
+      "label": "头部",
+      "accepts": [
+        "head"
       ]
     },
     {
@@ -279,6 +309,12 @@
         "name": "小型生命药水",
         "type": "consumable",
         "quantity": 2
+      },
+      "blank-skillbook": {
+        "id": "blank-skillbook",
+        "name": "空白技能书",
+        "type": "skillbook",
+        "quantity": 1
       }
     },
     "skills": [
