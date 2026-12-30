@@ -4607,8 +4607,8 @@
     },
     {
       "path": "runtime/ui/battle-host.js",
-      "size_bytes": 339705,
-      "sha256": "6ca23db5e725c1017a8e2f0ff645155cb63c5f1eaba1478511c3c9e9f5bfac80"
+      "size_bytes": 340979,
+      "sha256": "750beb970ffc033ed83c5533d220eba86796651e26549c37a127e12e535fade7"
     },
     {
       "path": "runtime/ui/battle-theme.css",

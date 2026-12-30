@@ -978,10 +978,11 @@ export class BattleHost {
     const resize = () => {
       if (this.destroyed) return;
       if (this.fakeFullscreen || document.fullscreenElement) {
-        const h = window.innerHeight || this.embedBaseHeight;
+        let h=window.innerHeight||this.embedBaseHeight;
+        if(this.fakeFullscreen)try{h=window.parent.innerHeight||h}catch{}
         this.game.style.height = `${h}px`;
         document.documentElement.style.setProperty('--舞台高度', `${h}px`);
-        window.updateHeight?.();
+        // The RP-Hub auto-height callback is for embedded cards, not a full viewport.
         return;
       }
       this.game.style.height = `${this.embedBaseHeight}px`;
@@ -2978,6 +2979,10 @@ export class BattleHost {
   async leaveBattleFullscreen() {
     if(this.fakeFullscreen||document.fullscreenElement===this.game)await this.toggleFullscreen();
   }
+  clearViewportStyle(){
+    this._viewportStyle?.remove();this._viewportStyle=null;
+    if(this._viewportFrame){this._viewportFrame.removeAttribute('data-aincrad-viewport-full');this._viewportFrame=null;}
+  }
   async toggleFullscreen() {
     try {
       if (document.fullscreenElement) {
@@ -2990,6 +2995,7 @@ export class BattleHost {
           else element.setAttribute('style', oldStyle);
         }
         this.fakeFullscreen = null;
+        this.clearViewportStyle();
         document.documentElement.classList.remove('rphub-full');
         this._embedResize?.();
         return;
@@ -3019,6 +3025,13 @@ export class BattleHost {
         for (const [key, value] of [['position','fixed'],['inset','0'],['width','100vw'],['max-width','none'],['height','100dvh'],['margin','0'],['z-index','2147483000']]) {
           frame.style.setProperty(key, value, 'important');
         }
+        // Native RP-Hub height observers may write a normal inline height after expansion.
+        // A narrowly scoped important rule keeps this one frame at parent viewport height.
+        const token=globalThis.crypto.randomUUID();frame.setAttribute('data-aincrad-viewport-full',token);
+        const sheet=window.parent.document.createElement('style');
+        sheet.textContent='iframe[data-aincrad-viewport-full="'+token+'"]{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;box-sizing:border-box!important;transition:none!important;z-index:2147483000!important;}';
+        (window.parent.document.head||window.parent.document.documentElement).append(sheet);
+        this._viewportStyle=sheet;this._viewportFrame=frame;
         this.fakeFullscreen = saved;
         document.documentElement.classList.add('rphub-full');
         this._embedResize?.();
@@ -3219,6 +3232,7 @@ export class BattleHost {
         else element.setAttribute('style', oldStyle);
       }
       this.fakeFullscreen = null;
+      this.clearViewportStyle();
       document.documentElement.classList.remove('rphub-full');
     }
     if(document.fullscreenElement===this.game)void document.exitFullscreen().catch(()=>{});
