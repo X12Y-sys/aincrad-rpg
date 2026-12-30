@@ -4392,8 +4392,8 @@
     },
     {
       "path": "runtime/aincrad/workshop.js",
-      "size_bytes": 23174,
-      "sha256": "2ba737fd7696a654f4d0a9535914a92f66f8ead0c89163905fd4376b4c336dd0"
+      "size_bytes": 23943,
+      "sha256": "c7cd58b2f1fe376413d793f53c7f1571efda229cb206fc9ae3f79e8821aeecb7"
     },
     {
       "path": "runtime/bridge/bridge.js",
@@ -4577,8 +4577,8 @@
     },
     {
       "path": "runtime/engine/rules-and-grid.js",
-      "size_bytes": 420294,
-      "sha256": "eb6102724d5e5ed0454fae932d3e8229f2952a587d82d4173f4c1c5925a3ed56"
+      "size_bytes": 421572,
+      "sha256": "d78feb762dfa292316b592611d16be1831bdcaf7510a75ba62a1da5c709bfbe2"
     },
     {
       "path": "runtime/engine/saekano.js",
@@ -4959,6 +4959,11 @@
       "path": "scripts/regressions-hud29.mjs",
       "size_bytes": 3874,
       "sha256": "9c1977c9f6c0c33f1f28f502972dfb5ec0cdd7ec667daff0cc54e4425470b52e"
+    },
+    {
+      "path": "scripts/regressions-life-drain.mjs",
+      "size_bytes": 2968,
+      "sha256": "29171631aa8ec1ab3b05bfc9ee675fea26e98d755d53e3900962c7ec9e2ab1aa"
     },
     {
       "path": "scripts/regressions-oregairu2.mjs",

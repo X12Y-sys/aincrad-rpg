@@ -380,6 +380,7 @@ function 校验效果(xs, 场景, depth = 0) {
     if (场景 === '常驻' && 常驻类型.includes(e.类型)) 要求(e.作用对象 === undefined || e.作用对象 === '自己', '常驻效果仅作用于状态持有者；跨单位增益请分别施加状态');
     if (['造成伤害', '恢复资源', '获得护盾', '记录数值'].includes(e.类型)) 校验数值来源(e);
     if (e.类型 === '造成伤害') {
+      if(e.吸血比例!==undefined)要求(Number.isFinite(e.吸血比例)&&e.吸血比例>0&&e.吸血比例<=1,'吸血比例必须大于 0 且不超过 1');
       枚举(e.伤害类型, ['物理', '魔法', '真实'], '伤害类型');
       if (e.元素 !== undefined) 文本(e.元素, '元素');
       数字(e.段数 ?? 1, '段数', 1, true); 数字(e.失衡增加 ?? 0, '失衡增加');
@@ -555,6 +556,15 @@ function 规范技能(raw, depth = 0) {
   if (r.形状 === '全体') 要求(['敌方全体', '己方全体'].includes(s.目标), '全体范围必须使用全体目标');
   if (s.目标.endsWith('全体')) 要求(r.形状 === '全体', '全体目标必须使用全体范围');
   if (r.形状 === '自身') 要求(s.目标 === '自己', '自身范围必须使用自己目标');
+  // Legacy model-generated skills may express drain as a separate effect.
+  // Normalize it onto the hostile damage packet, never onto shield or overkill.
+  if(Array.isArray(s.效果)&&s.效果.some(e=>e?.类型==='吸血')){
+    const drain=s.效果.filter(e=>e?.类型==='吸血'),hits=s.效果.filter(e=>e?.类型==='造成伤害');
+    要求(drain.length===1&&hits.length===1&&s.用途==='攻击'&&s.目标==='敌方单体'&&s.误伤友方==='否'&&hits[0].吸血比例===undefined,'吸血仅可附着于单一敌方攻击效果');
+    要求(Object.keys(drain[0]).every(k=>['类型','比例'].includes(k))&&Number.isFinite(drain[0].比例)&&drain[0].比例>0&&drain[0].比例<=1,'吸血比例必须大于 0 且不超过 1');
+    hits[0].吸血比例=drain[0].比例;
+    s.效果=s.效果.filter(e=>e?.类型!=='吸血');
+  }
   s.效果 = 校验效果(s.效果, '技能', depth + 1); 要求(s.效果.length > 0 || /^(char|passive|skill|ult)-(kikuri|nijika|ryo|ikuyo|seika|pa-san|hitori|eriri|utaha|megumi|izumi|michiru|shizuka|haruno|saki|iroha|yui|komachi|yumiko|yukino|ebina|tomori|soyo|taki|rana|anon|sakiko|mutsumi|mortis|nyamu|uika|umiri|nina|momoka|subaru|tomo|rupa|kirito|klein|agil|diabel|kibaou|heathcliff|keita|tetsuo|sasamaru|ducker|tomoya|iori|hachiman|saika|zaimokuza|hayato|asuna|argo|sachi|lisbeth|silica|mana)-/.test(s.id) || ['char-oshi-miyako-wind-veil','char-oshi-miyako-risk-rebalance','char-oshi-miyako-tailwind-shift','char-oshi-frill-mark-step','char-oshi-frill-calm-stance'].includes(s.id) || memIndex(s)>=3||['kana-stage-switch','kana-active-02', 'kana-active-05', 'kana-active-08', 'oshi-aqua-tactical-order', 'oshi-aqua-basic-care', 'oshi-aqua-symptomatic-care', 'oshi-aqua-emergency-care', 'oshi-ruby-star-step', 'char-akane-behavior-rehearsal', 'char-akane-improvisation', 'char-akane-dual-role', 'char-akane-empathic-sketch', 'char-akane-self-interpretation','char-akane-psychological-sketch','char-oshi-ai-encore','char-oshi-ai-true-love','char-oshi-ai-false-love'].includes(s.id), '技能效果不得为空');
   // 架势招：同一系列在架势里按招序接着打，连段效果在本招效果之后追加结算。
   if (s.架势 !== undefined) 文本(s.架势, '架势系列');
@@ -2536,6 +2546,10 @@ class 效果结算部分 {
       this._mentalCheck(target, '首次濒死');
     } else if (存活(target)) this._累计失衡(target, Math.round((e.失衡增加 ?? 0) * Math.max(0, 1 + this._比例加成(owner, '失衡增加'))), owner, ctx);
     ctx.本次伤害 = (wasDownedAtPacketStart ? directDamage : ctx.本次生命损失) + ctx.本次护盾损失;
+    if(direct&&!transfer&&ctx.本次生命损失>0&&e.吸血比例>0&&存活(owner)){
+      const drain=Math.floor(ctx.本次生命损失*e.吸血比例);
+      if(drain>0&&owner.当前资源.生命<this._数值(owner).最大生命)this._恢复(owner,'生命',drain,ctx,'吸血');
+    }
     this._bandDamage(owner,target,ctx,critical,direct)
     // 仇恨：敌方挨了谁的打，就记谁一笔（按自己最大生命的比例），持续伤害记在施加者名下。
     const 仇人 = this._场.单位.find(x => x.出场称呼 === 记名);
