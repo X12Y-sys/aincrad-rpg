@@ -126,12 +126,14 @@ function biomeIdForFloor(floorId) {
   const n = Math.max(1, Math.min(100, Number(key.slice(1)) || 1));
   return BIOME_IDS[Math.min(BIOME_IDS.length - 1, Math.floor((n - 1) / 10))];
 }
+// Resolve images alongside the installed scene manifest. A pinned card can map that unchanged manifest to a known-good asset revision.
+const battleAssetRoot=typeof import.meta.resolve==='function'?new URL('../../',import.meta.resolve('../../assets/scenes/installed-webp.js')):new URL('../../',import.meta.url);
 function resolveSceneAsset(path) {
   if (!path || /^(?:data:|blob:|https?:|\/\/|\/)/i.test(String(path))) return path;
   const value = String(path);
   if (/^(?:(?:\.\.\/|\.\/)+)?assets\//.test(value)) {
     const relative = value.replace(/^(?:\.\.\/|\.\/)+/, '');
-    return new URL(`../../${relative}`, import.meta.url).href;
+    return new URL(relative,battleAssetRoot).href;
   }
   return typeof document !== 'undefined' ? new URL(value, document.baseURI).href : value;
 }
@@ -155,7 +157,7 @@ function buildSceneCandidates({ floorId = null, floorScene = {}, suppliedScene =
     ? (floorScene?.fallbackSvg || floorScene?.duel || floorScene?.background || floorScene?.src)
     : (floorScene?.fallbackSvg || floorScene?.background || floorScene?.src);
   const preferred = fKey === 'F100' ? [floorHighRes, biomeHighRes] : [biomeHighRes, floorHighRes];
-  const raw = [...preferred, explicit, floorFallbackSvg, new URL("../../assets/scenes/starlit.jpg",import.meta.url).href, DEFAULT_SCENE];
+  const raw = [...preferred, explicit, floorFallbackSvg, new URL("assets/scenes/starlit.jpg",battleAssetRoot).href, DEFAULT_SCENE];
   const seen = new Set(), out = [];
   for (const item of raw) {
     if (!item) continue;
@@ -4468,7 +4470,7 @@ function propLayer(state,view){
    const busy=crowded.has(k),small=busy||n>1
    const offset=busy?(i%2?-51:51):n>1?(i-(n-1)*.5)*51:0
    const scale=clamp(fieldScale(view,列,行),.68,1.18)
-   const url=new URL('../../assets/effects/objects/'+asset+'.webp',import.meta.url).href
+   const url=new URL('assets/effects/objects/'+asset+'.webp',battleAssetRoot).href
    const flag=({anchor:'seika-anchor',mirror:'haruno-mirror-sigil',sunflower:'yui-field-sigil'})[x.kind]||''
    const title=x.nuke?'冰核':label
    const turns=x.turns?' '+num(x.turns):''
