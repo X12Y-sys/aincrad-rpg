@@ -3,7 +3,7 @@ import { contactId, describeEncounter, resolveFoe } from './encounter.js';
 import { mountBattle } from '../ui/battle-host.js';
 import { createRewardResolver } from '../engine/reward-resolver.js';
 import UnitBuilder from '../engine/unit-builder.js';
-import { hydratePlayerRoster, getPlayerPortrait } from './player-sync.js';
+import { hydratePlayerRoster, getPlayerPortrait, companionCombatFacts } from './player-sync.js';
 import { repairJSON } from '../engine/repair.js';
 import { loadDictionaries, makeBridge } from './session.js';
 
@@ -70,12 +70,13 @@ export async function mountStatic({ root, payload, kind, readonly, showEncounter
       const characterId = facts.档案ID;
       const profile = builder.characters?.[characterId]?.combatProfile;
       const record = variables.relationship_records?.[characterId];
-      const level = Number(record?.level ?? record?.等级);
       if (!profile||spec?.阵营==='敌方')return spec;
       if (Loadout.deadCompanion(variables,characterId)) throw Error('永久死亡角色无法再次出战。');
       if (variables.player_created&&record?.in_party!==true)throw Error('同伴尚未正式入队，请先核对编队。');
-      const unit = typeof spec === 'string' ? {出场称呼:spec} : spec;
-      return {...unit,档案ID:characterId,...(profile.growthV07&&Number.isSafeInteger(level)&&level>=1?{等级:level}:{}),ordinaryPassiveIds:record?.ordinaryPassiveIds};
+      if(!variables.player_created)return spec;
+      const {spec:base}=companionCombatFacts(characterId,variables,dictionaries,builder);
+      const {位置,指令,面向,操控}=typeof spec==='object'?spec:{};
+      return {...base,阵营:'己方',位置,指令,面向,操控:操控==='是'?'是':'否'};
     }
     for (const key of ['己方','同伴','友方','单位']) {
       if (Array.isArray(input[key])) input[key] = input[key].map(applyCharacterLevel);

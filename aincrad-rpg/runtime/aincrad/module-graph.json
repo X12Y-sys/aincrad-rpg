@@ -101,7 +101,9 @@
     "./session.js": "runtime/aincrad/session.js",
     "./encounter.js": "runtime/aincrad/encounter.js",
     "./static-battle.js": "runtime/aincrad/static-battle.js",
-    "./workshop-panel.js": "runtime/aincrad/workshop-panel.js"
+    "./workshop-panel.js": "runtime/aincrad/workshop-panel.js",
+    "./market.js": "runtime/aincrad/market.js",
+    "./workshop.js": "runtime/aincrad/workshop.js"
   },
   "runtime/ui/character-sheet.js": {
     "../portrait/svg-cropper.js": "runtime/portrait/svg-cropper.js",
@@ -154,12 +156,16 @@
     "../engine/loadout.js": "runtime/engine/loadout.js",
     "./player-sync.js": "runtime/aincrad/player-sync.js",
     "../engine/rules-and-grid.js": "runtime/engine/rules-and-grid.js",
-    "../engine/skill-mechanisms.js": "runtime/engine/skill-mechanisms.js"
+    "../engine/skill-mechanisms.js": "runtime/engine/skill-mechanisms.js",
+    "./market.js": "runtime/aincrad/market.js"
   },
   "runtime/aincrad/workshop-panel.js": {
     "./workshop.js": "runtime/aincrad/workshop.js",
     "../engine/loadout.js": "runtime/engine/loadout.js"
   },
   "runtime/engine/loadout.js": {},
-  "runtime/engine/skill-mechanisms.js": {}
+  "runtime/engine/skill-mechanisms.js": {},
+  "runtime/aincrad/market.js": {
+    "../engine/loadout.js": "runtime/engine/loadout.js"
+  }
 }

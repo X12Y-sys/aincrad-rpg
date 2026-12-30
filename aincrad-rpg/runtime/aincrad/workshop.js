@@ -1,3 +1,4 @@
+import {systemStock,shopKey} from './market.js';
 import * as L from '../engine/loadout.js';
 import { playerCombatFacts } from './player-sync.js';
 import { normalizeCombatSkill } from '../engine/rules-and-grid.js';
@@ -183,6 +184,31 @@ export function tradeEligible(id,d){
   const ref=d.items.items[id],s=d.shops?.shops?.[shopId];
   return !!ref&&!!s&&(s.workshopIds?.includes(id)||s.itemIds?.includes(id)&&['iron-sword-f01','leather-armor-f01'].includes(id))&&whole(ref.price,1,1000000)&&ref.currency==='Col';
 }
+
+function shopPurchase(v,d,c,patch,flags){
+  const event=c.event,key='order-'+event;
+  check(c.shop===shopKey&&validId(event)&&/^shop-[A-Za-z0-9_.:-]{1,100}$/.test(event),'本次订单缺少稳定编号。');
+  check(!own(flags,key)&&!hasReceipt(v,event),'该订单已经结算。');
+  check(Array.isArray(c.items)&&c.items.length>0&&c.items.length<=20,'购物清单无效。');
+  const refs=systemStock(v,d),inv=validateStore(v),seen=new Set(),summary=[];
+  let total=0;
+  for(const q of c.items){
+    const item=refs.find(x=>x.id===q?.id);
+    check(item&&['consumable','skillbook','material'].includes(item.type)&&!seen.has(item.id)&&whole(q.quantity,1,20),'品种或数量无效。');
+    check(q.price===item.price&&(item.stock===null||q.quantity<=item.stock),'单价或库存已变化，请重新核对。');
+    total+=q.quantity*item.price;seen.add(item.id);
+    if(item.stock!=null){
+      const stockId='stock-'+shopKey+'-'+q.id;
+      flags[stockId]=flag((flags[stockId]?.value||0)+q.quantity,event,'system-counter','trade');
+    }
+    stock(inv,item.id,q.quantity,d.items.items[item.id],{owner:'玩家',source:'系统商店',source_event_id:event});
+    summary.push(item.name+' × '+q.quantity);
+  }
+  check(total===c.total,'订单金额不符。');
+  patch.player_wallet=price(v,total);patch.player_inventory=inv;
+  flags[key]=flag(summary.join('、')+' · 支出 '+total+' Col · 余额 '+patch.player_wallet+' Col',event,'system-shop','trade');
+}
+
 function applyTrade(v,d,c,patch,flags,counter){
   const inv=validateStore(v),ref=d.items.items[c.id],order='forge-'+counter;
   check(validId(c.id)&&own(d.items.items,c.id)&&ref?.id===c.id&&ref.type!=='character-artifact'&&!ref.ownerId&&!ref.starter,'没有可核验的物品。');
@@ -305,6 +331,7 @@ export function plan(v,d,c){
   const flags={...v.world_flags},patch={},counter=revision(v)+1;
   check(whole(counter,1,Number.MAX_SAFE_INTEGER)&&c.revision===counter-1,'资料已经更新，请重新选择。');
   switch(c.action){
+    case 'purchase':shopPurchase(v,d,c,patch,flags);break;
     case 'buy':case 'receipt':applyTrade(v,d,c,patch,flags,counter);break;
     case 'remove':case 'wear':case 'forge':applyEquipment(v,d,c,patch,counter);break;
     case 'companion':case 'skill':case 'evolve':applySkill(v,d,c,patch,flags,counter);break;
@@ -353,4 +380,43 @@ export function commit(bridge,d,c,permit=()=>true){
 }
 export function notifySheet(){
   try{window.frameElement?.closest('[data-chat-index]')?.querySelectorAll('iframe.ui-template-iframe').forEach(f=>f.contentWindow.dispatchEvent(new Event('aincrad-sheet-refresh')))}catch{}
+}
+
+
+export function fusionCandidates(v,d){
+ const list=L.playerLibrary(v,d).visible;
+ return list.filter(s=>s.ordinary===true&&!L.isBasic(s)&&['active','passive'].includes(s.slotType)&&typeof s.id==='string').map(s=>({id:s.id,name:s.名称||s.name||s.id,kind:s.slotType,description:String(s.动作描述||'以技能实际机制为准').slice(0,200)}));
+}
+export function fusionSelection(v,d,ids){
+ check(Array.isArray(ids)&&ids.length===2&&ids[0]!==ids[1],'请选择两种不同的已学普通技能。');
+ const list=fusionCandidates(v,d),sources=ids.map(id=>list.find(x=>x.id===id));
+ check(sources.every(Boolean),'两种素材均须是已学普通技能，不包括普攻、固有和专属。');
+ return {ids:sources.map(x=>x.id),names:sources.map(x=>x.name),kind:sources.every(x=>x.kind==='passive')?'passive':'active',description:sources.map(x=>x.name+'：'+x.description).join('；')};
+}
+function fusionMechanisms(s){
+ let out=new Set(),damageHits=0;
+ const scan=(effects=[],inside=false)=>{for(const e of effects){if(!e||typeof e!=='object')continue;
+ if(e.类型==='造成伤害'){out.add('伤害:'+e.伤害类型+':'+(e.元素||'无'));damageHits+=e.段数??1;if(e.吸血比例)out.add('吸血');if(e.来源类别==='持续伤害')out.add('持续伤害');if(e.来源类别==='追击')out.add('追击');}
+ else if(e.类型==='恢复资源'&&e.数值来源==='本次生命损失')out.add('吸血');
+ else if(e.类型==='施加状态'){scan(e.状态?.效果);for(const r of e.状态?.触发规则||[])scan(r.执行效果,true);}
+ else if(e.类型==='限制生命损失')out.add('锁血');
+ else if(e.类型==='属性修正')out.add('属性:'+e.属性);
+ else if(e.类型==='条件执行'){scan(e.满足时);scan(e.不满足时);}
+ else out.add(e.类型+(e.类型==='恢复资源'?':'+e.资源:''));
+ }};
+ scan(normalizeCombatSkill(s).效果);
+ if(s.资源消耗?.生命||s.资源消耗?.生命比例)out.add('消耗生命');
+ return {features:out,damageHits};
+}
+export function validateFusion(raw,request,dict,known=[],v=null){
+ check(request?.fusion&&Array.isArray(request.fusion.ids)&&request.fusion.ids.length===2&&request.fusion.ids[0]!==request.fusion.ids[1],'融合素材无效。');
+ const names=dict.skills?.skills||dict.skills||{},ids=request.fusion.ids;
+ const visible=v?L.playerLibrary(v,dict).visible:[]; const sources=ids.map(id=>{const live=visible.find(x=>x.id===id&&x.ordinary===true&&!L.isBasic(x)&&['active','passive'].includes(x.slotType));if(v)return live||null;const row=L.skillList(known).find(x=>L.skillId(x)===id);if(!row)return null;let k=row?.skill||row?.技能||row;const s=typeof k==='string'?names[k]:names[id]||k;return s&&s.ordinary!==false&&!L.isBasic(s)&&!s.inherent&&!s.special&&!s.equipmentEffect&&!/^(?:gear-|basic-|ult-|char-|discipline-|artifact-)/.test(id)?{...s,id,ordinary:true}:null});
+ check(sources.every(Boolean),'目前没有两种合法已学普通技能，未扣书。');
+ const kind=sources.every(s=>s.用途==='被动')?'passive':'active';check(request.kind===kind&&!request.template,'融合结果类别与素材不一致。');
+ const result=validateStudy(raw,{...request,fusion:null},dict,known);
+ const actual=fusionMechanisms(result),sets=sources.map(fusionMechanisms);
+ for(const [i,v] of sets.entries()){const unique=[...v.features].filter(x=>!sets[1-i].features.has(x));check((unique.length?unique:[...v.features]).some(x=>actual.features.has(x)),'新技能必须真实继承两种素材各至少一种机制，不是仅改名称。');}
+ if(sets.every(x=>x.features.size===1)&&[...sets[0].features][0]===[...sets[1].features][0]&&[...sets[0].features][0].startsWith('伤害:'))check(actual.damageHits>=2,'两个同类单段攻击融合须体现多段或连击。');
+ return {...result,fusion_sources:sources.map(x=>({id:x.id,name:x.名称||x.name||x.id}))};
 }

@@ -1854,7 +1854,7 @@ export class BattleHost {
   }
   applyCamera(vw = null, vh = null, fitAction = false) {
     const w = vw || this.viewport.clientWidth, h = vh || this.viewport.clientHeight;
-    const c = this.camera = fitAction && this.workbench ? this.camera : this.perspective.clampCamera(this.camera, w, h);
+    const c = this.camera = (this.camera?.fitWhole || (fitAction && this.workbench)) ? this.camera : this.perspective.clampCamera(this.camera, w, h);
     this.world.style.transform = `translate3d(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px,0) scale(${c.scale})`;
     if (Math.abs(c.scale - this.nameplateScale) >= .03) {
       this.nameplateScale = c.scale;
@@ -1872,6 +1872,12 @@ export class BattleHost {
     const w=this.viewport.clientWidth,h=this.viewport.clientHeight;
     if(!w||!h)return camera;
     const margin=this.hudInsets(),height=Math.max(160,h-Math.min(margin.上,120)-Math.min(margin.下,175));
+    if(Math.abs(this.zoom-1)<.001){
+      const top=Math.min(Math.max(85,margin.上),h*.22),bottom=Math.min(Math.max(90,margin.下),h*.27);
+      const padding=w<600?12:28;
+      const scale=Math.max(.08,Math.min((w-padding*2)/1520,(h-top-bottom)/810));
+      return {fitWhole:true,scale,x:w/2-1000*scale,y:top+(h-top-bottom-730*scale)/2-400*scale};
+    }
     const scale=Math.max(this.perspective.minCoverScale(w,h),Math.min(2.6,Math.min(w/1350,height/775)*this.zoom));
     const pt=this.perspective.groundPoint(position.列,position.行);
     // Keep the whole formation in view at normal zoom. On a narrow screen
@@ -1900,6 +1906,7 @@ export class BattleHost {
       Object.assign(zoomCamera,this.perspective.clampCamera({scale,x:w*(portrait?.55:compact?.67:.5)-center*scale,y},w,h))
     }
     if (!animate || this.short) { this.camera = zoomCamera; this.applyCamera(); return; }
+    if(zoomCamera.fitWhole){this.camera=zoomCamera;this.applyCamera();return;}
     const from = { ...this.camera }, token = this._cameraToken = (this._cameraToken || 0) + 1;
     const start = performance.now(), duration = 260;
     await new Promise(resolve => {

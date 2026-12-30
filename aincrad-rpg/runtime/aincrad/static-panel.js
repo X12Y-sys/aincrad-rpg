@@ -1,10 +1,11 @@
+import {resolveBoard,resolveShop} from './market.js';
 import { mountInteractivePanel, buildEncounterChoiceMessage } from '../ui/panel-host.js';
 import { repairJSON } from '../engine/repair.js';
 import { loadDictionaries, makeBridge } from './session.js';
 import { describeEncounter, battleFromContact } from './encounter.js';
 
 function loadBoardStyle() {
-  const href=new URL('../ui/battle-theme.css',import.meta.url).href;
+  const href=new URL('../ui/battle-theme.css',import.meta.url).href.replace(/(\/gh\/X12Y-sys\/aincrad-rpg@)[a-f0-9]{40}\//,(_,prefix)=>prefix+'527b3bb15ed34e023cf04646be8b9ed0a9dad996/');
   const existing=[...document.styleSheets].find(x=>x.href===href);
   if(existing)return Promise.resolve();
   return new Promise((resolve,reject)=>{
@@ -17,28 +18,51 @@ function loadBoardStyle() {
   });
 }
 
-export async function mountStatic({root,payload,kind,readonly=()=>false,messageKey=''}) {
+export async function mountStatic({root,payload,kind,readonly=()=>false,messageKey='',view={}}) {
   const input=repairJSON(payload);
   const type=kind==='generic'?input.type||'encounter':kind;
-  const names={encounter:['encounters','enemies','bosses','maps','characters'],shop:['shops','items'],quest:['quests']}[type]||[];
-  const data=await loadDictionaries(['portraits',...names]);
+  if(!['shop','quest','encounter'].includes(type))throw Error('请使用已登记的互动类型。');
+  const names={encounter:['portraits','encounters','enemies','bosses','maps','characters'],shop:['shops','items'],quest:['quests',...(input.scope==='personal'?['character-artifacts']:[])]}[type];
+  const data=await loadDictionaries(names);
   const panelBridge=makeBridge({readonly});
-  const variables=type==='encounter'?await panelBridge.readVariables():{};
+  const variables=await panelBridge.readVariables();
   const contact=type==='encounter'?describeEncounter(input,data,variables,messageKey):null;
-  const preset=(type==='shop'?data.shops?.shops:type==='quest'?data.quests?.boards||data.quests?.quests:null)?.[input.id]||{};
-  const merged={...preset,...input,...contact?.panel,type,portraits:data.portraits.portraits,fallbacks:data.portraits.fallbacks};
-  if(type==='shop'){
-    merged.currency='Col';
-    const quotes=merged.items||(merged.itemIds||[]).map(id=>({id}));
-    merged.items=quotes.map(item=>({...data.items.items[item.id],...item})).filter(item=>item.id&&Number.isFinite(item.price)&&!data.items.items[item.id]?.starter&&!data.items.items[item.id]?.notForSale);
-  }
-  if(type==='quest')merged.currency='Col';
+  const merged=type==='shop'?resolveShop(input,variables,data,view):type==='quest'?resolveBoard(input,variables,data,view):
+    {...input,...contact?.panel,type,portraits:data.portraits.portraits,fallbacks:data.portraits.fallbacks};
+  if(type==='shop'&&merged.fixed)merged.checkout=async(items,total,pending)=>{
+    usable();
+    const w=await import('./workshop.js'),v=await panelBridge.readVariables();
+    const snapshot=resolveShop(input,v,data,view);
+    if(!snapshot.fixed||items.some(i=>!snapshot.items.some(x=>x.id===i.id&&x.price===i.price)))throw Error('可用商品已变化。');
+    if(!messageKey||!/^[a-zA-Z0-9_.:-]{1,80}$/.test(messageKey))throw Error('无有效报价编号，请重新询价。');
+    const basis='shop-'+messageKey+'-'+items.map(x=>snapshot.items.findIndex(r=>r.id===x.id)+'x'+x.quantity).join('-');
+    const cmd={action:'purchase',shop:merged.id,items,total,revision:w.revision(v),event:basis};
+    if(!pending){
+      const patch=w.plan(v,data,cmd);
+      return {preview:cmd,message:items.map(x=>data.items.items[x.id].name+' × '+x.quantity).join('、')+'　付款后余额 '+patch.player_wallet+' Col'};
+    }
+    if(JSON.stringify(cmd)!==JSON.stringify(pending))throw Error('订单已变动，请重新核对。');
+    const saved=await w.commit(panelBridge,data,cmd,()=>!locked());
+    w.notifySheet();
+    return {id:basis,message:saved.world_flags['order-'+basis].value,balance:saved.player_wallet};
+  };
+  if(type==='quest')merged.verifySelection=async(selected,action)=>{
+    usable();
+    const v=await panelBridge.readVariables();
+    if(!v.player_created||v.player_permanent_death)throw Error('当前档案无法操作。');
+    const next=resolveBoard(input,v,data,view);
+    for(const q of selected){
+      const x=next.quests.find(x=>x.id===q.id);
+      if(!x||x.status!==(action==='accept'?'available':'ready')||x.rewardSummary!==q.rewardSummary||x.issuer!==q.issuer||x.description!==q.description)throw Error('当前委托的资格或进度已变化，请刷新核对。');
+    }
+  };
+
   const panelRoot=document.createElement('div');
   root.replaceChildren(panelRoot);
   const panel=mountInteractivePanel({root:panelRoot,payload:merged,bridge:panelBridge});
   let board=null, destroyed=false, loading=false, visible=true, queued='';
   const locked=()=>destroyed||!root.isConnected||readonly();
-  if(type==='shop'&&input.id==='f01-start-town-system-shop'&&preset.workshopIds?.length){
+  if(type==='shop'&&merged.fixed&&data.shops.shops[merged.id]?.workshopIds?.length){
     try{const {mountWorkshop}=await import('./workshop-panel.js');await mountWorkshop(root,panelBridge,data,locked)}
     catch(err){panel.status.textContent='工坊暂不可用 · '+err.message}
   }

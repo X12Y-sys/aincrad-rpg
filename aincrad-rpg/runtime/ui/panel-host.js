@@ -180,6 +180,7 @@ export class ShopPanel extends InteractivePanel {
       stepper.append(minus,count,plus);card.append(detail,stepper);this.itemList.append(card);
     }
     this.body.append(this.itemList);
+    if(!this.items.length)this.itemList.append(make('p','rpg-panel-card__location',this.payload.notice||'目前没有在售商品。'));
     this.serviceList = make('div', 'rpg-shop-services');
     for (const service of arr(this.payload.services || this.payload.upgrades)) {
       const row=make('section','rpg-shop-service');row.append(make('b','',service.name||service.title||'装备强化 / 定制'),make('p','',service.description||service.summary||'选择当前装备进行强化或定制。'));
@@ -187,7 +188,7 @@ export class ShopPanel extends InteractivePanel {
       row.append(select);this.serviceList.append(row);
     }
     if (this.serviceList.childElementCount) this.body.append(this.serviceList);
-    const checkout=make('button','rpg-panel-card__submit','确认所选商品');checkout.type='button';checkout.dataset.panelAction='checkout';this.body.append(checkout);this.checkoutButton=checkout;
+    const checkout=make('button','rpg-panel-card__submit',this.payload.fixed?'核对订单':'确认所选商品');checkout.type='button';checkout.dataset.panelAction='checkout';this.body.append(checkout);this.checkoutButton=checkout;
     this.updateCart();
   }
   async afterMount() {
@@ -214,13 +215,49 @@ export class ShopPanel extends InteractivePanel {
     if(this.checkoutButton)this.checkoutButton.disabled=this.cartTotal<=0||(this.balance !== null && this.cartTotal > this.balance);
     if((this.balance !== null && this.cartTotal > this.balance))this.status.textContent='余额不足，请减少数量或更换商品';
     else if(this.cartTotal>0)this.status.textContent='数量与总价已更新';
-    else this.status.textContent='请选择商品；强化与定制需选择一件当前装备';
+    else this.status.textContent=this.payload.notice||'请选择商品';
+    for(const row of this.itemList.querySelectorAll('article[data-item-id]')){
+      const id=row.dataset.itemId,item=this.items.find(x=>x.id===id);
+      if(!item)continue;
+      let label=row.querySelector('.item-stock');
+      if(!label){label=make('small','item-stock');row.firstElementChild.append(label)}
+      label.textContent=item.stock==null?'库存未登记 · 单次最多 20 件':'现货 '+item.stock+' 件';
+      for(const key of row.querySelectorAll('[data-step]'))key.disabled=Number(key.dataset.step)>0?this.quantities[id]>=Math.min(item.stock??20,20):this.quantities[id]<=0;
+    }
   }
   async handleClick(event) {
-    const button=event.target.closest?.('[data-panel-action]');if(!button||!this.root.contains(button)||button.disabled)return;
+    const button=event.target.closest?.('[data-panel-action]');if(!button||!this.root.contains(button)||button.disabled||this.busy)return;
     if(button.dataset.panelAction==='step'){
-      const id=button.dataset.itemId,step=num(button.dataset.step);this.quantities[id]=Math.max(0,Math.min(20,(this.quantities[id]||0)+step));this.updateCart();return;
+      const id=button.dataset.itemId,step=num(button.dataset.step),ref=this.items.find(x=>x.id===id);
+      if(!ref)return;
+      this.pendingOrder=null;this.checkoutButton.textContent=this.payload.fixed?'核对订单':'确认所选商品';
+      this.quantities[id]=Math.max(0,Math.min(20,ref.stock??20,(this.quantities[id]||0)+step));this.updateCart();return;
     }
+    if(button.dataset.panelAction==='checkout'&&typeof this.payload.checkout==='function'){
+      const items=this.items.filter(x=>this.quantities[x.id]>0).map(x=>({id:x.id,quantity:this.quantities[x.id],price:x.price}));
+      if(!items.length)return;
+      this.busy=true;button.disabled=true;
+      try{
+        const result=await this.payload.checkout(items,this.cartTotal,this.pendingOrder);
+        if(result.preview){
+          this.pendingOrder=result.preview;button.textContent='确认付款 · '+this.cartTotal+' Col';
+          this.status.textContent=result.message;button.disabled=false;
+        }else{
+          this.pendingOrder=null;this.balance=result.balance;
+          for(const ref of this.items){
+            if(ref.stock!=null)ref.stock-=this.quantities[ref.id]||0;
+            this.quantities[ref.id]=0;
+          }
+          this.updateCart();button.textContent='核对订单';
+          const receipt=make('div','rpg-panel-card__balance',result.message);
+          receipt.dataset.tradeReceipt=result.id;receipt.setAttribute('role','status');this.body.append(receipt);
+          this.status.textContent='已写入余额与背包 · 不必再提交交易。';
+        }
+      }catch(e){this.status.textContent=e.message;button.disabled=false;button.textContent='重新核对';this.pendingOrder=null}
+      finally{this.busy=false}
+      return;
+    }
+
     if(button.dataset.panelAction==='checkout'){
       const items=this.items.filter(x=>this.quantities[x.id]>0).map(x=>({id:x.id,quantity:this.quantities[x.id]}));
       try { const catalog=await loadArtifactCatalog(); if(items.some(x=>catalog.artifacts[x.id])){this.status.textContent='专属道具不能购买';return;} } catch {this.status.textContent='无法确认商品合法性';return;}
@@ -249,6 +286,7 @@ export class QuestPanel extends InteractivePanel {
       const status=String(quest.status||'available');const statusLabel=status==='ready'||status==='complete'?'可交付':status==='accepted'||status==='active'?'进行中':'可接取';
       check.append(input,document.createTextNode(statusLabel));card.append(top,title,desc,reward,check);this.list.append(card);
     }
+    if(!this.quests.length)this.list.append(make('p','rpg-panel-card__location',this.payload.notice||'没有开放的委托。'));
     this.body.append(this.list);
     const actions=make('div','rpg-quest-actions');this.acceptButton=make('button','rpg-panel-card__submit','接取所选委托');this.acceptButton.type='button';this.acceptButton.dataset.panelAction='quest-accept';
     this.deliverButton=make('button','rpg-panel-card__submit is-secondary','交付所选委托');this.deliverButton.type='button';this.deliverButton.dataset.panelAction='quest-deliver';
@@ -256,12 +294,10 @@ export class QuestPanel extends InteractivePanel {
   }
   async afterMount() {
     try {
-      this.artifactCatalog=await loadArtifactCatalog();
-      await syncArtifactStories(this.bridge,this.artifactCatalog).catch(()=>{});
-      if(this.payload.id==='f01-start-town-board'){
-        const known=new Set(this.quests.map(q=>q.id));
-        const additions=this.artifactCatalog.quests.filter(q=>q.characterId&&!known.has(q.id));
-        if(additions.length){this.payload.quests=[...this.quests,...additions];this.render();}
+      this.artifactCatalog={quests:[],artifacts:{}};
+      if(this.payload.personal===true){
+        this.artifactCatalog=await loadArtifactCatalog();
+        if(!this.bridge?.readonly?.())await syncArtifactStories(this.bridge,this.artifactCatalog).catch(()=>{});
       }
       this.variables=await this.bridge?.readVariables?.();
       const stored=arr(this.variables?.player_quests);
@@ -298,7 +334,8 @@ export class QuestPanel extends InteractivePanel {
       let quests=selected.filter(q=>action==='deliver'?(q.characterId?q.status==='ready':['ready','complete','completed'].includes(String(q.status||''))):!['accepted','active','ready','complete','completed'].includes(String(q.status||'available')));
       if(!quests.length){this.status.textContent=action==='deliver'?'所选委托中没有可交付项目':'所选委托中没有可接取项目';return;}
       try {
-        const catalog=this.artifactCatalog||await loadArtifactCatalog();
+        await this.payload.verifySelection?.(quests,action);
+        const catalog=this.payload.personal?await loadArtifactCatalog():{artifacts:{}};
         const special=quests.filter(q=>Object.values(catalog.artifacts).some(a=>a.questId===q.id));
         const confirmation=special.map(q=>q.id).sort().join('|');
         if(action==='deliver'&&special.length&&this._artifactClaimPending!==confirmation){
@@ -313,6 +350,7 @@ export class QuestPanel extends InteractivePanel {
         if(special.length)await this.afterMount();
         if(!quests.length)return;
       }catch(error){this.status.textContent=error.message;return;}
+      if(this.busy||button.dataset.queued)return;
       const queued=await this.submit(buildQuestBatchMessage({boardId:this.payload.id||'',action,quests}),button);
       if(queued&&action==='accept'){
         try {
@@ -321,7 +359,11 @@ export class QuestPanel extends InteractivePanel {
           await this.bridge.patchVariables({player_quests:accepted});
           this.variables={...variables,player_quests:accepted};
           for(const quest of quests)quest.status='accepted';
-          this.updateSelection();
+          this.selected.clear();for(const box of this.list.querySelectorAll('input'))box.checked=false;
+          for(const label of this.list.querySelectorAll('.rpg-quest-card__select'))if(quests.some(q=>q.id===label.closest('[data-quest-id]')?.dataset.questId))label.lastChild.textContent='申请待确认';
+          delete button.dataset.queued;
+          this.payload.notify?.();
+          this.updateSelection();this.status.textContent='委托申请已放入输入栏，确认受理后再计进度。';
         } catch(error) { this.status.textContent=`接取请求已排队，但本地记录未写入：${error.message}`; }
       }
       return;

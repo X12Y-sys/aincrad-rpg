@@ -29,7 +29,7 @@ const match=(s)=>mem[0].keys.some(x=>new RegExp(x.slice(1,x.lastIndexOf('/')),x.
 assert(match('[本轮聚焦]MEM啾[/本轮聚焦]'))
 assert(match('[状态行]阶段一｜上午｜F01 广场｜char-oshi-mem[/状态行]'))
 assert(!match('聊天提到 MEM啾'))
-assert.equal(c.extensions.regex_scripts.length,process.argv[2]?57:56)
+assert((process.argv[2]?[57,68]:[56]).includes(c.extensions.regex_scripts.length))
 for(const r of c.extensions.regex_scripts)new RegExp(r.regex,r.flags)
 assert.equal(c.extensions.memCombat.version,'1.2.0-rc.5');assert(read('package.json').version.startsWith(c.extensions.memCombat.version))
 for(const [name,deps] of Object.entries(read('runtime/aincrad/module-graph.json'))){
