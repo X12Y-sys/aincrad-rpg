@@ -336,6 +336,7 @@ export class BattleHost {
       if(this.destroyed)return;
       this.feastReady = true;
       this.render();
+      void this.autoFullscreenWhenReady();
       this.scheduleFeastTurns();
     });
     // 特效贴图在后台预载；失败不影响战斗，Canvas 光效始终兜底。
@@ -2939,6 +2940,7 @@ export class BattleHost {
       const report=this.formatHandoffReport();
       const message='[战斗回报]\n'+JSON.stringify(report)+'\n[/战斗回报]';
       await this.bridge.queueInteraction(message,{card:true});
+      await this.leaveBattleFullscreen();
       this.$('handoffText').textContent='回报已加入互动卡，可补充行动后发送';
       this.onReport?.(report);
     } catch (error) {
@@ -2965,6 +2967,17 @@ export class BattleHost {
     this.$('reportReadable').innerHTML = mentalRows + traumaRows + operationRows || '<div class="report-readable-row">本次没有更多摘要。</div>';
     this.$('veil').hidden = false; this.$('reportPanel').hidden = false;
   }
+  async autoFullscreenWhenReady() {
+    if(this._autoFullscreenAttempted||this.destroyed||this.workbench||this.testMode||!this.feastReady||this._hiddenBattle||this.bridge.readonly?.()||this.state().结束||!this.root.isConnected||window.parent===window)return;
+    // A rebuild of the same battle must not repeatedly steal the viewport after manual exit.
+    if(this.bridge.storage?.get('battle.autoFullscreenSeen'))return;
+    this._autoFullscreenAttempted=true;
+    this.bridge.storage?.set('battle.autoFullscreenSeen',true);
+    if(!this.fakeFullscreen&&!document.fullscreenElement)await this.toggleFullscreen();
+  }
+  async leaveBattleFullscreen() {
+    if(this.fakeFullscreen||document.fullscreenElement===this.game)await this.toggleFullscreen();
+  }
   async toggleFullscreen() {
     try {
       if (document.fullscreenElement) {
@@ -2981,7 +2994,7 @@ export class BattleHost {
         this._embedResize?.();
         return;
       }
-      if (this.game.requestFullscreen && document.fullscreenEnabled) {
+      if (this.game.requestFullscreen && document.fullscreenEnabled && (navigator.userActivation?.isActive!==false)) {
         try {
           await this.game.requestFullscreen();
           return;
@@ -3178,9 +3191,8 @@ export class BattleHost {
   setArchiveVisibility(visible){
     if(this._hiddenBattle===!visible)return;
     this._hiddenBattle=!visible
-    if(visible)this.scheduleFeastTurns()
-    else if(this.autoBattle)this.setAutoBattle(false)
-    else this._cancelDrive()
+    if(visible){this.scheduleFeastTurns();void this.autoFullscreenWhenReady();}
+    else{void this.leaveBattleFullscreen();if(this.autoBattle)this.setAutoBattle(false);else this._cancelDrive();}
   }
 
   destroy() {
@@ -3207,7 +3219,9 @@ export class BattleHost {
         else element.setAttribute('style', oldStyle);
       }
       this.fakeFullscreen = null;
+      document.documentElement.classList.remove('rphub-full');
     }
+    if(document.fullscreenElement===this.game)void document.exitFullscreen().catch(()=>{});
     this.root.innerHTML = '';
   }
 }
