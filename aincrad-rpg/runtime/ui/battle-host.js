@@ -194,7 +194,7 @@ function gaugeMarkup(label, value, max, type = '', trailPct = null, shield = '',
   return `<div class="gauge ${hpClass}"><div class="gauge-label"><span>${label}</span><span>${shieldValue?`<b class="shield-count">盾 ${num(shieldValue)}</b>`:""}${num(value)} / ${num(max)}</span></div><div class="gauge-bar">${!type ? trail : ''}<i style="width:${pct.toFixed(1)}%">${shield}</i></div></div>`;
 }
 export function damageEventsOf(events) {
-  return (events || []).map(e=>e.类型==='技能'?{类型:'资源支付',目标:e.行动者,支付:e.支付}:e).filter(e => ['治疗','获得护盾','闪避','门禁斥力','满推过载','太阳满溢','被虹夏敲了一下','生命代价','护盾','护盾消耗','醉意','BPM','临时AP','节奏结算','鬼神锁血','撞障重拍','邻柱回响','失衡增加','资源支付','伤害', '恢复', '状态施加', '失衡', '濒死', '永久死亡', '濒死救援'].includes(e?.类型));
+  return (events || []).map(e=>e.类型==='技能'?{类型:'资源支付',目标:e.行动者,支付:e.支付}:e).filter(e => ['治疗','获得护盾','闪避','门禁斥力','满推过载','太阳满溢','被虹夏敲了一下','生命代价','护盾','护盾消耗','醉意','BPM','临时AP','节奏结算','鬼神锁血','锁血','净化','撞障重拍','邻柱回响','失衡增加','资源支付','伤害', '恢复', '状态施加', '失衡', '濒死', '永久死亡', '濒死救援'].includes(e?.类型));
 }
 export function attackTier(events, targets) {
   if ((events || []).some(e => e.暴击 === '是' || e.暴击 === true)) return '极重';
@@ -3325,6 +3325,7 @@ function forecastText(events,u){
       case '状态施加':case '增益':case '减益':case '持续伤害附着':
         if(e.状态名称||e.名称)notes.add(e.状态名称||e.名称)
         break
+      case '锁血': notes.add('锁血 · 保留 1 HP');break;
       case '净化':case '驱散':
         notes.add(e.类型+(e.数值?' ×'+e.数值:''))
         break

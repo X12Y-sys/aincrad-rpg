@@ -1,6 +1,8 @@
 import * as L from '../engine/loadout.js';
 import { playerCombatFacts } from './player-sync.js';
 import { normalizeCombatSkill } from '../engine/rules-and-grid.js';
+import {compileGeneratedMechanics,hasShorthand,verifyGeneratedStudy,describeMechanicEffect} from '../engine/skill-mechanisms.js';
+export {describeMechanicEffect,compileGeneratedMechanics};
 const {check,validId,levelOf}=L;
 const own=(o,k)=>Object.hasOwn(o||{},k);
 const clone=x=>structuredClone(x);
@@ -77,11 +79,16 @@ export function validateStudy(raw,request,dict,known=[]){
     check(!k&&!Object.values(skills).some(x=>x.名称===raw.名称),'技能名称或编号已有定义，请核对。');
     const required=['id','名称','用途','行动消耗','资源消耗','目标','射程','范围','效果','冷却回合','使用条件','次数限制','标签','误伤友方'];
     check(required.every(key=>own(raw,key))&&fields(raw,[...required,'显示名称','name','动作描述','作用自身','type','slotType','slotCost','ordinary','minLevel','requiresWeapon']),'需要完整的普通技能记录。');
-    check(Array.isArray(raw.效果)&&raw.效果.length&&Array.isArray(raw.使用条件)&&!raw.使用条件.length&&raw.次数限制===null&&raw.误伤友方==='否'&&Array.isArray(raw.标签)&&raw.标签.length<=6&&raw.标签.every(safeTag)&&fields(raw.资源消耗,['魔力','专注值']),'尚未支持该触发条件、目标或标签。');
+    check(Array.isArray(raw.效果)&&raw.效果.length&&raw.效果.length<=4&&Array.isArray(raw.使用条件)&&raw.使用条件.length<=2&&(raw.次数限制===null||typeof raw.次数限制==='object')&&raw.误伤友方==='否'&&Array.isArray(raw.标签)&&raw.标签.length<=6&&raw.标签.every(safeTag)&&fields(raw.资源消耗,['魔力','专注值','生命','生命比例']),'尚未支持该触发条件、目标或标签。');
     check(!raw.requiresWeapon||['弓','剑','法杖'].includes(raw.requiresWeapon),'未知武器条件。');
     check((!raw.slotType||raw.slotType===kind)&&(!raw.type||raw.type===kind)&&(raw.slotCost??1)===1&&(!own(raw,'ordinary')||raw.ordinary===true)&&whole(raw.minLevel??1,1,100)&&((raw.用途==='被动')===(kind==='passive')),'技能类型与研习槽位不符。');
     skill={...clone(raw),name:raw.名称,显示名称:raw.名称,type:kind,ordinary:true,slotCost:1,slotType:kind};
-    if(kind==='passive')verifyNumeric(skill);else verifyAction(skill);
+    const shorthand=hasShorthand(skill);
+    const simplePassive=kind==='passive'&&!shorthand&&skill.效果.length===1&&skill.效果[0]?.类型==='施加状态'&&skill.效果[0]?.状态?.效果?.every(e=>e.类型==='属性修正')&&!(skill.效果[0]?.状态?.触发规则||[]).length&&!skill.使用条件.length&&skill.次数限制===null;
+    const simpleActive=kind==='active'&&!shorthand&&!skill.使用条件.length&&skill.次数限制===null&&!skill.资源消耗.生命&&!skill.资源消耗.生命比例&&['自己','敌方单体'].includes(skill.目标)&&fields(skill.范围,['形状'])&&skill.效果.every(e=>['造成伤害','吸血','获得护盾'].includes(e.类型))&&skill.效果.filter(e=>e.类型==='造成伤害').length<=1;
+    if(simplePassive)verifyNumeric(skill);
+    else if(simpleActive&&skill.效果.length<=2&&(!skill.效果.some(e=>e.类型==='获得护盾')||skill.效果.length===1&&skill.目标==='自己'&&skill.效果[0].数值来源==='固定数值'&&skill.效果[0].数值<=16))verifyAction(skill);
+    else {skill=compileGeneratedMechanics(skill);verifyGeneratedStudy(skill);}
   }
   check(!L.skillList(known).some(x=>{const a=x?.skill||x?.技能||x,z=L.skillId(x);return id===z||[a?.名称,a?.name,skills[z]?.名称].includes(skill.名称)}),'已有相同技能，未扣书。');
   normalizeCombatSkill(skill);

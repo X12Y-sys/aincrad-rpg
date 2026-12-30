@@ -378,6 +378,8 @@ export function combatLabels(events){
     else if(t==='失衡增加'&&n)add('失衡 '+delta(n),'status amber')
     else if(t==='失衡')add('失衡 BREAK!','status amber')
     else if(t==='鬼神锁血')add('鬼神锁血 1 HP!','status amber')
+    else if(t==='锁血')add('锁血 1 HP!','status amber')
+    else if(t==='净化'&&e.数量>0)add('净化 '+e.数量+' 项','status resource')
     else if(['门禁斥力','满推过载','太阳满溢','被虹夏敲了一下'].includes(t)||t==='撞障重拍'||t==='邻柱回响'){if(t==='邻柱回响')delay=pulse++*110;add(t+'!','status amber')}
     else if(['BPM','醉意','临时AP','节奏结算'].includes(t)&&n)add(({临时AP:'临时 AP',节奏结算:'AP'}[t]||t)+' '+delta(n),'status resource')
     else if(['完美对手戏','华丽谢幕','代为承伤','危机预案','应援接棒','逆风','破绽','风障保护','一击断影','持续营业中','抢占节奏','星光','演绎','置顶破碎','热搜置顶','奇迹舞台'].includes(t))add(t,'status amber')

@@ -4337,8 +4337,8 @@
     },
     {
       "path": "runtime/aincrad/module-graph.json",
-      "size_bytes": 7593,
-      "sha256": "ed4ee56c66d9a7ca6c6e23933f7e67539b040f8303dbfee72b6db45b54edaae8"
+      "size_bytes": 7779,
+      "sha256": "66fde3a80faaae4b8c1ec8bcd9ac9b465397ec464d04a2c37cc1023a9e11288e"
     },
     {
       "path": "runtime/aincrad/player-sync.js",
@@ -4392,8 +4392,8 @@
     },
     {
       "path": "runtime/aincrad/workshop.js",
-      "size_bytes": 23943,
-      "sha256": "c7cd58b2f1fe376413d793f53c7f1571efda229cb206fc9ae3f79e8821aeecb7"
+      "size_bytes": 25253,
+      "sha256": "54ee7ff1632fca137832af4530cd042199571eb3cc4fedbc035d1656dea64ac3"
     },
     {
       "path": "runtime/bridge/bridge.js",
@@ -4507,8 +4507,8 @@
     },
     {
       "path": "runtime/effects/stage-renderer.js",
-      "size_bytes": 92044,
-      "sha256": "d3c3c5781f7d8be21ff57e9a959c807a0b69d22d5fdc94ea4e4e57bb9a760cbe"
+      "size_bytes": 92190,
+      "sha256": "2bd8c7ace46b57f8f79f5f631f22a8604cf50c894fad973dabb1bed62db748ff"
     },
     {
       "path": "runtime/effects/tactical-vfx-kit.js",
@@ -4577,8 +4577,8 @@
     },
     {
       "path": "runtime/engine/rules-and-grid.js",
-      "size_bytes": 421572,
-      "sha256": "d78feb762dfa292316b592611d16be1831bdcaf7510a75ba62a1da5c709bfbe2"
+      "size_bytes": 423248,
+      "sha256": "54a1ad3476ae084b7b208c5e596fe40ace19ad3822f857a38c00dab96dbe1b8c"
     },
     {
       "path": "runtime/engine/saekano.js",
@@ -4589,6 +4589,11 @@
       "path": "runtime/engine/seven.js",
       "size_bytes": 27278,
       "sha256": "40df0d8f222d46b65ecb4c2a51dcc13a787169df1066870dbec612813549ccd2"
+    },
+    {
+      "path": "runtime/engine/skill-mechanisms.js",
+      "size_bytes": 32997,
+      "sha256": "2436af16ad500d0f6d7d68a588e5d509259510dfa6b4603ad5f27f340fce79b6"
     },
     {
       "path": "runtime/engine/unit-builder.js",
@@ -4607,8 +4612,8 @@
     },
     {
       "path": "runtime/ui/battle-host.js",
-      "size_bytes": 341267,
-      "sha256": "776e929a84aaa1694e82ff4a0a474eb0f65caa11ef35be2518be062255a931b6"
+      "size_bytes": 341348,
+      "sha256": "610742f7718b7c5a107cf10460b11bb77410c33ef21aeaf8663ec23bfefd7289"
     },
     {
       "path": "runtime/ui/battle-theme.css",
@@ -4954,6 +4959,11 @@
       "path": "scripts/regressions-free-build.mjs",
       "size_bytes": 8166,
       "sha256": "aa32fac54788e0de976736f8a71b36e8442c9efb4ad2061e0334f589ae3f365d"
+    },
+    {
+      "path": "scripts/regressions-generated-mechanisms.mjs",
+      "size_bytes": 11413,
+      "sha256": "26ed504b9205509ddb81a39ce9013b07af8dfe39e24ae79d4c5abe78e0268234"
     },
     {
       "path": "scripts/regressions-hud29.mjs",

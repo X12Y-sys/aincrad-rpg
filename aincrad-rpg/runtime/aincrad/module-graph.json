@@ -27,7 +27,8 @@
     "./expansion31.js": "runtime/engine/expansion31.js",
     "./repair.js": "runtime/engine/repair.js",
     "./seven.js": "runtime/engine/seven.js",
-    "./loadout.js": "runtime/engine/loadout.js"
+    "./loadout.js": "runtime/engine/loadout.js",
+    "./skill-mechanisms.js": "runtime/engine/skill-mechanisms.js"
   },
   "runtime/engine/ai.js": {},
   "runtime/engine/character-artifacts.js": {
@@ -152,11 +153,13 @@
   "runtime/aincrad/workshop.js": {
     "../engine/loadout.js": "runtime/engine/loadout.js",
     "./player-sync.js": "runtime/aincrad/player-sync.js",
-    "../engine/rules-and-grid.js": "runtime/engine/rules-and-grid.js"
+    "../engine/rules-and-grid.js": "runtime/engine/rules-and-grid.js",
+    "../engine/skill-mechanisms.js": "runtime/engine/skill-mechanisms.js"
   },
   "runtime/aincrad/workshop-panel.js": {
     "./workshop.js": "runtime/aincrad/workshop.js",
     "../engine/loadout.js": "runtime/engine/loadout.js"
   },
-  "runtime/engine/loadout.js": {}
+  "runtime/engine/loadout.js": {},
+  "runtime/engine/skill-mechanisms.js": {}
 }

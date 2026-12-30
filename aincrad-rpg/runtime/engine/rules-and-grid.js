@@ -1,4 +1,5 @@
 import * as Loadout from './loadout.js';
+import { compileGeneratedMechanics } from './skill-mechanisms.js';
 import { repairSkillList } from './repair.js';
 import {sevenRules} from './seven.js'
 import {bandRules} from './bocchi.js'
@@ -208,7 +209,7 @@ const 四维加成值 = (四维值, e, 原值 = 0) => {
 /** 伤害的来源类别：额外伤害随主伤害一并落下，追击是另起的一击；两者都不再触发「造成伤害后」的额外伤害与追击。 */
 const 用途表 = ['攻击', '治疗', '防护', '控制', '位移', '强化', '反击', '领域', '形态', '召唤', '被动'];
 const 来源类别表 = ['主动技能', '状态追加', '持续伤害', '场景伤害', '额外伤害', '追击'];
-const 效果表 = [...常驻类型, '分析', '演绎', '处决', '造成伤害', '恢复资源', '获得护盾', '施加状态', '移除状态', '驱散增益', '记录数值', '消耗记录值', '消耗护盾', '夺取行动', '记录对象', '条件执行', '位移', '强制位移', '追加行动', '即死', '召唤'];
+const 效果表 = [...常驻类型, '分析', '演绎', '处决', '造成伤害', '恢复资源', '消耗生命', '净化负面', '获得护盾', '施加状态', '移除状态', '驱散增益', '记录数值', '消耗记录值', '消耗护盾', '夺取行动', '记录对象', '条件执行', '位移', '强制位移', '追加行动', '即死', '召唤'];
 const 结束表 = ['持续回合耗尽', '次数耗尽', '护盾耗尽', '本次技能结束', '主动解除', '维持资源不足', '战斗结束'];
 const 模式表 = { 玩家行动后叙事: '玩家行动后叙事', 逐回合叙事: '玩家行动后叙事', 自动战斗: '自动战斗', 连续战斗: '自动战斗', 整场后叙事: '自动战斗' };
 const 规范模式 = x => { 要求(Object.hasOwn(模式表, x), `不支持的叙事模式：${x}`); return 模式表[x]; };
@@ -378,7 +379,9 @@ function 校验效果(xs, 场景, depth = 0) {
     if (e.作用对象 === '记录对象') 文本(e.记录名称, '记录名称');
     if (e.作用对象 === '指定单位') 文本(e.单位名称, '单位名称');
     if (场景 === '常驻' && 常驻类型.includes(e.类型)) 要求(e.作用对象 === undefined || e.作用对象 === '自己', '常驻效果仅作用于状态持有者；跨单位增益请分别施加状态');
-    if (['造成伤害', '恢复资源', '获得护盾', '记录数值'].includes(e.类型)) 校验数值来源(e);
+    if (['造成伤害', '恢复资源', '消耗生命', '获得护盾', '记录数值'].includes(e.类型)) 校验数值来源(e);
+    if(e.类型==='消耗生命'){要求(['固定数值','自身最大生命','自身当前生命'].includes(e.数值来源),'生命消耗来源不合法');要求(e.作用对象===undefined||e.作用对象==='自己','生命代价只允许本人承担');要求((e.至少保留生命??1)===1,'生命代价必须保留 1 HP');}
+    if(e.类型==='净化负面')要求(Number.isSafeInteger(e.数量??1)&&(e.数量??1)>=1&&(e.数量??1)<=2,'净化数量须为 1–2');
     if (e.类型 === '造成伤害') {
       if(e.吸血比例!==undefined)要求(Number.isFinite(e.吸血比例)&&e.吸血比例>0&&e.吸血比例<=1,'吸血比例必须大于 0 且不超过 1');
       枚举(e.伤害类型, ['物理', '魔法', '真实'], '伤害类型');
@@ -523,6 +526,7 @@ function 规范技能(raw, depth = 0) {
   要求(depth < 24, '技能/状态/效果嵌套过深');
   if (typeof raw === 'string') raw = 固定技能(raw);
   要求(raw && typeof raw === 'object', '技能必须是名称或对象');
+  raw=compileGeneratedMechanics(raw);
   const s = { 冷却回合: 0, 使用条件: [], 次数限制: null, 资源消耗: {}, 标签: [], 误伤友方: '否', ...复制(raw) };
   // 变身（用途为形态的招）一场只能用一次（2026-11-18 用户定）；招里写了更严的次数限制照它的。
   if (s.用途 === '形态' && !s.次数限制) s.次数限制 = { 统计周期: '整场战斗', 最多次数: 1, 重置时机: '战斗开始' };
@@ -2124,7 +2128,7 @@ class 效果结算部分 {
         }
         continue;
       }
-      if (e.类型 === '限制生命损失') { 要求(ctx.结算, '限制生命损失缺少扣血事件'); ctx.结算.保留 = Math.max(ctx.结算.保留, e.至少保留生命); continue; }
+      if (e.类型 === '限制生命损失') { 要求(ctx.结算, '限制生命损失缺少扣血事件'); ctx.结算.保留 = Math.max(ctx.结算.保留, e.至少保留生命); if(state?.名称?.startsWith('习技 · ')&&state.名称.includes('锁血'))this._事件({类型:'锁血',目标:owner.出场称呼,状态名称:state.名称,至少保留生命:e.至少保留生命}); continue; }
       if (e.类型 === '改变伤害') {
         要求(ctx.结算, '改变伤害缺少伤害事件');
         if (this._适用伤害(e, ctx)) {
@@ -2146,7 +2150,12 @@ class 效果结算部分 {
         else if (e.类型 === '演绎') { 要求(!state && isAkane(owner) && ctx.技能?.id === enactId && t === owner, '非法演绎'); this._演绎生效(owner,ctx); }
         else if (e.类型 === '造成伤害') for (let i = 0; i < (e.段数 ?? 1); i++) { this._花费步骤(); if (在场(t)) this._伤害(e, owner, t, ctx, state); }
         else if (e.类型 === '恢复资源') {
-          if (在场(t)) this._恢复(t, e.资源, this._量(e, owner, t, ctx, state)*(state&&e.资源==='生命'&&e.可强化!==false&&t.状态.some(a=>a.memMark&&a.生效&&a.名称==='应援')?1.3:1), { ...ctx, 技能: ctx.技能, 状态名称: state?.名称 ?? null });
+          if (在场(t)) this._恢复(t, e.资源, this._量(e, owner, t, ctx, state)*(state&&e.资源==='生命'&&e.可强化!==false&&t.状态.some(a=>a.memMark&&a.生效&&a.名称==='应援')?1.3:1), { ...ctx, 技能: ctx.技能, 状态名称: state?.名称 ?? null },state?.名称?.startsWith('习技 · ')&&state.名称.includes('吸血')&&e.数值来源==='本次生命损失'?'吸血':undefined);
+        } else if(e.类型==='消耗生命'){
+          要求(t===owner,'生命代价只能由本人承担');
+          if(存活(t)){const n=Math.min(Math.max(0,t.当前资源.生命-1),Math.max(0,Math.ceil(this._量(e,owner,t,ctx,state))));if(n>0){t.当前资源.生命-=n;this._事件({类型:'生命代价',目标:t.出场称呼,技能名称:state?.名称||ctx.技能?.名称,数值:n});}}
+        } else if(e.类型==='净化负面'){
+          if(存活(t)&&t.阵营===owner.阵营){const chosen=t.状态.filter(cleanseable).slice(0,e.数量??1);for(const a of chosen)this._解除(t,a,ctx);this._事件({类型:'净化',目标:t.出场称呼,数量:chosen.length,数值:chosen.length,状态:chosen.map(a=>a.名称)});}
         }
         else if (e.类型 === '施加状态') { if (存活(t)) this._施加状态(t, e.状态, owner, ctx, e.层数 ?? 1, state); }
         else if (e.类型 === '处决') { if (存活(t)) this._处决(owner, t, ctx); }
