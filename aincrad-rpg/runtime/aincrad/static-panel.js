@@ -5,7 +5,7 @@ import { loadDictionaries, makeBridge } from './session.js';
 import { describeEncounter, battleFromContact } from './encounter.js';
 
 function loadBoardStyle() {
-  const href=new URL('../ui/battle-theme.css',import.meta.url).href.replace(/(\/gh\/X12Y-sys\/aincrad-rpg@)[a-f0-9]{40}\//,(_,prefix)=>prefix+'527b3bb15ed34e023cf04646be8b9ed0a9dad996/');
+  const href=new URL('../ui/battle-theme.css',import.meta.url).href;
   const existing=[...document.styleSheets].find(x=>x.href===href);
   if(existing)return Promise.resolve();
   return new Promise((resolve,reject)=>{

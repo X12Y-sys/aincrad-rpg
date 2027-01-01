@@ -58,7 +58,7 @@ export function hydratePlayerRoster(input,variables,dictionaries) {
   return out;
 }
 export async function getPlayerPortrait(variables) {
- const fallback=new URL('../../assets/portraits/player-blue-adventurer.png',import.meta.url).href.replace(/(\/gh\/X12Y-sys\/aincrad-rpg@)[a-f0-9]{40}\//,(_,prefix)=>prefix+'527b3bb15ed34e023cf04646be8b9ed0a9dad996/');
+ const fallback=new URL('../../assets/portraits/player-blue-adventurer.png',import.meta.url).href;
  const key=String(variables?.player_portrait||'default');
  if (/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(key)&&key.length<8000000) return key;
  if (!/^ain2-[0-9a-f]{32}$/.test(key)||typeof indexedDB==='undefined') return fallback;

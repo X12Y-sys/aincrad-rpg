@@ -18,11 +18,13 @@
     "test:aurora:frames": "node scripts/board-canvas.mjs",
     "test:links": "node scripts/regressions-aurora-links.mjs",
     "test:links:browser": "node scripts/aurora-links-browser.cjs",
-    "test:free-build": "node scripts/regressions-free-build-npcs.mjs --all && node scripts/regressions-free-build.mjs && node scripts/regressions-free-build-triggers.mjs"
+    "test:free-build": "node scripts/regressions-free-build-npcs.mjs --all && node scripts/regressions-free-build.mjs && node scripts/regressions-free-build-triggers.mjs",
+    "build:bundles": "node scripts/build-bundles.mjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",
-    "sharp": "0.35.6",
-    "playwright": "1.62.1"
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
   }
 }
